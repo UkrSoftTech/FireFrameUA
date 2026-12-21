@@ -51,11 +51,11 @@ The Appstore only updates its own apps. For all others, FireFrame looks for newe
 2. Click the download button on that page.
 3. Open the file with APKMirror Installer, and choose Install when the TV asks.
 
-- **You need two free apps:** Downloader from the Appstore, and [APKMirror Installer](https://www.apkmirror.com/apk/apkmirror/apkmirror-installer-official/). If one is missing, FireFrame says so and opens its page.
+- **You need two free apps:** Downloader from the Appstore, and for most apps also [APKMirror Installer](https://www.apkmirror.com/apk/apkmirror/apkmirror-installer-official/). If one is missing when you pick an update that needs it, FireFrame says so and opens its page.
 - **All apps at a glance:** *Settings > Updates > Apps* lists the sideloaded apps that APKMirror has, and checks right away if you ask for it.
 - **Not every app is on APKMirror,** and some are old there. For Kyivstar TV, it had nothing newer than 1.14.3 in December 2026.
 - **It's safe to use:** Android refuses an update that isn't signed by the app's own developer.
-- **What APKMirror sees:** the package names of your sideloaded apps and the TV's IP address, in addition to the requests listed under [Settings](#settings). To stop that, switch off *Settings > Updates > Automatic update check*.
+- **What APKMirror sees:** the package names of your sideloaded apps and the TV's IP address, in addition to the requests listed under [Settings](#settings). To stop that, switch off *Settings > Updates > Automatic update check*. FireFrame then doesn't look for its own updates either.
 - **Old downloads take up space.** *Files > Delete All Files* in Downloader removes them.
 
 ### Publish a release

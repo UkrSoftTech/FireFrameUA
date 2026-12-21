@@ -60,6 +60,11 @@ calls SettingsPages.java 'if (AppUpdates.owns(st.key)) { AppUpdates.open(s, v); 
 calls L.java 'DE.putAll(AppUpdateTexts.DE);'
 grep -qF 'new Setting("update_check",' app/src/com/fireframe/home/SettingsPages.java \
   || problem "SettingsPages.java has no setting update_check any more, which AppUpdates.java goes by."
+grep -qF 's.prefs.getString("welcome", "")' app/src/com/fireframe/home/Welcome.java \
+  || problem "Welcome.java doesn't note any more under welcome that it was shown, which AppUpdates.java waits for."
+if grep -qF 'Nothing leaves the TV' app/src/com/fireframe/home/Welcome.java; then
+  problem "The setup guide in Welcome.java says that nothing leaves the TV, but the app updates ask APKMirror."
+fi
 
 if [ -n "$TAG" ]; then
   [ "$TAG" = "v$name" ] || problem "The tag $TAG doesn't fit version $name."

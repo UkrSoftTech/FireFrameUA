@@ -15,6 +15,7 @@ import android.os.Looper;
 import android.os.Process;
 import android.os.SystemClock;
 import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import java.io.ByteArrayOutputStream;
@@ -64,6 +65,7 @@ final class AppUpdates {
         front = new WeakReference<>(s);
         if (s.settings.settingsRefresh != null) s.settings.settingsRefresh.run(); // back from an installation
         if ("off".equals(s.prefs.getString("update_check", "daily"))) return;
+        if (s.prefs.getString("welcome", "").isEmpty()) return; // the setup guide comes first, and says what is sent
         tell(s);
         if (AppCheck.due(notes(s.ctx).getLong("at", 0), System.currentTimeMillis(), AppCheck.DAY)) start(s, true);
     }
@@ -106,6 +108,12 @@ final class AppUpdates {
         s.menu(anchor, items.toArray(new String[0]), which -> {
             if (which < apps.size()) choose(s, apps.get(which)); else start(s, false);
         });
+        // Without room below the row, FireFrame's menu opens above it, and a long one would start above the screen.
+        View box = s.top().getChildAt(0);
+        if (box == null || !(box.getLayoutParams() instanceof FrameLayout.LayoutParams)) return;
+        FrameLayout.LayoutParams place = (FrameLayout.LayoutParams) box.getLayoutParams();
+        place.topMargin = Math.max(place.topMargin, s.px(40));
+        box.setLayoutParams(place);
     }
 
     // ---- The apps ----
@@ -162,6 +170,7 @@ final class AppUpdates {
         ApkMirror.Update u = checks.update(a);
         if (!installed(s.ctx, DOWNLOADER)) {
             toast(s.ctx, L.t("Install Downloader first. It opens the download pages."));
+            HomeService.pause(false); // on Fire OS 7 it would cover the Appstore, see HomeScreen.launch
             open(s, new Intent(Intent.ACTION_VIEW, Uri.parse("amzn://apps/android?p=" + DOWNLOADER)));
         } else if (u != null && u.bundle && !installed(s.ctx, INSTALLER)) {
             toast(s.ctx, L.t("Install APKMirror Installer first. It installs the downloaded file."));
@@ -197,7 +206,7 @@ final class AppUpdates {
         refresh();
         new Thread(() -> {
             Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND);
-            Exception failure = null;
+            Throwable failure = null;
             try {
                 if (c.getPackageManager().hasSystemFeature("amazon.hardware.fire_tv") && !installed(c, APPSTORE)) {
                     throw new IOException("The Appstore can't be seen, so its apps can't be told from the others");
@@ -205,19 +214,22 @@ final class AppUpdates {
                 ApkMirror mirror = new ApkMirror(AppUpdates::read, () -> SystemClock.sleep(PAUSE), Build.SUPPORTED_ABIS,
                         Build.VERSION.SDK_INT, c.getResources().getDisplayMetrics().densityDpi);
                 checks(c).run(apps(c), mirror, System.currentTimeMillis());
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 failure = e; // offline, a refusal, or a page that looks different: never a reason to crash
             } finally {
-                final Exception f = failure;
+                final Throwable f = failure;
                 new Handler(Looper.getMainLooper()).post(() -> done(c, f, automatic));
             }
         }).start();
     }
 
-    private static void done(Context c, Exception failure, boolean automatic) {
+    private static void done(Context c, Throwable failure, boolean automatic) {
         running = false;
-        notes(c).edit().putLong("at", AppCheck.noted(System.currentTimeMillis(), failure))
-                .putBoolean("failed", failure != null).putBoolean("tell", automatic).apply();
+        SharedPreferences.Editor notes = notes(c).edit().putLong("at", AppCheck.noted(System.currentTimeMillis(), failure))
+                .putBoolean("failed", failure != null);
+        // While the TV is offline, this comes every 10 minutes and finds nothing: no reason to tell again.
+        if (!AppCheck.offline(failure)) notes.putBoolean("tell", automatic);
+        notes.apply();
         refresh();
         HomeScreen s = front.get();
         if (s != null && s.hasWindowFocus()) tell(s);
@@ -228,11 +240,11 @@ final class AppUpdates {
         if (s != null && s.settings.settingsRefresh != null) s.settings.settingsRefresh.run();
     }
 
-    // Tells about an update, once after each automatic check. If another app is open when the check ends, it waits for
-    // the home screen: the app's own, because the overlay only shows for a moment.
+    // Tells about an update, once after each automatic check. If another app or a menu is open when the check ends, it
+    // waits for the home screen: the app's own, because the overlay only shows for a moment.
     private static void tell(HomeScreen s) {
         SharedPreferences notes = notes(s.ctx);
-        if (!notes.getBoolean("tell", false) || !(s.ctx instanceof Activity)) return;
+        if (!notes.getBoolean("tell", false) || !(s.ctx instanceof Activity) || !s.layers.isEmpty()) return;
         notes.edit().putBoolean("tell", false).apply();
         AppCheck checks = checks(s.ctx);
         List<AppCheck.App> updates = updates(s.ctx, checks);
