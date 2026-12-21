@@ -97,6 +97,9 @@ final class AmazonPage {
         for (AmazonNode c : n.children) texts(c, found);
     }
 
+    // For a moment, Amazon reports a new description with no width.
+    boolean detailsPlaced() { return detailsBox != null && detailsBox[2] > detailsBox[0]; }
+
     // No row follows below the last one: there is room for more under it.
     boolean atEnd() {
         if (rows.isEmpty()) return false;
@@ -159,7 +162,7 @@ final class AmazonPage {
         for (Row r : rows) if (texts.find(r.title) != null) known++;
         p.title = texts.find(title) != null;
         p.list = heading != null && plainRows && selected >= 0 && known * 2 >= rows.size();
-        p.details = plainDetails && texts.find(details) != null;
+        p.details = plainDetails && detailsPlaced() && texts.find(details) != null;
         p.caption = !p.list && !p.details && selected >= 0 && texts.find(rows.get(selected).title) != null;
         return p;
     }

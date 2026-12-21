@@ -135,6 +135,7 @@ final class AmazonCopy {
         inGrid = false;
         boolean same = page != null && page.kind == read.kind && same(page.title, read.title) && same(page.heading, read.heading);
         if (!same) forget();
+        if (same && !read.detailsPlaced()) read.detailsBox = page.detailsBox;
         page = read;
         boolean captioned = parts.caption;
         parts = read.parts(texts);
