@@ -20,6 +20,7 @@ This is [UkrSoftTech](https://github.com/UkrSoftTech)'s fork of [FireFrame](http
 - **In Ukrainian** on a Ukrainian TV, or when you choose *Українська* under *Settings > Language*.
 - **Amazon's settings in Ukrainian (Beta),** on Fire OS 8. Amazon has no Ukrainian, so FireFrame reads the page and lays a Ukrainian copy over it. See [below](#amazons-settings-in-ukrainian).
 - **Updates of sideloaded apps,** such as MEGOGO and SWEET.TV. FireFrame says when there's a newer version, and opens its download page. No computer needed. See [below](#updates-of-sideloaded-apps).
+- **Help when a purchase fails in MEGOGO,** which needs Google Play for it. FireFrame says why, and shows a QR code to buy on your phone. See [below](#purchases-without-google-play).
 - **Ukrainian apps first:** a new dock starts with MEGOGO, Kyivstar TV, SWEET.TV, YouTube and the Silk browser, as far as they're installed. A dock you've already arranged stays as it is.
 
 What else is different:
@@ -57,6 +58,15 @@ The Appstore only updates its own apps. For all others, FireFrame looks for newe
 - **It's safe to use:** Android refuses an update that isn't signed by the app's own developer.
 - **What APKMirror sees:** the package names of your sideloaded apps and the TV's IP address, in addition to the requests listed under [Settings](#settings). To stop that, switch off *Settings > Updates > Automatic update check*. FireFrame then doesn't look for its own updates either.
 - **Old downloads take up space.** *Files > Delete All Files* in Downloader removes them.
+
+### Purchases without Google Play
+
+A Fire TV has no Google Play. MEGOGO shows its prices there, but after you pick one it only says that it forgot to put a price in. When that happens, FireFrame explains the reason, and shows a QR code that opens megogo.net. Buy the film there on your phone, with the same account, and watch it on the TV: MEGOGO [says](https://megogo.net/en/features) that purchases are available on all your devices.
+
+- **OK or Back** closes the card.
+- **Only then:** FireFrame shows nothing on a TV with Google Play, and nothing for other apps.
+- **Nothing is sent.** FireFrame only compares the message with the ones it knows. The code opens the website, not the film, so search for the film there.
+- **Not on Fire OS 6,** and only while FireFrame has the Home button.
 
 ### Publish a release
 

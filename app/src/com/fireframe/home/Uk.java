@@ -183,6 +183,11 @@ final class Uk {
             {"App hidden", "Застосунок приховано"},
             {"No hidden apps", "Прихованих застосунків немає"},
 
+            {"This TV has no Google Play", "На цьому телевізорі немає Google Play"},
+            {"%s only takes payments through Google Play here, so the purchase didn't work.", "%s тут приймає оплату лише через Google Play, тому купити не вдалося."},
+            {"Buy at %s on your phone, with the same account, and watch it here.", "Купіть на %s з телефона, з тим самим акаунтом, і дивіться тут."},
+            {"Got it", "Зрозуміло"},
+
             {"Clear", "Ясно"},
             {"Mostly clear", "Переважно ясно"},
             {"Partly cloudy", "Мінлива хмарність"},

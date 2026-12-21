@@ -264,6 +264,7 @@ public class Tests {
 
         AmazonTests.run(); // Amazon's settings in Ukrainian
         AppUpdateTests.run(); // App updates
+        PaymentHintTests.run(); // Payment hint
 
         if (failed > 0) { System.out.println(failed + " failed"); System.exit(1); }
         System.out.println("All checks passed");

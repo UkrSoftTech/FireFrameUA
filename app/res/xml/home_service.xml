@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- HomeService needs to know when a new screen opens and which app it belongs to, to press app
      tiles on Amazon's launcher (see launchThroughAmazon), and to press a tile of Amazon's quick menu by its
-     id (see pressAmazonHud). -->
+     id (see pressAmazonHud). Android's short messages are for PaymentHint. -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
-    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowsChanged"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowsChanged|typeNotificationStateChanged"
     android:accessibilityFeedbackType="feedbackGeneric"
     android:accessibilityFlags="flagRetrieveInteractiveWindows|flagReportViewIds"
     android:canRetrieveWindowContent="true"

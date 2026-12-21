@@ -193,6 +193,7 @@ final class L {
         };
         for (String[] e : m) DE.put(e[0], e[1]);
         DE.putAll(AppUpdateTexts.DE); // App updates
+        DE.putAll(PaymentHints.DE); // Payment hint
     }
 
     static boolean german() {
