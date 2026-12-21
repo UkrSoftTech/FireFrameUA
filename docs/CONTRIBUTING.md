@@ -1,0 +1,91 @@
+# Contributing to this fork of FireFrame
+
+Thanks for helping. This page says where a change belongs, how to test and build the code, and which problems are known. For what the app does and how to use it, see the [README](../README.md).
+
+## Where a change belongs
+
+- **In the original.** Whatever isn't about Ukrainian viewers, such as the dock, the wallpapers, the weather or the debloat, is best reported and changed in [FireFrame](https://github.com/dyascj/FireFrame). It reaches this fork with the next version taken over from there.
+- **Here.** The Ukrainian texts, Amazon's settings in Ukrainian, the first apps on the dock, and what makes the fork an app of its own. Issues are switched off in this repository, so send a [pull request](#pull-requests).
+
+If something is wrong on the TV, say which Fire TV it is, its Fire OS version, FireFrame's version, and the scale under Calibrate Display if it's about how something looks. A photo of the TV can show what a screenshot doesn't. Leave out IP addresses and the names of Wi-Fi networks.
+
+## Test
+
+```sh
+sh test.sh
+sh check-fork.sh
+```
+
+- `test.sh` needs only a JDK. It checks the parts that are plain Java, and ends with `All checks passed`.
+- `check-fork.sh` checks the app ID, the version, the update address, the dock and the scripts. It ends with `The fork's identity is in order.`
+
+Both also run in Git Bash on Windows. A bug fix should come with a check that fails without it.
+
+Drawing, and everything else that needs Android, isn't covered. Look at such a change on a real TV. `./test-device.sh <tv-ip>` goes through FireFrame's main features there. It presses keys and reads the screen, and changes nothing permanently. It only knows FireFrame's English and German texts, so set FireFrame to one of these languages first.
+
+## Build
+
+```sh
+./build.sh
+```
+
+It needs Java 17, and platform 34 and build-tools 34.0.0 of the Android SDK. The result is `out/fireframe.apk`. The script is made for macOS and Linux. GitHub also builds every pull request, but doesn't keep that APK.
+
+- **Your build can't update a release.** It's signed with a key of your own, and Android refuses it over an app with another key. Don't uninstall the release for a test: its dock and settings would be lost. Give the test build an app ID of its own instead, by adding `--rename-manifest-package ua.ukrsofttech.fireframe.test` to `aapt2 link` in `build.sh`. Don't commit that.
+- **Only one of the two should have the Home button.** Switch the release's accessibility service back on when you're done.
+- **On Windows, `aapt2 link -A` writes the paths of the assets with backslashes.** The app then crashes as it starts, with `Font asset not found`. If you run the SDK's tools there yourself, leave `-A` out, and add the folder afterwards, from inside `app`: `jar uf0 <path to the APK> assets`.
+
+## Ukrainian texts
+
+- **FireFrame's own** are in [Uk.java](../app/src/com/fireframe/home/Uk.java). `test.sh` names every text that is missing there, and every one that is no longer used.
+- **Amazon's** are in [amazon-uk.txt](../app/assets/amazon-uk.txt), as pairs of `en:` and `uk:`.
+  - Leave the `en:` lines alone. They're how FireFrame recognises a text, so they must be exactly what the TV shows.
+  - Keep placeholders such as `%1$s` and `$(pn)`. Their order may change.
+  - A text that stays in English on purpose goes in as a comment, `# en: …`.
+  - A description has room for 18 lines on the TV. The longest one seen there needs 13.
+
+After an update of Fire OS, `./amazon-texts.sh <tv-ip>` lists Amazon's new short texts, and with `--long` also the longer ones.
+
+## Amazon's settings in Ukrainian
+
+| File in `app/src/com/fireframe/home` | What it does |
+| --- | --- |
+| `AmazonSettings.java` | Reads the page in front through the accessibility service, and shows the copy over it |
+| `AmazonPage.java` | Works out what a page shows, and which parts to leave alone |
+| `AmazonTexts.java` | Finds the Ukrainian text for one of Amazon's |
+| `AmazonCopy.java` | Decides what is drawn, and when |
+| `AmazonView.java` | Draws it. Needs Android, so `test.sh` doesn't cover it |
+
+The pages in [test/amazon](../test/amazon) were recorded on a TV, and the checks go through them. The rule for every change: when in doubt, show Amazon's own page.
+
+## Checked on a real TV
+
+On 2026-12-21, on a Fire TV Stick 4K Plus with Fire OS 8.1.8.6:
+- 95 settings with a Ukrainian description. None was cut off.
+- No second box with the description on the Network page.
+- Installing 1.4.1.1 from its GitHub release over 1.4.0.3. The dock and the Home button stayed.
+
+Not checked yet:
+- Amazon's settings in Ukrainian on any other Fire TV.
+- Descriptions that only other models show.
+
+## Known issues
+
+- **Minor: a thin grey border in the tiles of Amazon's settings,** around the part with the Ukrainian name. Seen in 1.4.1.1 on the 4K Plus, with Calibrate Display at 2%. Before 1.4.1.1 it was black and easy to see.
+  - **Why:** below 100%, the TV shrinks FireFrame's layer and Amazon's page separately, and mixes the edge of the grey patch with what is next to it. Since 1.4.1.1, that is a nearly invisible grey rim instead of nothing. The rim is probably too faint to keep its colour: at an alpha of 3, the tile's `#3A3A3A` is stored as about `#555555`, which is lighter than the tile.
+  - **What to try,** in `grid()` of `AmazonView.java`: set the rim's alpha to 22, which keeps `#3A3A3A`. The rim lies on a tile of the same colour, so it still can't be seen. If a border stays, fade the patch out over 8 to 14 pixels instead. Both widths showed no border in a test on the same stick. Check that the English name stays covered.
+  - **How to check:** only by eye on the TV, with Calibrate Display below 100%. Screenshots never show the border.
+
+## Take over a newer FireFrame
+
+Merge the original's release into a branch, then run both checks. A merge can bring back the original's app ID, version or update address, and `check-fork.sh` finds that. New texts of FireFrame need a Ukrainian one in `Uk.java`, and `test.sh` lists them.
+
+## Pull requests
+
+1. Make a branch from `main`, and keep to one change.
+2. Run `sh test.sh` and `sh check-fork.sh`.
+3. Update the [README](../README.md) if users will notice the change. What only matters to developers belongs on this page.
+4. Start the commit message with a verb, like the history: "Show no box beside a description that is in Ukrainian already".
+5. Open the pull request against this repository's `main`. GitHub may suggest the original's. Say what you changed, how you tested it, and on which Fire TV.
+
+Publishing a release is described [in the README](../README.md#publish-a-release).
