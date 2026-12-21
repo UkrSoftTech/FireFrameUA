@@ -21,7 +21,7 @@ final class AmazonView extends View {
     private final AmazonCopy copy;
     private final Runnable failed;
     private final Paint background = new Paint(), selected = new Paint(Paint.ANTI_ALIAS_FLAG), caption = new Paint(Paint.ANTI_ALIAS_FLAG),
-            tile = new Paint();
+            tile = new Paint(), rim = new Paint();
     private final TextPaint text = new TextPaint(Paint.ANTI_ALIAS_FLAG);
     private int shadedFrom, shadedTo;
     private float scale = 1;
@@ -33,6 +33,8 @@ final class AmazonView extends View {
         background.setColor(BACKGROUND);
         caption.setColor(CAPTION);
         tile.setColor(TILE);
+        rim.setColor(TILE);
+        rim.setAlpha(3); // of 255: can't be seen
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
     }
 
@@ -78,13 +80,17 @@ final class AmazonView extends View {
 
     // Only the names. The lower part of a tile is covered, which hides the name at both sizes a tile can have, so
     // this needn't follow Amazon's animation. The heading isn't in what can be read; its place was measured.
+    // With Calibrate Display below 100%, the TV shrinks this window by itself, before it's laid over Amazon's. What is
+    // empty counts as black then, and would leave a dark line around the covered part. The rim keeps it away from there.
     private void grid(Canvas c, AmazonCopy.Frame f) {
         c.drawRect(px(90), px(40), px(420), px(100), background);
         StaticLayout l = layout(copy.translated("Settings"), 28, 28, TITLE, px(600), 1, Layout.Alignment.ALIGN_NORMAL);
         draw(c, l, px(102), px(66) - l.getHeight() / 2f);
         for (AmazonPage.Tile t : f.page.tiles) {
             int top = t.nameBox[1] - px(8), left = t.box[0] + px(14), right = t.box[2] - px(14);
-            c.drawRect(left, top, right, t.box[3] - px(14), tile);
+            int bottom = t.box[3] - px(14), wide = px(6);
+            c.drawRect(left - wide, top - wide, right + wide, bottom + wide, rim);
+            c.drawRect(left, top, right, bottom, tile);
             draw(c, layout(copy.translated(t.name), 28, 28, TITLE, right - left, 2, Layout.Alignment.ALIGN_CENTER), left, t.nameBox[1]);
         }
     }
