@@ -34,8 +34,8 @@ final class AmazonSettings {
         "com.amazon.tv.legal.notices.", "com.amazon.tv.parentalcontrols.",
     };
     static final String PANEL = "com.amazon.tv.quicksettings.ui"; // opens over any page with a long press on Home
-    static final int MORE_EVENTS = AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED | AccessibilityEvent.TYPE_VIEW_FOCUSED
-            | AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED; // the last one for Android's short messages
+    static final int MORE_EVENTS = AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED | AccessibilityEvent.TYPE_VIEW_FOCUSED;
+    // Android's short messages aren't among them: the service always gets those, for PaymentHint.
     // Without this flag Android leaves out the icons in a list, and the copy would hide them.
     static final int MORE_VIEWS = AccessibilityServiceInfo.FLAG_INCLUDE_NOT_IMPORTANT_VIEWS;
     static final int MOST_NODES = 600; // a page has about 40

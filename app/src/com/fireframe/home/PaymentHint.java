@@ -1,0 +1,166 @@
+package com.fireframe.home;
+
+import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.PixelFormat;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.GradientDrawable;
+import android.os.SystemClock;
+import android.util.Log;
+import android.view.Gravity;
+import android.view.KeyEvent;
+import android.view.WindowManager;
+import android.view.accessibility.AccessibilityEvent;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import java.io.IOException;
+import java.io.InputStream;
+
+// Fire TVs have no Google Play, and an app that needs it for a purchase may only say that something went wrong. This
+// recognises such a message (see PaymentHints), and explains it on a card over the app, with a QR code to buy on a
+// phone. Nothing is sent: the message is only compared, and the code is a picture in the app.
+final class PaymentHint {
+    static final int TOO_SOON = 800; // ms in which keys do nothing: they were meant for the app underneath
+
+    private final HomeService service;
+    private Card card;
+    private PaymentHints.App app; // the one the card is about
+
+    PaymentHint(HomeService service) {
+        this.service = service;
+    }
+
+    // Whatever goes wrong here must not take the Home button with it, so it ends here.
+    void event(AccessibilityEvent e) {
+        try {
+            handle(e);
+        } catch (Throwable t) {
+            Log.w("FireFrame", "No hint about the payment", t);
+            close();
+        }
+    }
+
+    private void handle(AccessibilityEvent e) throws IOException {
+        String pkg = String.valueOf(e.getPackageName());
+        if (e.getEventType() == AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED) {
+            if (card != null || !String.valueOf(e.getClassName()).contains("Toast")) return;
+            PaymentHints.App found = PaymentHints.find(pkg, String.valueOf(e.getText()));
+            if (found != null && !left() && !googlePlay() && !Safe.active(service)) show(found);
+        } else if (e.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && card != null) {
+            // Another app came to the front, or Amazon's launcher: the card has nothing to do there.
+            if (!pkg.equals(app.pkg) && !pkg.equals(service.getPackageName()) && !HomeService.IGNORED.contains(pkg)) close();
+        }
+    }
+
+    // The message can come late, when the app was left with Home already.
+    private boolean left() {
+        return service.showing || String.valueOf(HomeService.front).startsWith(HomeService.AMAZON_HOME + "/");
+    }
+
+    // With Google Play, the app's own message may be true. One that is switched off doesn't count.
+    private boolean googlePlay() {
+        try {
+            return service.getPackageManager().getApplicationInfo("com.android.vending", 0).enabled;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        }
+    }
+
+    private void show(PaymentHints.App about) throws IOException {
+        Card made = new Card(about);
+        service.wm.addView(made, new WindowManager.LayoutParams(
+                WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT,
+                WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY, HomeService.SHOWN, PixelFormat.TRANSLUCENT));
+        app = about;
+        card = made;
+        made.button.requestFocus();
+    }
+
+    void close() {
+        if (card == null) return;
+        try { service.wm.removeViewImmediate(card); } catch (RuntimeException e) { /* already gone */ }
+        card = null;
+        app = null;
+    }
+
+    private final class Card extends FrameLayout {
+        final long since = SystemClock.uptimeMillis();
+        final FrameLayout button;
+
+        Card(PaymentHints.App about) throws IOException {
+            super(service);
+            HomeScreen s = service.overlay; // for its fonts and its measures
+            setBackgroundColor(0xB3000000);
+
+            LinearLayout box = new LinearLayout(service);
+            box.setOrientation(LinearLayout.HORIZONTAL);
+            box.setGravity(Gravity.CENTER_VERTICAL);
+            GradientDrawable bg = new GradientDrawable();
+            bg.setColor(0xF7202024);
+            bg.setCornerRadius(s.px(36));
+            box.setBackground(bg);
+            box.setPadding(s.px(72), s.px(64), s.px(72), s.px(64));
+
+            LinearLayout words = new LinearLayout(service);
+            words.setOrientation(LinearLayout.VERTICAL);
+            words.addView(text(s, L.t("This TV has no Google Play"), 44, true));
+            words.addView(text(s, String.format(L.t("%s only takes payments through Google Play here, so the purchase didn't work."), about.name), 30, false), below(s, 32));
+            words.addView(text(s, String.format(L.t("Buy at %s on your phone, with the same account, and watch it here."), about.site), 30, false), below(s, 22));
+            button = s.focusTile(22, 1f);
+            TextView label = text(s, L.t("Got it"), 30, true);
+            label.setPadding(s.px(48), s.px(20), s.px(48), s.px(20));
+            button.addView(label, new FrameLayout.LayoutParams(-2, -2));
+            button.setOnClickListener(v -> close());
+            LinearLayout.LayoutParams lp = below(s, 44);
+            lp.width = -2;
+            words.addView(button, lp);
+            box.addView(words, new LinearLayout.LayoutParams(s.px(800), -2));
+
+            Bitmap code;
+            try (InputStream in = service.getAssets().open(about.picture)) {
+                code = BitmapFactory.decodeStream(in);
+            }
+            if (code == null) throw new IOException("No picture in " + about.picture);
+            // One pixel per module, so it's only ever enlarged by whole numbers, and stays sharp.
+            BitmapDrawable sharp = new BitmapDrawable(service.getResources(), code);
+            sharp.setFilterBitmap(false);
+            ImageView picture = new ImageView(service);
+            picture.setScaleType(ImageView.ScaleType.FIT_XY);
+            picture.setImageDrawable(sharp);
+            int side = code.getWidth() * Math.max(1, s.px(11));
+            LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(side, side);
+            plp.leftMargin = s.px(72);
+            box.addView(picture, plp);
+
+            addView(box, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
+        }
+
+        private TextView text(HomeScreen s, String words, float size, boolean strong) {
+            TextView t = new TextView(service);
+            s.style(t, size, strong ? s.semibold : s.medium);
+            t.setLineSpacing(0, 1.2f);
+            t.setText(words);
+            return t;
+        }
+
+        private LinearLayout.LayoutParams below(HomeScreen s, int gap) {
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+            lp.topMargin = s.px(gap);
+            return lp;
+        }
+
+        @Override
+        public boolean dispatchKeyEvent(KeyEvent e) {
+            if (SystemClock.uptimeMillis() - since < TOO_SOON) return true;
+            if (e.getKeyCode() == KeyEvent.KEYCODE_BACK) {
+                if (e.getAction() == KeyEvent.ACTION_UP) close();
+                return true;
+            }
+            return super.dispatchKeyEvent(e);
+        }
+    }
+}

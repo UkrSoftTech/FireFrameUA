@@ -66,6 +66,22 @@ if grep -qF 'Nothing leaves the TV' app/src/com/fireframe/home/Welcome.java; the
   problem "The setup guide in Welcome.java says that nothing leaves the TV, but the app updates ask APKMirror."
 fi
 
+# The hint about payments without Google Play is called from FireFrame's own files too.
+hint() {
+  [ "$(grep -cF "$2" "app/src/com/fireframe/home/$1")" -eq "${3:-1}" ] \
+    || problem "$1 should have this line${3:+ $3 times}, for the payment hint: $2. See docs/CONTRIBUTING.md."
+}
+hint HomeService.java 'PaymentHint payments;'
+hint HomeService.java 'payments = new PaymentHint(this);'
+hint HomeService.java 'if (payments != null) payments.event(e);'
+hint HomeService.java 'if (payments != null) payments.close();' 2
+hint L.java 'DE.putAll(PaymentHints.DE);'
+grep -qF 'typeNotificationStateChanged' app/res/xml/home_service.xml \
+  || problem "home_service.xml doesn't ask for typeNotificationStateChanged any more, which the payment hint needs."
+if sed -n '/int MORE_EVENTS = /,/;/p' app/src/com/fireframe/home/AmazonSettings.java | grep -qF 'TYPE_NOTIFICATION_STATE_CHANGED'; then
+  problem "AmazonSettings.java would switch off the messages that the payment hint needs, once Amazon's settings close."
+fi
+
 if [ -n "$TAG" ]; then
   [ "$TAG" = "v$name" ] || problem "The tag $TAG doesn't fit version $name."
   # Android and firetv go by the code, so a release with an old one would never reach a stick.

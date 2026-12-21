@@ -53,6 +53,7 @@ public class HomeService extends AccessibilityService {
     long hudClosedUntil; // while closing, Amazon's menu must not bring ours up again
     boolean safeToasted; // the "paused" message is shown once per service lifetime
     AmazonSettings amazon; // lays a Ukrainian copy over Amazon's settings
+    PaymentHint payments; // Payment hint
     final Runnable hideNow = this::hide;
     // Amazon's launcher sends this, unguarded, from its own goHome. It can reach us a little before the
     // launcher's window has drawn, so we cover sooner than the accessibility event alone would let us.
@@ -62,6 +63,7 @@ public class HomeService extends AccessibilityService {
             if (SystemClock.elapsedRealtime() < ignoreHomeUntil) return;
             pausedUntil = 0;
             if (amazon != null) amazon.leave();
+            if (payments != null) payments.close(); // Payment hint
             cover();
         }
     };
@@ -153,6 +155,7 @@ public class HomeService extends AccessibilityService {
         attach();
         amazon = new AmazonSettings(this, wm); // above the home screen, below the night veil
         amazon.attach();
+        payments = new PaymentHint(this); // Payment hint
         registerReceiver(homePressed, new IntentFilter("com.amazon.tv.launcher.HOME_PRESSED"));
     }
 
@@ -161,6 +164,7 @@ public class HomeService extends AccessibilityService {
         unregisterReceiver(homePressed);
         setNightVeil(0); // needs running, so before it is cleared below
         if (amazon != null) amazon.detach();
+        if (payments != null) payments.close(); // Payment hint
         if (added) wm.removeViewImmediate(overlay);
         added = false;
         running = null;
@@ -183,8 +187,10 @@ public class HomeService extends AccessibilityService {
     @Override
     public void onAccessibilityEvent(AccessibilityEvent e) {
         if (amazon != null) amazon.event(e);
-        // While Amazon's settings are open, AmazonSettings asks for more kinds of events. Below, every event of
-        // Amazon's launcher means that its home screen opens, so they must not get there.
+        if (payments != null) payments.event(e); // Payment hint
+        // While Amazon's settings are open, AmazonSettings asks for more kinds of events, and PaymentHint always
+        // gets Android's short messages. Below, every event of Amazon's launcher means that its home screen opens,
+        // so they must not get there.
         if (e.getEventType() != AccessibilityEvent.TYPE_WINDOWS_CHANGED
                 && e.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return;
         // Amazon's menu window is listed as soon as it is added, before its content draws: earlier than window-state.

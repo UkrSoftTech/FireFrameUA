@@ -5,7 +5,7 @@ Thanks for helping. This page says where a change belongs, how to test and build
 ## Where a change belongs
 
 - **In the original.** Whatever isn't about Ukrainian viewers, such as the dock, the wallpapers, the weather or the debloat, is best reported and changed in [FireFrame](https://github.com/dyascj/FireFrame). It reaches this fork with the next version taken over from there.
-- **Here.** The Ukrainian texts, Amazon's settings in Ukrainian, the updates of sideloaded apps, the first apps on the dock, and what makes the fork an app of its own. Issues are switched off in this repository, so send a [pull request](#pull-requests).
+- **Here.** The Ukrainian texts, Amazon's settings in Ukrainian, the updates of sideloaded apps, the hint about payments without Google Play, the first apps on the dock, and what makes the fork an app of its own. Issues are switched off in this repository, so send a [pull request](#pull-requests).
 
 If something is wrong on the TV, say which Fire TV it is, its Fire OS version, FireFrame's version, and the scale under Calibrate Display if it's about how something looks. A photo of the TV can show what a screenshot doesn't. Leave out IP addresses and the names of Wi-Fi networks.
 
@@ -84,6 +84,35 @@ The original doesn't have this. So that its next version is easy to take over, i
 
 The rules of APKMirror allow reading its pages, 3 seconds apart, but not downloading. So FireFrame only opens the page. Keep it that way: no faster requests, no other user agent, and nothing to get around a refusal. The pages in [test/apkmirror](../test/apkmirror) were recorded there, and the checks go through them.
 
+## Payments without Google Play
+
+An app that can only be paid through Google Play may say something misleading when it's missing. FireFrame recognises such a message through the accessibility service, and explains it on a card with a QR code.
+
+| File in `app/src/com/fireframe/home` | What it does |
+| --- | --- |
+| `PaymentHints.java` | The list of apps with their messages, and the German texts. The Ukrainian ones are in `Uk.java` |
+| `PaymentHint.java` | Gets the service's events, looks for Google Play, and shows the card. Needs Android, so `test.sh` doesn't cover it |
+
+**To add an app,** see first on a TV that its payment really fails without Google Play. A card would be in the way of an app that takes cards itself. Then add to `APPS` in `PaymentHints.java`:
+
+1. The package, the name, and the website where one can buy with the same account.
+2. A part of the message, exactly as the TV shows it, in each language of the app. It must be one of Android's short messages, a toast. FireFrame doesn't hear of texts within a page.
+3. A QR code to the website, in `app/assets/pay`: a PNG with one pixel per module and a white border of 4. Read it with a phone before you commit it.
+
+The original doesn't have this. Its files have these lines, each marked `// Payment hint`:
+
+| File | Place | Line |
+| --- | --- | --- |
+| `HomeService.java` | after the field `amazon` | `PaymentHint payments;` |
+| `HomeService.java` | `onServiceConnected`, after `amazon.attach();` | `payments = new PaymentHint(this);` |
+| `HomeService.java` | `onAccessibilityEvent`, after the line with `amazon.event(e);` | `if (payments != null) payments.event(e);` |
+| `HomeService.java` | in `homePressed`, before `cover();`, and in `onUnbind`, after the line with `amazon.detach();` | `if (payments != null) payments.close();` |
+| `L.java` | after the line with `AppUpdateTexts.DE` | `DE.putAll(PaymentHints.DE);` |
+
+`home_service.xml` also has to ask for `typeNotificationStateChanged`. `check-fork.sh` looks for all of it.
+
+Why FireFrame doesn't make the payment work, as tried on a 4K Plus on 2026-12-21 with MEGOGO 4.15.0: MEGOGO's server only offers Google Play there. An app that stands in for Google's billing service gets as far as the refusal. microG is refused by Google, because without root it isn't signed like the Play Store.
+
 ## Checked on a real TV
 
 On 2026-12-21, on a Fire TV Stick 4K Plus with Fire OS 8.1.8.6:
@@ -96,8 +125,13 @@ On 2026-12-21, on a Fire TV Stick 4K Plus with Fire OS 8.1.8.6:
   - One check at a time, none during the setup guide, and none with the automatic check off. Without a connection, the check failed at once, and the next one came when the home screen appeared more than 10 minutes later.
   - SWEET.TV updated to 3.63.2 with the remote, from the gear's menu to the installed app. FireFrame stopped offering it at once. Downloader didn't offer to open the `.apkm` file, so FireFrame now says to open it with APKMirror Installer: as the page opens, and on the home screen until the update is installed.
   - Downloader or APKMirror Installer missing: its page opened. The message wasn't seen over the Appstore.
+- The payment hint, in a test build with MEGOGO 4.15.0, on a TV in Ukrainian:
+  - The card appeared after a price was picked, and a phone read the QR code.
+  - OK, Back and Home closed it. A second OK right after it appeared didn't.
+  - It still appeared after Amazon's settings had been opened and left.
 
 Not checked yet:
+- The payment hint on any other Fire TV, and in German or English. Nor whether a film bought on megogo.net plays on the TV: that is what MEGOGO says.
 - Amazon's settings in Ukrainian on any other Fire TV.
 - Descriptions that only other models show.
 - App updates on any other Fire TV. On Fire OS 7, the Appstore's page for Downloader could be covered by FireFrame; there is a fix for it that was never tried there.
@@ -111,7 +145,7 @@ Not checked yet:
 
 ## Take over a newer FireFrame
 
-Merge the original's release into a branch, then run both checks. A merge can bring back the original's app ID, version or update address, and `check-fork.sh` finds that. It also names each line of the [app updates](#app-updates) that a merge has lost: put it back at the place in the table there. New texts of FireFrame need a Ukrainian one in `Uk.java`, and `test.sh` lists them.
+Merge the original's release into a branch, then run both checks. A merge can bring back the original's app ID, version or update address, and `check-fork.sh` finds that. It also names each line of the [app updates](#app-updates) and the [payment hint](#payments-without-google-play) that a merge has lost: put it back at the place in the table there. New texts of FireFrame need a Ukrainian one in `Uk.java`, and `test.sh` lists them.
 
 ## Pull requests
 

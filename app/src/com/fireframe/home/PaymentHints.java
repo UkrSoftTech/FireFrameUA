@@ -1,0 +1,56 @@
+package com.fireframe.home;
+
+import java.util.HashMap;
+import java.util.Map;
+
+// Apps that can only be paid through Google Play here, and the message each shows when that fails. For another app,
+// add an entry to APPS and its QR code to assets/pay, see docs/CONTRIBUTING.md. Only for one whose payment was seen to
+// fail on a TV: a hint would be in the way of an app that takes cards itself.
+final class PaymentHints {
+    private PaymentHints() {}
+
+    static final class App {
+        final String pkg, name, site, picture;
+        final String[] messages; // a part of the message is enough, in each of the app's languages
+
+        App(String pkg, String name, String site, String picture, String... messages) {
+            this.pkg = pkg;
+            this.name = name;
+            this.site = site;
+            this.picture = picture;
+            this.messages = messages;
+        }
+    }
+
+    static final App[] APPS = {
+        // Says that it forgot to put a price in, when no way to pay is left. Texts of version 4.15.0.
+        new App("com.megogo.application", "MEGOGO", "megogo.net", "pay/megogo.png",
+                "Схоже ми забули вказати ціну",
+                "Похоже мы забыли указать цену",
+                "It seems we have forgotten to put a price in",
+                "Біз бағаны қосуды ұмытып кеткен",
+                "zapomnieliśmy podać cenę",
+                "am uitat să specificăm prețul",
+                "Šķiet, ka cena nav norādīta"),
+    };
+
+    // The app whose payment just failed for want of Google Play, or null.
+    static App find(String pkg, CharSequence message) {
+        if (pkg == null || message == null) return null;
+        String text = message.toString();
+        for (App app : APPS) {
+            if (!app.pkg.equals(pkg)) continue;
+            for (String part : app.messages) if (text.contains(part)) return app;
+        }
+        return null;
+    }
+
+    // The German texts. They are here and not in L, so that taking over a later FireFrame stays easy.
+    static final Map<String, String> DE = new HashMap<>();
+    static {
+        DE.put("This TV has no Google Play", "Auf diesem TV gibt es kein Google Play");
+        DE.put("%s only takes payments through Google Play here, so the purchase didn't work.", "%s nimmt Zahlungen hier nur über Google Play an, deshalb hat der Kauf nicht geklappt.");
+        DE.put("Buy at %s on your phone, with the same account, and watch it here.", "Kaufe auf %s mit dem Handy, mit demselben Konto, und schau hier.");
+        DE.put("Got it", "Verstanden");
+    }
+}
