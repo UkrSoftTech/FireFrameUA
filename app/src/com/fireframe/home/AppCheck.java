@@ -52,8 +52,12 @@ final class AppCheck {
 
     // The time to note for a check that ended with failure, or with null. If the TV was offline, APKMirror wasn't
     // asked at all, so the next check may come after 10 minutes and not after a day.
-    static long noted(long now, Exception failure) {
-        return failure instanceof UnknownHostException ? now - DAY + OFFLINE : now;
+    static long noted(long now, Throwable failure) {
+        return offline(failure) ? now - DAY + OFFLINE : now;
+    }
+
+    static boolean offline(Throwable failure) {
+        return failure instanceof UnknownHostException;
     }
 
     // Checks all these apps. What is found is kept app by app, also if APKMirror refuses halfway.

@@ -131,6 +131,7 @@ final class AppUpdateTests {
         check("a version after other signs", "4.15.0".equals(ApkMirror.versionOf("MEGOGO: Live TV &#038; movies (Android TV) 4.15.0 by MEGOGO")));
         check("a version with a build in brackets", "3.0.2".equals(ApkMirror.versionOf("APKMirror Installer (Official) 3.0.2 (44-17ea75d) by APKMirror")));
         check("a version without a dot", "17".equals(ApkMirror.versionOf("Google Services Framework 17 by Google LLC")));
+        check("a version with a v", "24.1".equals(ApkMirror.versionOf("SmartTube v24.1 by Yuriy L")));
         check("a number in the name isn't a version", ApkMirror.versionOf("Channel 5 TV by Channel 5") == null);
         check("a title without a version", ApkMirror.versionOf("") == null && ApkMirror.versionOf("App by Dev") == null);
     }
@@ -215,6 +216,8 @@ final class AppUpdateTests {
         check("a range of densities", offered(variant(link("a"), 31, "APK", "noarch", "Android 5.0+", "480-640dpi"),
                 variant(link("b"), 30, "APK", "noarch", "Android 5.0+", "120-640dpi")).code == 30);
         check("then the higher version code", offered(fits("a", 30), fits("b", 31)).code == 31);
+        check("a variant that isn't newer doesn't hide one that is", offered(variant(link("a"), 9, "APK", "noarch", "Android 5.0+", "320dpi"),
+                variant(link("b"), 30, "APK", "noarch", "Android 5.0+", "240dpi")).code == 30);
         check("a version code that isn't higher than the installed one", new Site().with(feed("dev/app"), releases("3.0"))
                 .with(release("3.0"), variants(fits("a", 10))).mirror().newest("dev/app", "1.0", 10, null) == null);
         check("a page elsewhere isn't used", offered(variant("https://example.com/apk/dev/app/x/y-download/", 30, "APK", "noarch", "Android 5.0+", "nodpi")).code == 20
@@ -240,6 +243,9 @@ final class AppUpdateTests {
     static void failures() throws Exception {
         String blocked = "<html><title>Just a moment...</title></html>"; // answered with 200, like a normal page
         check("a search that is blocked", fails(() -> new Site().with(search("a.b"), blocked).mirror().findPage("a.b")));
+        // Every real search also lists popular apps, so one without any link looks different now.
+        check("a search that looks different", fails(() -> new Site().with(search("a.b"),
+                file("search-megogo.html").replace("class=\"fontBlack\"", "class=\"title\"")).mirror().findPage("a.b")));
         check("a page of an app that is blocked", fails(() -> new Site().with(search("a.b"), found("d/app"))
                 .with("/apk/d/app/", blocked).mirror().findPage("a.b")));
         check("a feed that is blocked", fails(() -> new Site().with(feed("dev/app"), blocked).mirror().newest("dev/app", "1.0", 10, null)));

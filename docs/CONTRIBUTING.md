@@ -80,7 +80,7 @@ The original doesn't have this. So that its next version is easy to take over, i
 | `SettingsPages.java` | first line of a row's click listener, in `openSettingsPage` | `if (AppUpdates.owns(st.key)) { AppUpdates.open(s, v); return; }` |
 | `L.java` | after `for (String[] e : m) DE.put(e[0], e[1]);` | `DE.putAll(AppUpdateTexts.DE);` |
 
-`check-fork.sh` names every line that is missing.
+`check-fork.sh` names every line that is missing. It also checks two settings of FireFrame that `AppUpdates.java` reads, and that the setup guide doesn't promise again that nothing leaves the TV.
 
 The rules of APKMirror allow reading its pages, 3 seconds apart, but not downloading. So FireFrame only opens the page. Keep it that way: no faster requests, no other user agent, and nothing to get around a refusal. The pages in [test/apkmirror](../test/apkmirror) were recorded there, and the checks go through them.
 
@@ -90,10 +90,16 @@ On 2026-12-21, on a Fire TV Stick 4K Plus with Fire OS 8.1.8.6:
 - 95 settings with a Ukrainian description. None was cut off.
 - No second box with the description on the Network page.
 - Installing 1.4.1.1 from its GitHub release over 1.4.0.3. The dock and the Home button stayed.
+- App updates, in a test build:
+  - The first check took 80 seconds and 22 requests, 3 seconds apart, and later ones 20 seconds and 6 requests. It found the pages of all six sideloaded apps that APKMirror has, and offered SWEET.TV 3.63.2 over 3.63.0.
+  - The message on the home screen, the entry in the gear's menu, and the menu under *Settings > Updates > Apps*, also with ten apps. The page of the right variant opened in Downloader.
+  - One check at a time, none during the setup guide, and none with the automatic check off. Without a connection, "Check failed", and another try after 10 minutes.
+  - Downloader or APKMirror Installer missing: its page opened. The message wasn't seen over the Appstore.
 
 Not checked yet:
 - Amazon's settings in Ukrainian on any other Fire TV.
 - Descriptions that only other models show.
+- App updates on any other Fire TV. On Fire OS 7, the Appstore's page for Downloader could be covered by FireFrame; there is a fix for it that was never tried there.
 
 ## Known issues
 

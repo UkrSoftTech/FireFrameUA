@@ -46,7 +46,7 @@ final class ApkMirror {
     private static final Pattern CODE = Pattern.compile("colorLightBlack\">(\\d{1,18})<");
     private static final Pattern BUNDLE = Pattern.compile("apkm-badge[^>]*>BUNDLE<");
     private static final Pattern CELL = Pattern.compile("<div class=\"table-cell[^\"]*\">([^<]*)</div>");
-    private static final Pattern DOTTED = Pattern.compile("(?:^|\\s)(\\d+(?:\\.\\d+)+)");
+    private static final Pattern DOTTED = Pattern.compile("(?:^|\\s)v?(\\d+(?:\\.\\d+)+)");
     private static final Pattern ANDROID = Pattern.compile("Android (\\d+)(?:\\.(\\d+))?(L)?");
     private static final Pattern DPI = Pattern.compile("(\\d+)(?:-(\\d+))?");
 
@@ -74,7 +74,8 @@ final class ApkMirror {
     // Where APKMirror has the app, as "developer/app", or null if it doesn't. A phone and a TV edition can have the
     // same package, so those for Android TV come first. The page's link to Google Play tells whether it's the app.
     String findPage(String pkg) throws IOException {
-        String results = get("/?post_type=app_release&searchtype=app&s=" + pkg, "appRow");
+        // Every search also lists popular apps, with links to one of their releases. So the sign is there without a result.
+        String results = get("/?post_type=app_release&searchtype=app&s=" + pkg, "<a class=\"fontBlack\" href=\"/apk/");
         List<String> tv = new ArrayList<>(), others = new ArrayList<>();
         for (Matcher m = FOUND.matcher(results); m.find(); ) {
             if (!m.group(1).contains("..")) (m.group(2).toLowerCase(java.util.Locale.ROOT).contains("android tv") ? tv : others).add(m.group(1));
@@ -103,8 +104,8 @@ final class ApkMirror {
             if (known != null && known.version.equals(v)) return known;
             read++;
             try {
-                Update u = best(v, get(m.group(2), "variants-table"));
-                if (u != null && u.code > code) return u;
+                Update u = best(v, code, get(m.group(2), "variants-table"));
+                if (u != null) return u;
             } catch (Gone e) {
                 // The release before it, then.
             }
@@ -122,9 +123,9 @@ final class ApkMirror {
         return last.matches("\\d+") ? last : null;
     }
 
-    // The variant on a release's page that suits this TV best: the closest density, then the highest version code,
-    // then a plain APK before a bundle. Null if none fits.
-    private Update best(String version, String html) throws IOException {
+    // The variant on a release's page that suits this TV best, of those newer than the installed version code: the
+    // closest density, then the highest version code, then a plain APK before a bundle. Null if none fits.
+    private Update best(String version, long installed, String html) throws IOException {
         Update best = null;
         int bestDistance = 0;
         boolean any = false;
@@ -137,6 +138,7 @@ final class ApkMirror {
             while (n < 3 && cell.find()) cells[n++] = cell.group(1);
             if (n < 3 || !link.find() || link.group(1).contains("..") || !runs(cells[0]) || apiLevel(cells[1]) > sdk) continue;
             Update u = new Update(version, Long.parseLong(code.group(1)), link.group(1), BUNDLE.matcher(row).find());
+            if (u.code <= installed) continue;
             int distance = distance(cells[2]);
             if (best == null || distance < bestDistance || distance == bestDistance
                     && (u.code > best.code || u.code == best.code && best.bundle && !u.bundle)) {
