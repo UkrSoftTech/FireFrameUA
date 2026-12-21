@@ -63,7 +63,8 @@ The Appstore only updates its own apps. For all others, FireFrame looks for newe
 
 A Fire TV has no Google Play. MEGOGO shows its prices there, but after you pick one it only says that it forgot to put a price in. When that happens, FireFrame explains the reason, and shows a QR code that opens megogo.net. Buy the film there on your phone, with the same account, and watch it on the TV: MEGOGO [says](https://megogo.net/en/features) that purchases are available on all your devices.
 
-- **OK or Back** closes the card.
+- **On the TV itself:** move right to the QR code and press OK. That opens megogo.net in Silk, if you have it. It may not get you to the payment: on a Fire TV Stick 4K Plus in December 2026, signing in worked, but the film's page asked for another browser. The phone is the safer way.
+- **OK on the button, or Back,** closes the card.
 - **Only then:** FireFrame shows nothing on a TV with Google Play, and nothing for other apps.
 - **Nothing is sent.** FireFrame only compares the message with the ones it knows. The code opens the website, not the film, so search for the film there.
 - **Not on Fire OS 6,** and only while FireFrame has the Home button.

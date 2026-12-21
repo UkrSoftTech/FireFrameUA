@@ -52,5 +52,6 @@ final class PaymentHints {
         DE.put("%s only takes payments through Google Play here, so the purchase didn't work.", "%s nimmt Zahlungen hier nur über Google Play an, deshalb hat der Kauf nicht geklappt.");
         DE.put("Buy at %s on your phone, with the same account, and watch it here.", "Kaufe auf %s mit dem Handy, mit demselben Konto, und schau hier.");
         DE.put("Got it", "Verstanden");
+        DE.put("Open here in Silk", "Hier in Silk öffnen");
     }
 }
