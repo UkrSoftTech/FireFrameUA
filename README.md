@@ -19,6 +19,7 @@ This is [UkrSoftTech](https://github.com/UkrSoftTech)'s fork of [FireFrame](http
 
 - **In Ukrainian** on a Ukrainian TV, or when you choose *Українська* under *Settings > Language*.
 - **Amazon's settings in Ukrainian (Beta),** on Fire OS 8. Amazon has no Ukrainian, so FireFrame reads the page and lays a Ukrainian copy over it. See [below](#amazons-settings-in-ukrainian).
+- **Updates of sideloaded apps,** such as MEGOGO and SWEET.TV. FireFrame says when there's a newer version, and opens its download page. No computer needed. See [below](#updates-of-sideloaded-apps).
 - **Ukrainian apps first:** a new dock starts with MEGOGO, Kyivstar TV, SWEET.TV, YouTube and the Silk browser, as far as they're installed. A dock you've already arranged stays as it is.
 
 What else is different:
@@ -41,6 +42,21 @@ While FireFrame is in Ukrainian, so are the settings of the Fire TV: the grid th
 - **To switch it off:** FireFrame's settings, *Fire TV settings in Ukrainian (Beta)*. Tested on a Fire TV Stick 4K Plus with Fire OS 8.1.8.6.
 
 For the maintainer: an update of Fire OS can bring new texts, which then show up in English. `./amazon-texts.sh <tv-ip>` lists them. Their translations go into [amazon-uk.txt](app/assets/amazon-uk.txt).
+
+### Updates of sideloaded apps
+
+The Appstore only updates its own apps. For all others, FireFrame looks for newer versions on [APKMirror](https://www.apkmirror.com) once a day. If there is one that fits your TV, it tells you on the home screen, and **Update to …** shows up in the menu of the gear at the top right.
+
+1. Pick the update. Its page opens in Downloader.
+2. Click the download button on that page.
+3. Open the file with APKMirror Installer, and choose Install when the TV asks.
+
+- **You need two free apps:** Downloader from the Appstore, and [APKMirror Installer](https://www.apkmirror.com/apk/apkmirror/apkmirror-installer-official/). If one is missing, FireFrame says so and opens its page.
+- **All apps at a glance:** *Settings > Updates > Apps* lists the sideloaded apps that APKMirror has, and checks right away if you ask for it.
+- **Not every app is on APKMirror,** and some are old there. For Kyivstar TV, it had nothing newer than 1.14.3 in December 2026.
+- **It's safe to use:** Android refuses an update that isn't signed by the app's own developer.
+- **What APKMirror sees:** the package names of your sideloaded apps and the TV's IP address, in addition to the requests listed under [Settings](#settings). To stop that, switch off *Settings > Updates > Automatic update check*.
+- **Old downloads take up space.** *Files > Delete All Files* in Downloader removes them.
 
 ### Publish a release
 
