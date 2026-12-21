@@ -5,7 +5,7 @@ Thanks for helping. This page says where a change belongs, how to test and build
 ## Where a change belongs
 
 - **In the original.** Whatever isn't about Ukrainian viewers, such as the dock, the wallpapers, the weather or the debloat, is best reported and changed in [FireFrame](https://github.com/dyascj/FireFrame). It reaches this fork with the next version taken over from there.
-- **Here.** The Ukrainian texts, Amazon's settings in Ukrainian, the first apps on the dock, and what makes the fork an app of its own. Issues are switched off in this repository, so send a [pull request](#pull-requests).
+- **Here.** The Ukrainian texts, Amazon's settings in Ukrainian, the updates of sideloaded apps, the first apps on the dock, and what makes the fork an app of its own. Issues are switched off in this repository, so send a [pull request](#pull-requests).
 
 If something is wrong on the TV, say which Fire TV it is, its Fire OS version, FireFrame's version, and the scale under Calibrate Display if it's about how something looks. A photo of the TV can show what a screenshot doesn't. Leave out IP addresses and the names of Wi-Fi networks.
 
@@ -58,6 +58,32 @@ After an update of Fire OS, `./amazon-texts.sh <tv-ip>` lists Amazon's new short
 
 The pages in [test/amazon](../test/amazon) were recorded on a TV, and the checks go through them. The rule for every change: when in doubt, show Amazon's own page.
 
+## App updates
+
+FireFrame looks for updates of apps that didn't come from the Appstore, and opens their page on APKMirror.
+
+| File in `app/src/com/fireframe/home` | What it does |
+| --- | --- |
+| `ApkMirror.java` | Finds an app's page on APKMirror, and its newest version that fits the TV |
+| `AppCheck.java` | Decides which apps to check, what to remember and what to offer |
+| `AppUpdates.java` | Asks once a day, shows the result, and opens the page in Downloader. The only one that needs Android and FireFrame's own code, so `test.sh` doesn't cover it |
+| `AppUpdateTexts.java` | The German texts. The Ukrainian ones are in `Uk.java` |
+
+The original doesn't have this. So that its next version is easy to take over, its files only call it in these six lines, each marked `// App updates`:
+
+| File | Place | Line |
+| --- | --- | --- |
+| `HomeScreen.java` | `onShown`, after the line with `Updater.check(` | `AppUpdates.check(this);` |
+| `HomeScreen.java` | `openSettingsMenu`, before `final String update = Updater.available(ctx);` | `AppUpdates.addTo(items, actions, this, anchor);` |
+| `SettingsPages.java` | end of `UPDATE_SETTINGS` | `new Setting("app_updates", "Apps", "", null, null),` |
+| `SettingsPages.java` | first line of `settingValue` | `if (AppUpdates.owns(st.key)) return AppUpdates.value(s);` |
+| `SettingsPages.java` | first line of a row's click listener, in `openSettingsPage` | `if (AppUpdates.owns(st.key)) { AppUpdates.open(s, v); return; }` |
+| `L.java` | after `for (String[] e : m) DE.put(e[0], e[1]);` | `DE.putAll(AppUpdateTexts.DE);` |
+
+`check-fork.sh` names every line that is missing.
+
+The rules of APKMirror allow reading its pages, 3 seconds apart, but not downloading. So FireFrame only opens the page. Keep it that way: no faster requests, no other user agent, and nothing to get around a refusal. The pages in [test/apkmirror](../test/apkmirror) were recorded there, and the checks go through them.
+
 ## Checked on a real TV
 
 On 2026-12-21, on a Fire TV Stick 4K Plus with Fire OS 8.1.8.6:
@@ -78,7 +104,7 @@ Not checked yet:
 
 ## Take over a newer FireFrame
 
-Merge the original's release into a branch, then run both checks. A merge can bring back the original's app ID, version or update address, and `check-fork.sh` finds that. New texts of FireFrame need a Ukrainian one in `Uk.java`, and `test.sh` lists them.
+Merge the original's release into a branch, then run both checks. A merge can bring back the original's app ID, version or update address, and `check-fork.sh` finds that. It also names each line of the [app updates](#app-updates) that a merge has lost: put it back at the place in the table there. New texts of FireFrame need a Ukrainian one in `Uk.java`, and `test.sh` lists them.
 
 ## Pull requests
 

@@ -2,7 +2,7 @@
 # Checks what makes this fork an app of its own. Merging a later FireFrame can bring the original's
 # app ID, version or update address back; the app would then crash, or never get an update.
 #
-#   ./check-fork.sh            the app ID, the version, the update address, the dock and the scripts
+#   ./check-fork.sh            the app ID, the version, the update address, the dock, the scripts and the app updates
 #   ./check-fork.sh v1.4.0.1   also that this tag fits the version, and that the version code was raised
 #                              since every other tag
 cd "$(dirname "$0")" || exit 1
@@ -45,6 +45,21 @@ done
 
 dock=$(sed -n '/ DEFAULT_DOCK = {/,/};/p' "$HOME_SCREEN" | grep -o '"[^"]*"' | head -6 | tr -d '"' | tr '\n' ' ')
 [ "$dock" = "$DOCK " ] || problem "The dock in HomeScreen.java doesn't start with the fork's own apps."
+
+# The updates of sideloaded apps are called from FireFrame's own files, and a merge can lose such a line without
+# breaking the build. Where each belongs is in docs/CONTRIBUTING.md.
+calls() {
+  [ "$(grep -cF "$2" "app/src/com/fireframe/home/$1")" -eq 1 ] \
+    || problem "$1 should have this line once, for the app updates: $2. See docs/CONTRIBUTING.md."
+}
+calls HomeScreen.java 'AppUpdates.check(this);'
+calls HomeScreen.java 'AppUpdates.addTo(items, actions, this, anchor);'
+calls SettingsPages.java 'new Setting("app_updates", "Apps", "", null, null),'
+calls SettingsPages.java 'if (AppUpdates.owns(st.key)) return AppUpdates.value(s);'
+calls SettingsPages.java 'if (AppUpdates.owns(st.key)) { AppUpdates.open(s, v); return; }'
+calls L.java 'DE.putAll(AppUpdateTexts.DE);'
+grep -qF 'new Setting("update_check",' app/src/com/fireframe/home/SettingsPages.java \
+  || problem "SettingsPages.java has no setting update_check any more, which AppUpdates.java goes by."
 
 if [ -n "$TAG" ]; then
   [ "$TAG" = "v$name" ] || problem "The tag $TAG doesn't fit version $name."

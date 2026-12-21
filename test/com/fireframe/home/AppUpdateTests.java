@@ -300,6 +300,14 @@ final class AppUpdateTests {
         check("a day later", AppCheck.due(NOW - 25 * HOUR, NOW, AppCheck.DAY));
         check("not an hour later", !AppCheck.due(NOW - HOUR, NOW, AppCheck.DAY));
         check("a time noted while the clock was wrong", AppCheck.due(NOW + 365 * 24 * HOUR, NOW, AppCheck.DAY));
+
+        // A Fire TV shows its home screen before the Wi-Fi is there. Without this, a stick that is switched on
+        // once a day would never get to check.
+        long offline = AppCheck.noted(NOW, new java.net.UnknownHostException("www.apkmirror.com"));
+        check("soon again if the TV was offline", AppCheck.due(offline, NOW + HOUR / 4, AppCheck.DAY));
+        check("but not at once", !AppCheck.due(offline, NOW + HOUR / 60, AppCheck.DAY));
+        check("a refusal counts for the day", !AppCheck.due(AppCheck.noted(NOW, new IOException("HTTP 403")), NOW + 23 * HOUR, AppCheck.DAY));
+        check("and so does a check that worked", !AppCheck.due(AppCheck.noted(NOW, null), NOW + 23 * HOUR, AppCheck.DAY));
     }
 
     // ---- What is remembered ----

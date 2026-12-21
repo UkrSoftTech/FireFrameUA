@@ -424,6 +424,7 @@ public class HomeScreen extends FrameLayout {
         look.applyClockSize();
         tick.run();
         Updater.check(ctx, () -> showCaption(String.format(L.t("FireFrame %s is out. Update it from Settings, top right."), Updater.available(ctx))));
+        AppUpdates.check(this); // App updates
         if (reset) while (!layers.isEmpty()) closeLayer();
         if (!wall.wallpaperKey().equals(wall.shownWallpaper) || wall.seenPhotoVersion != Wallpapers.photoVersion) wall.showWallpaper(wall.wallpaperKey());
         if ((appsChanged || seenDockVersion != dockVersion || builtTileW != tileW() || !dockLook().equals(builtLook)) && layers.isEmpty()) buildDock();
@@ -1138,6 +1139,7 @@ public class HomeScreen extends FrameLayout {
                 else if (ctx instanceof Activity) ((Activity) ctx).finish();
             });
         }
+        AppUpdates.addTo(items, actions, this, anchor); // App updates
         final String update = Updater.available(ctx);
         if (update != null) {
             items.add(String.format(L.t("Update to FireFrame %s"), update));

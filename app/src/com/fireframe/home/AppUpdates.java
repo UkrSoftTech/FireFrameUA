@@ -1,0 +1,266 @@
+package com.fireframe.home;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Process;
+import android.os.SystemClock;
+import android.view.View;
+import android.widget.Toast;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.lang.ref.WeakReference;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+// Updates of apps that didn't come from a store, and that nothing on the TV updates: once a day it looks for
+// newer versions on APKMirror. Choosing one opens its page in the Downloader app, where the owner clicks Download.
+//
+// This is the only class of the app updates that knows Android and FireFrame. FireFrame's own files call it in six
+// lines, see docs/CONTRIBUTING.md. AppCheck decides what to check and offer, ApkMirror reads the pages.
+final class AppUpdates {
+    private AppUpdates() {}
+
+    static final String SITE = "www.apkmirror.com";
+    static final String APPSTORE = "com.amazon.venezia", DOWNLOADER = "com.esaba.downloader", INSTALLER = "com.apkmirror.helper.prod";
+    static final long PAUSE = 3000;                // between two requests, as APKMirror's robots.txt asks for
+    static final int MOST_BYTES = 2 * 1024 * 1024; // its pages have up to 400 KB
+
+    // Both are only used on the main thread.
+    static boolean running;
+    static WeakReference<HomeScreen> front = new WeakReference<>(null); // the home screen shown last: the app's or the overlay's
+
+    static SharedPreferences notes(Context c) {
+        return c.getSharedPreferences("app_updates", Context.MODE_PRIVATE);
+    }
+
+    static AppCheck checks(Context c) {
+        final SharedPreferences notes = notes(c);
+        return new AppCheck(new AppCheck.Store() {
+            @Override public String get(String key) { return notes.getString(key, null); }
+            @Override public void put(String key, String value) { notes.edit().putString(key, value).apply(); } // null removes it
+        });
+    }
+
+    // ---- What FireFrame calls ----
+
+    // Whenever the home screen appears: tells what an earlier check found, and checks once a day.
+    static void check(HomeScreen s) {
+        front = new WeakReference<>(s);
+        if (s.settings.settingsRefresh != null) s.settings.settingsRefresh.run(); // back from an installation
+        if ("off".equals(s.prefs.getString("update_check", "daily"))) return;
+        tell(s);
+        if (AppCheck.due(notes(s.ctx).getLong("at", 0), System.currentTimeMillis(), AppCheck.DAY)) start(s, true);
+    }
+
+    // The entry in the menu of the gear, as long as there is an update.
+    static void addTo(List<String> items, List<Runnable> actions, final HomeScreen s, final View anchor) {
+        AppCheck checks = checks(s.ctx);
+        final List<AppCheck.App> updates = updates(s.ctx, checks);
+        if (updates.isEmpty()) return;
+        final AppCheck.App first = updates.get(0);
+        items.add(updates.size() > 1 ? L.t("Updates") : String.format(L.t("Update to %s"), label(first, checks)));
+        actions.add(() -> {
+            if (updates.size() > 1) open(s, anchor); else choose(s, first);
+        });
+    }
+
+    static boolean owns(String key) {
+        return "app_updates".equals(key);
+    }
+
+    // What the row in the settings shows.
+    static String value(HomeScreen s) {
+        if (running) return L.t("Checking…");
+        AppCheck checks = checks(s.ctx);
+        List<AppCheck.App> updates = updates(s.ctx, checks);
+        if (!updates.isEmpty()) return label(updates.get(0), checks);
+        SharedPreferences notes = notes(s.ctx);
+        return notes.getBoolean("failed", false) ? L.t("Check failed") : notes.contains("at") ? L.t("Up to date") : "›";
+    }
+
+    // The menu with all apps that APKMirror has.
+    static void open(final HomeScreen s, View anchor) {
+        AppCheck checks = checks(s.ctx);
+        final List<AppCheck.App> apps = checks.listed(apps(s.ctx));
+        List<String> items = new ArrayList<>();
+        for (AppCheck.App a : apps) {
+            items.add(checks.update(a) != null ? String.format(L.t("Update to %s"), label(a, checks)) : label(a, checks));
+        }
+        items.add(L.t("Check for updates"));
+        s.menu(anchor, items.toArray(new String[0]), which -> {
+            if (which < apps.size()) choose(s, apps.get(which)); else start(s, false);
+        });
+    }
+
+    // ---- The apps ----
+
+    // The apps that nothing else updates, as far as they can be opened: Android doesn't show the others.
+    private static List<AppCheck.App> apps(Context c) {
+        PackageManager pm = c.getPackageManager();
+        List<AppCheck.App> out = new ArrayList<>();
+        Set<String> seen = new HashSet<>();
+        for (String cat : new String[] {Intent.CATEGORY_LEANBACK_LAUNCHER, Intent.CATEGORY_LAUNCHER}) {
+            for (ResolveInfo r : pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(cat), 0)) {
+                ApplicationInfo i = r.activityInfo.applicationInfo;
+                boolean system = (i.flags & ApplicationInfo.FLAG_SYSTEM) != 0;
+                if (system || !seen.add(i.packageName)) continue;
+                try {
+                    // The name takes the longest, so it's only read for the apps that need it.
+                    String source = pm.getInstallerPackageName(i.packageName);
+                    if (!AppCheck.sideloaded(new AppCheck.App(i.packageName, "", "", 0, source, false), c.getPackageName())) continue;
+                    PackageInfo p = pm.getPackageInfo(i.packageName, 0);
+                    out.add(new AppCheck.App(i.packageName, i.loadLabel(pm).toString(), p.versionName, p.versionCode, source, false));
+                } catch (PackageManager.NameNotFoundException | IllegalArgumentException e) {
+                    // Uninstalled just now.
+                }
+            }
+        }
+        return out;
+    }
+
+    private static List<AppCheck.App> updates(Context c, AppCheck checks) {
+        List<AppCheck.App> out = new ArrayList<>();
+        for (AppCheck.App a : checks.listed(apps(c))) if (checks.update(a) != null) out.add(a);
+        return out;
+    }
+
+    // "SWEET.TV 3.63.1": the version of the update, or else the installed one.
+    private static String label(AppCheck.App a, AppCheck checks) {
+        ApkMirror.Update u = checks.update(a);
+        return (a.name + " " + (u != null ? u.version : a.version)).trim();
+    }
+
+    private static boolean installed(Context c, String pkg) {
+        try {
+            c.getPackageManager().getPackageInfo(pkg, 0);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        }
+    }
+
+    // ---- Opening the page ----
+
+    private static void choose(HomeScreen s, AppCheck.App a) {
+        AppCheck checks = checks(s.ctx);
+        ApkMirror.Update u = checks.update(a);
+        if (!installed(s.ctx, DOWNLOADER)) {
+            toast(s.ctx, L.t("Install Downloader first. It opens the download pages."));
+            open(s, new Intent(Intent.ACTION_VIEW, Uri.parse("amzn://apps/android?p=" + DOWNLOADER)));
+        } else if (u != null && u.bundle && !installed(s.ctx, INSTALLER)) {
+            toast(s.ctx, L.t("Install APKMirror Installer first. It installs the downloaded file."));
+            openPage(s, "/apk/apkmirror/apkmirror-installer-official/");
+        } else {
+            openPage(s, u != null ? u.page : "/apk/" + checks.page(a) + "/");
+        }
+    }
+
+    // Downloader takes no ordinary web links on a Fire TV, but these are made for other apps.
+    private static void openPage(HomeScreen s, String path) {
+        open(s, new Intent(Intent.ACTION_VIEW, Uri.parse("downloader://" + SITE + path)).setPackage(DOWNLOADER));
+    }
+
+    private static void open(HomeScreen s, Intent i) {
+        if (!s.start(i)) toast(s.ctx, L.t("Couldn't open that"));
+    }
+
+    private static void toast(Context c, String text) {
+        Toast.makeText(c, text, Toast.LENGTH_LONG).show();
+    }
+
+    // ---- Checking ----
+
+    // Starts a check, unless one is running. Everything but the result happens on a thread of its own.
+    private static void start(HomeScreen s, final boolean automatic) {
+        if (running) return;
+        running = true;
+        front = new WeakReference<>(s);
+        final Context c = s.ctx.getApplicationContext();
+        // Failed until it's done, so that a check that was cut off doesn't look like a good one.
+        notes(c).edit().putLong("at", System.currentTimeMillis()).putBoolean("failed", true).apply();
+        refresh();
+        new Thread(() -> {
+            Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND);
+            Exception failure = null;
+            try {
+                if (c.getPackageManager().hasSystemFeature("amazon.hardware.fire_tv") && !installed(c, APPSTORE)) {
+                    throw new IOException("The Appstore can't be seen, so its apps can't be told from the others");
+                }
+                ApkMirror mirror = new ApkMirror(AppUpdates::read, () -> SystemClock.sleep(PAUSE), Build.SUPPORTED_ABIS,
+                        Build.VERSION.SDK_INT, c.getResources().getDisplayMetrics().densityDpi);
+                checks(c).run(apps(c), mirror, System.currentTimeMillis());
+            } catch (Exception e) {
+                failure = e; // offline, a refusal, or a page that looks different: never a reason to crash
+            } finally {
+                final Exception f = failure;
+                new Handler(Looper.getMainLooper()).post(() -> done(c, f, automatic));
+            }
+        }).start();
+    }
+
+    private static void done(Context c, Exception failure, boolean automatic) {
+        running = false;
+        notes(c).edit().putLong("at", AppCheck.noted(System.currentTimeMillis(), failure))
+                .putBoolean("failed", failure != null).putBoolean("tell", automatic).apply();
+        refresh();
+        HomeScreen s = front.get();
+        if (s != null && s.hasWindowFocus()) tell(s);
+    }
+
+    private static void refresh() {
+        HomeScreen s = front.get();
+        if (s != null && s.settings.settingsRefresh != null) s.settings.settingsRefresh.run();
+    }
+
+    // Tells about an update, once after each automatic check. If another app is open when the check ends, it waits for
+    // the home screen: the app's own, because the overlay only shows for a moment.
+    private static void tell(HomeScreen s) {
+        SharedPreferences notes = notes(s.ctx);
+        if (!notes.getBoolean("tell", false) || !(s.ctx instanceof Activity)) return;
+        notes.edit().putBoolean("tell", false).apply();
+        AppCheck checks = checks(s.ctx);
+        List<AppCheck.App> updates = updates(s.ctx, checks);
+        if (!updates.isEmpty()) s.showCaption(String.format(L.t("%s is out. Update it from Settings, top right."), label(updates.get(0), checks)));
+    }
+
+    // The page at a path of APKMirror.
+    private static String read(String path) throws IOException {
+        HttpURLConnection h = (HttpURLConnection) new URL("https://" + SITE + path).openConnection();
+        try {
+            h.setRequestProperty("User-Agent", "FireFrame");
+            h.setConnectTimeout(15000);
+            h.setReadTimeout(30000);
+            int status = h.getResponseCode();
+            if (status == 404) throw new ApkMirror.Gone();
+            if (status != 200) throw new IOException("HTTP " + status);
+            if (!SITE.equals(h.getURL().getHost())) throw new IOException("Sent on to " + h.getURL().getHost());
+            try (InputStream in = h.getInputStream()) {
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                byte[] buf = new byte[16 * 1024];
+                for (int n; (n = in.read(buf)) > 0; ) {
+                    out.write(buf, 0, n);
+                    if (out.size() > MOST_BYTES) throw new IOException("More than " + MOST_BYTES + " bytes");
+                }
+                return out.toString("UTF-8");
+            }
+        } finally {
+            h.disconnect();
+        }
+    }
+}
