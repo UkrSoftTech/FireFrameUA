@@ -187,6 +187,7 @@ final class Uk {
             {"%s only takes payments through Google Play here, so the purchase didn't work.", "%s тут приймає оплату лише через Google Play, тому купити не вдалося."},
             {"Buy at %s on your phone, with the same account, and watch it here.", "Купіть на %s з телефона, з тим самим акаунтом, і дивіться тут."},
             {"Got it", "Зрозуміло"},
+            {"Open here in Silk", "Відкрити тут, у Silk"},
 
             {"Clear", "Ясно"},
             {"Mostly clear", "Переважно ясно"},

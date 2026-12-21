@@ -91,7 +91,7 @@ An app that can only be paid through Google Play may say something misleading wh
 | File in `app/src/com/fireframe/home` | What it does |
 | --- | --- |
 | `PaymentHints.java` | The list of apps with their messages, and the German texts. The Ukrainian ones are in `Uk.java` |
-| `PaymentHint.java` | Gets the service's events, looks for Google Play, and shows the card. Needs Android, so `test.sh` doesn't cover it |
+| `PaymentHint.java` | Gets the service's events, looks for Google Play, shows the card, and opens the website in Silk. Needs Android, so `test.sh` doesn't cover it |
 
 **To add an app,** see first on a TV that its payment really fails without Google Play. A card would be in the way of an app that takes cards itself. Then add to `APPS` in `PaymentHints.java`:
 
@@ -129,6 +129,7 @@ On 2026-12-21, on a Fire TV Stick 4K Plus with Fire OS 8.1.8.6:
   - The card appeared after a price was picked, and a phone read the QR code.
   - OK, Back and Home closed it. A second OK right after it appeared didn't.
   - It still appeared after Amazon's settings had been opened and left.
+  - OK on the QR code opened megogo.net in Silk 156, and signing in worked there. The film's page then said that the video only plays in the latest Chrome, Firefox, Opera and Edge, so the payment couldn't be reached. The link stays for now, in case MEGOGO or another browser changes that. It's `SILK` in `PaymentHint.java`.
 
 Not checked yet:
 - The payment hint on any other Fire TV, and in German or English. Nor whether a film bought on megogo.net plays on the TV: that is what MEGOGO says.

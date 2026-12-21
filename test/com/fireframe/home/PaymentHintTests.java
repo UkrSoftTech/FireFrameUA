@@ -36,6 +36,7 @@ final class PaymentHintTests {
 
         for (PaymentHints.App app : PaymentHints.APPS) {
             check(app.name + " has messages", app.messages.length > 0);
+            check(app.name + "'s website is only a host, as the card shows it", app.site.matches("[a-z0-9.-]+\\.[a-z]+"));
             for (String m : app.messages) check(app.name + "'s messages aren't too short to go by: " + m, m.length() >= 15);
             File file = new File("app/assets/" + app.picture);
             BufferedImage code = file.isFile() ? ImageIO.read(file) : null;
