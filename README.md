@@ -49,7 +49,7 @@ The Appstore only updates its own apps. For all others, FireFrame looks for newe
 
 1. Pick the update. Its page opens in Downloader.
 2. Click the download button on that page.
-3. Open the file with APKMirror Installer, and choose Install when the TV asks.
+3. Downloader can't open most of these files itself. So go to the list of apps, open APKMirror Installer, pick the file there, and choose Install when the TV asks. FireFrame reminds you of this step.
 
 - **You need two free apps:** Downloader from the Appstore, and for most apps also [APKMirror Installer](https://www.apkmirror.com/apk/apkmirror/apkmirror-installer-official/). If one is missing when you pick an update that needs it, FireFrame says so and opens its page.
 - **All apps at a glance:** *Settings > Updates > Apps* lists the sideloaded apps that APKMirror has, and checks right away if you ask for it.

@@ -44,6 +44,7 @@ final class Uk {
             {"This FireFrame was signed by someone else, so Android can't update it from the releases. Install the release APK once, or build and publish your own.", "Цей FireFrame підписав хтось інший, тому Android не може оновити його з офіційних випусків. Установіть один раз APK з випуску або зберіть і опублікуйте власний."},
             {"Update to %s", "Оновити до %s"},
             {"%s is out. Update it from Settings, top right.", "Вийшла нова версія %s. Установіть її в налаштуваннях угорі праворуч."},
+            {"After the download, open the file with APKMirror Installer, from the list of apps.", "Після завантаження відкрийте файл в APKMirror Installer зі списку застосунків."},
             {"Install Downloader first. It opens the download pages.", "Спершу встановіть Downloader. Він відкриває сторінки завантаження."},
             {"Install APKMirror Installer first. It installs the downloaded file.", "Спершу встановіть APKMirror Installer. Він установлює завантажений файл."},
             {"Updates", "Оновлення"},
