@@ -35,7 +35,7 @@ What else is different:
 
 While FireFrame is in Ukrainian, so are the settings of the Fire TV: the grid they start with, and the settings and their descriptions on nearly every page behind it. Amazon's own page stays underneath and does all the work. The remote works as before, and nothing on the Fire TV is changed.
 
-- **What stays in English:** a few of the descriptions, pages with a layout of their own such as Help, dialogs such as the question before a factory reset, and everything else of Amazon's. In a list with icons, such as the Wi-Fi networks, the selected setting is explained in Ukrainian on the left.
+- **What stays in English:** a few of the descriptions, pages with a layout of their own such as Help, dialogs such as the question before a factory reset, and everything else of Amazon's. In a list with icons, such as the Wi-Fi networks, the names stay in English too, but the selected setting is explained in Ukrainian.
 - **When in doubt, you see Amazon's page.** FireFrame only covers what it fully understands. What it reads is neither stored nor sent.
 - **The TV's second language must be English.** FireFrame goes by Amazon's English texts. [firetv](https://github.com/UkrSoftTech/fire-tv-ua) sets a stick that was in English up that way.
 - **To switch it off:** FireFrame's settings, *Fire TV settings in Ukrainian (Beta)*. Tested on a Fire TV Stick 4K Plus with Fire OS 8.1.8.6.

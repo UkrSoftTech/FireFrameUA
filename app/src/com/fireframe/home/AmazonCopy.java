@@ -12,6 +12,7 @@ final class AmazonCopy {
     static final long GIVE_UP_MS = 700; // for as long, Amazon's page may be hidden without being understood
     static final long SLIDE_MS = 220;
     static final long MESSAGE_MS = 3500; // as long as Android shows a long one
+    static final long CAPTION_MS = 400; // Amazon's description comes up to 200 ms after its row is selected
 
     static final class Line {
         final int index;
@@ -45,6 +46,7 @@ final class AmazonCopy {
     private int gridWindow;
     private long coverEnds = -1, failsAt = -1; // when to give up on the cover, and on the page; -1 for not
     private long messageEnds = -1;
+    private long captionStarts = -1; // if the description hasn't come by then; -1 for not waiting
     private AmazonPage page;
     private AmazonPage.Parts parts = new AmazonPage.Parts();
     private boolean listCovered;
@@ -105,7 +107,7 @@ final class AmazonCopy {
         rows.clear();
         first = null;
         lines = new ArrayList<>();
-        failsAt = -1;
+        failsAt = captionStarts = -1;
     }
 
     // What was read: the page, or null if there was nothing to read. began is when the reading started.
@@ -134,10 +136,14 @@ final class AmazonCopy {
         boolean same = page != null && page.kind == read.kind && same(page.title, read.title) && same(page.heading, read.heading);
         if (!same) forget();
         page = read;
+        boolean captioned = parts.caption;
         parts = read.parts(texts);
         listCovered = same ? listCovered && read.plainRows : parts.list;
         parts.list = listCovered;
-        parts.caption = !listCovered && texts.find(read.rows.get(read.selected).title) != null;
+        boolean caption = !listCovered && !parts.details && texts.find(read.rows.get(read.selected).title) != null;
+        parts.caption = caption && captioned;
+        if (!caption || captioned) captionStarts = -1;
+        else if (captionStarts < 0) captionStarts = now + CAPTION_MS;
         remember(read, began, now);
     }
 
@@ -243,13 +249,17 @@ final class AmazonCopy {
             if (page == null) inGrid = false;
         }
         if (messageEnds >= 0 && now >= messageEnds) messageEnds = -1;
+        if (captionStarts >= 0 && now >= captionStarts) {
+            captionStarts = -1;
+            parts.caption = true;
+        }
         if (failsAt >= 0 && now >= failsAt) forget();
     }
 
     // When the frame changes without anything being called, or -1.
     long wakeAt() {
         long first = -1;
-        for (long t : new long[] {coverEnds, failsAt, messageEnds}) if (t >= 0 && (first < 0 || t < first)) first = t;
+        for (long t : new long[] {coverEnds, failsAt, messageEnds, captionStarts}) if (t >= 0 && (first < 0 || t < first)) first = t;
         return first;
     }
 
