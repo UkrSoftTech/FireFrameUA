@@ -20,7 +20,8 @@ final class AmazonPage {
         int[] box, nameBox;
     }
 
-    // Which parts FireFrame may cover, and whether it explains the selected row in a caption instead.
+    // Which parts FireFrame may cover, and whether it explains the selected row in a caption, if it can do so neither in
+    // the list nor on the right.
     static final class Parts {
         boolean title, list, details, caption, grid;
     }
@@ -159,7 +160,7 @@ final class AmazonPage {
         p.title = texts.find(title) != null;
         p.list = heading != null && plainRows && selected >= 0 && known * 2 >= rows.size();
         p.details = plainDetails && texts.find(details) != null;
-        p.caption = !p.list && selected >= 0 && texts.find(rows.get(selected).title) != null;
+        p.caption = !p.list && !p.details && selected >= 0 && texts.find(rows.get(selected).title) != null;
         return p;
     }
 }

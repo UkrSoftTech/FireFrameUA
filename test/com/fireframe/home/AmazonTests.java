@@ -213,6 +213,10 @@ final class AmazonTests {
         check("icons in the rows", !AmazonPage.of(network).plainRows);
         check("a network has no caption", parts(AmazonPage.of(network), t).equals("title"));
         check("a row of Amazon's has one", parts(AmazonPage.of(select(network, "See All Networks")), t).equals("title caption"));
+        AmazonPage explained = AmazonPage.of(select(network, "See All Networks"));
+        explained.details = "Screensaver";
+        explained.plainDetails = true; // the panel recorded there belongs to the network
+        check("none beside a description in Ukrainian", parts(explained, t).equals("title details"));
         check("the same list without icons in sight", parts(AmazonPage.of(read("network-join")), t).equals("title list"));
         check("a list of apps keeps its icons", parts(AmazonPage.of(read("installed-apps")), t).equals("title caption"));
         check("a list without a heading stays Amazon's", parts(AmazonPage.of(read("time-zones")), t).equals("title"));
@@ -469,10 +473,23 @@ final class AmazonTests {
 
     static void steppingAside() throws Exception {
         AmazonCopy w = showing(AmazonPage.of(select(read("network"), "See All Networks")));
-        check("the caption", "Текст: See All Networks".equals(w.frame(1000).captionTitle) && w.frame(1000).captionText == null);
+        check("the caption", "Текст: See All Networks".equals(w.frame(1400).captionTitle) && w.frame(1400).captionText == null && w.wakeAt() == -1);
         AmazonPage explained = AmazonPage.of(select(read("network"), "See All Networks"));
         explained.details = "Screensaver";
-        check("with the description, if it has a translation", "Текст: Screensaver".equals(showing(explained).frame(1000).captionText));
+        explained.plainDetails = true; // the panel recorded there belongs to the network
+        w = showing(explained);
+        check("none if the description on the right is in Ukrainian", w.frame(1400).parts.details && !w.frame(1400).parts.caption
+                && w.frame(1400).captionTitle == null && w.frame(1400).captionText == null);
+        w = showing(AmazonPage.of(select(read("network"), "See All Networks")));
+        check("nor while that description is still coming", !w.frame(1399).parts.caption && w.wakeAt() == 1400);
+        w.read(explained, 1180, 1190);
+        check("and none after it has come", !w.frame(1400).parts.caption && w.wakeAt() == -1);
+        explained.plainDetails = false;
+        w = showing(explained);
+        check("with the description, if that can't be drawn on the right", !w.frame(1400).parts.details && w.frame(1400).parts.caption
+                && "Текст: Screensaver".equals(w.frame(1400).captionText));
+        w.read(explained, 1500, 1510);
+        check("and it stays when the page is read again", w.frame(1510).parts.caption);
 
         AmazonPage display = page("display-and-sounds"), question = page("reset-question");
 
@@ -532,6 +549,10 @@ final class AmazonTests {
         c.read(icons, 1200, 1210);
         check("an icon does", !c.frame(1210).parts.list);
         c.read(list("Display", true, "*Audio", "Screensaver", "Netflix"), 1300, 1310);
-        check("for as long as the page is open, with a caption instead", !c.frame(1310).parts.list && c.frame(1310).parts.caption);
+        check("for as long as the page is open, with a caption instead", !c.frame(1310).parts.list && c.frame(1710).parts.caption);
+        explained = list("Display", true, "*Audio", "Screensaver", "Netflix");
+        explained.details = "Screensaver";
+        c.read(explained, 1800, 1810);
+        check("but not beside a description in Ukrainian", c.frame(1810).parts.details && !c.frame(1810).parts.caption);
     }
 }
