@@ -22,6 +22,7 @@ final class AmazonTests {
         pages();
         opening();
         following();
+        descriptionWithoutAPlace();
         steppingAside();
     }
 
@@ -216,6 +217,7 @@ final class AmazonTests {
         AmazonPage explained = AmazonPage.of(select(network, "See All Networks"));
         explained.details = "Screensaver";
         explained.plainDetails = true; // the panel recorded there belongs to the network
+        explained.detailsBox = new int[] {1400, 404, 1800, 473};
         check("none beside a description in Ukrainian", parts(explained, t).equals("title details"));
         check("the same list without icons in sight", parts(AmazonPage.of(read("network-join")), t).equals("title list"));
         check("a list of apps keeps its icons", parts(AmazonPage.of(read("installed-apps")), t).equals("title caption"));
@@ -280,6 +282,7 @@ final class AmazonTests {
         p.title = p.heading = heading;
         p.atTop = atTop;
         p.titleBox = p.listBox = p.selectedBox = new int[4];
+        p.detailsBox = new int[] {1400, 404, 1800, 506};
         for (String row : rows) {
             AmazonPage.Row r = new AmazonPage.Row();
             if (row.startsWith("*")) p.selected = p.rows.size();
@@ -471,12 +474,31 @@ final class AmazonTests {
         check("a row that is new in the middle", titles(c.frame(1500)).equals("#-1:Display, 0:Audio, 1:Alexa Home Theater, 2:Screensaver, 3:Display, ") && c.frame(1500).position == 2);
     }
 
+    // Amazon can report a new description before it has a place: 1320, 0, 1320, 0.
+    static void descriptionWithoutAPlace() {
+        AmazonPage before = list("Display", true, "*Audio", "Screensaver"), after = list("Display", true, "Audio", "*Screensaver");
+        before.details = "Display";
+        after.details = "Screensaver";
+        after.detailsBox = new int[] {1320, 0, 1320, 0};
+        AmazonCopy c = showing(before);
+        c.read(after, 1100, 1110);
+        check("a description without a place goes where the last one was", c.frame(1110).parts.details
+                && java.util.Arrays.equals(c.frame(1110).page.detailsBox, new int[] {1400, 404, 1800, 506}));
+        after = list("Display", true, "*Screensaver", "Audio");
+        after.details = "Screensaver";
+        after.detailsBox = new int[] {1320, 0, 1320, 0};
+        check("and isn't drawn if there was none", !showing(after).frame(1000).parts.details);
+        after.detailsBox = null;
+        check("nor without any", !showing(after).frame(1000).parts.details);
+    }
+
     static void steppingAside() throws Exception {
         AmazonCopy w = showing(AmazonPage.of(select(read("network"), "See All Networks")));
         check("the caption", "Текст: See All Networks".equals(w.frame(1400).captionTitle) && w.frame(1400).captionText == null && w.wakeAt() == -1);
         AmazonPage explained = AmazonPage.of(select(read("network"), "See All Networks"));
         explained.details = "Screensaver";
         explained.plainDetails = true; // the panel recorded there belongs to the network
+        explained.detailsBox = new int[] {1400, 404, 1800, 473};
         w = showing(explained);
         check("none if the description on the right is in Ukrainian", w.frame(1400).parts.details && !w.frame(1400).parts.caption
                 && w.frame(1400).captionTitle == null && w.frame(1400).captionText == null);
