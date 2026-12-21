@@ -3309,6 +3309,1298 @@ uk: Для молоді.
 en: Suitable for Adults.
 uk: Для дорослих.
 
+# ---- Descriptions ----
+
+# The texts on the right of a page. In each part, those seen on the TV come first.
+
+# ---- Read these first: descriptions about resetting, deleting and deregistering ----
+
+en: Remove all personal data and downloaded content from your $(pn).
+uk: Видалити з $(pn) усі особисті дані та завантажений вміст.
+
+en: Deregister your Amazon Account and register a new one.
+uk: Скасувати реєстрацію вашого облікового запису Amazon і зареєструвати новий.
+
+en: View and manage installed applications, including force stop, uninstall, clear data, and clear cache.
+uk: Перегляд установлених застосунків і керування ними: примусова зупинка, видалення, стирання даних та очищення кешу.
+
+en: Clear the cache of all installed applications, freeing storage space
+uk: Очистити кеш усіх установлених застосунків, щоб звільнити місце в сховищі
+
+en: Wi-Fi passwords will be saved to Amazon to help you connect your other devices. You can delete saved passwords by turning off this feature. Learn more at amazon.com/devicesupport.
+uk: Паролі Wi-Fi зберігатимуться в Amazon, щоб допомогти вам під’єднати інші пристрої. Щоб видалити збережені паролі, вимкніть цю функцію. Докладніше: amazon.com/devicesupport.
+
+en: Review and delete the email addresses collected by Fire TV.
+uk: Переглянути й видалити адреси електронної пошти, які зібрав Fire TV.
+
+en: Your $(pn) will be deregistered from your Amazon account. This will remove content from your device and many features will not work. To remove personal data, use 'Reset to Factory Defaults' in Settings. After deregistering, you can register your $(pn) to another Amazon account.
+uk: Реєстрацію $(pn) у вашому обліковому записі Amazon буде скасовано. Вміст буде видалено з пристрою, і багато функцій не працюватимуть. Щоб видалити особисті дані, виберіть у налаштуваннях «Скинути до заводських налаштувань». Після скасування реєстрації $(pn) можна зареєструвати в іншому обліковому записі Amazon.
+
+en: Remove all account information, apps, and recorded programs from your $(pn) and USB Hard Disk.
+uk: Видалити з $(pn) і жорсткого диска USB усі дані облікового запису, застосунки та записані передачі.
+
+en: You are about to reset your $(pn) to its original factory settings. Your sign-in information and personal preferences will be lost.
+uk: Ви збираєтеся скинути $(pn) до початкових заводських налаштувань. Ваші дані для входу й особисті параметри буде втрачено.
+
+en: Factory reset has been initiated and will automatically occur in %d seconds.
+uk: Скидання до заводських налаштувань розпочато. Воно відбудеться автоматично. Залишилося секунд: %d.
+
+en: Remove all account information and apps from your $(pn) without losing any recorded programs from your USB Hard Disk.
+uk: Видалити з $(pn) усі дані облікового запису та застосунки, але зберегти передачі, записані на жорсткому диску USB.
+
+en: You are about to reset your $(pn) to its original factory settings. Your sign-in information and personal preferences will be lost, your recorded programs in HDD won't be erased
+uk: Ви збираєтеся скинути $(pn) до початкових заводських налаштувань. Ваші дані для входу й особисті параметри буде втрачено, але передачі, записані на жорсткому диску, не буде стерто
+
+en: Your USB drive is using a file system that is incompatible with $(pn) apps. To use this drive for apps, it must be formatted. Do you want $(pn) to format this USB drive? All content on this USB drive will be erased during formatting.
+uk: Файлова система USB-накопичувача несумісна із застосунками $(pn). Щоб використовувати накопичувач для застосунків, його потрібно відформатувати. Дозволити $(pn) відформатувати цей USB-накопичувач? Під час форматування весь вміст на ньому буде стерто.
+
+en: Deleting this app will free %s of storage.
+uk: Якщо видалити цей застосунок, у сховищі звільниться %s.
+
+en: Turning off Save Wi-Fi Passwords to Amazon will permanently delete any passwords saved to Amazon from this device.
+uk: Якщо вимкнути «Зберігати паролі Wi-Fi в Amazon», усі паролі, збережені в Amazon із цього пристрою, буде остаточно видалено.
+
+en: Register, deregister, and rename your USB Hard disk.
+uk: Зареєструвати, скасувати реєстрацію або перейменувати жорсткий диск USB.
+
+# ---- Read these first: descriptions about ADB, unknown sources and permissions ----
+
+en: Turn on to enable ADB connections over the network. Warning: This will allow anyone on your network to install applications from untrusted sources.
+uk: Увімкніть, щоб дозволити з’єднання ADB через мережу. Увага: після цього будь-хто у вашій мережі зможе встановлювати застосунки з ненадійних джерел.
+
+en: Turning on this setting enables you to install apps from unknown sources on your device. Be aware that installing or using apps from unknown sources may make your device and personal data more vulnerable to security risks or damage.
+uk: Це налаштування дозволяє встановлювати на пристрій застосунки з невідомих джерел. Зважайте: встановлення або використання таких застосунків може зробити пристрій і ваші особисті дані вразливішими до загроз безпеці чи пошкодження.
+
+en: Allow %1$s to access photos and Media on your device.
+uk: Дозволити %1$s доступ до фото й медіафайлів на вашому пристрої.
+
+en: Allow this app to read, modify and delete all files on this device or any connected storage volumes. If granted, app may access files without your explicit knowledge.
+uk: Дозволити цьому застосунку читати, змінювати й видаляти всі файли на цьому пристрої та в під’єднаних сховищах. Якщо дозволити, застосунок зможе звертатися до файлів без вашого відома.
+
+en: Applications can request this permission in order to prevent themselves from being displayed in the Application Settings Card.
+uk: Застосунки можуть запитувати цей дозвіл, щоб їх не було видно на картці «Налаштування застосунків».
+
+en: Allows applications to prevent themselves from being shown in the Application Settings card.
+uk: Дозволяє застосункам приховувати себе на картці «Налаштування застосунків».
+
+en: Deny %1$s access to photos and Media on your device.
+uk: Заборонити %1$s доступ до фото й медіафайлів на вашому пристрої.
+
+en: Turn on to enable ADB connections over USB. This capability will be activated after you reboot the device. Warning: Enabling this feature will make USB accessories unavailable.
+uk: Увімкніть, щоб дозволити з’єднання ADB через USB. Запрацює після перезапуску пристрою. Увага: USB-аксесуари стануть недоступними.
+
+en: Allow %1$s to install other applications that are not from Appstore. Turn this option ON only if you install apps from reliable sources as a developer.
+uk: Дозволити %1$s встановлювати інші застосунки не з Appstore. Вмикайте, лише якщо ви як розробник установлюєте застосунки з надійних джерел.
+
+en: No applications installed on this Fire TV requested permission to install other applications.
+uk: Жоден застосунок на цьому Fire TV не запитував дозволу встановлювати інші застосунки.
+
+en: To protect your data, permissions for this app will be removed if the app is not used for a few months.
+uk: Щоб захистити ваші дані, дозволи цього застосунку буде скасовано, якщо ним не користуватися кілька місяців.
+
+en: This App currently does not require any permission.
+uk: Зараз цей застосунок не потребує жодних дозволів.
+
+en: This permission is NOT supported on this device.
+uk: Цей дозвіл НЕ підтримується на цьому пристрої.
+
+en: No need, you are already a developer.
+uk: Не потрібно, ви вже розробник.
+
+en: You are now %1$d step away from being a developer.
+uk: Залишилося кроків, щоб стати розробником: %1$d.
+
+en: You are now %1$d steps away from being a developer.
+uk: Залишилося кроків, щоб стати розробником: %1$d.
+
+# ---- Read these first: descriptions about purchases, parental controls and adult content ----
+
+en: Visit the Prime Video app settings to manage your channel subscriptions, rentals, and purchases.
+uk: Підписками на канали, орендою та покупками можна керувати в налаштуваннях застосунку Prime Video.
+
+en: Restrict access to videos, purchasing and certain types of content.
+uk: Обмежити доступ до відео, покупок і певних типів вмісту.
+
+en: Allow apps to update automatically, control in-app purchases and manage how to open external market links.
+uk: Автоматичне оновлення застосунків, покупки в застосунках і відкривання посилань на інші магазини.
+
+en: Within some apps, you can purchase in-app items. Some examples of in-app items include Newspaper subscriptions, additional game levels, premium content or extra functionality.
+uk: У деяких застосунках можна робити покупки: наприклад, підписки на газети, додаткові рівні в іграх, преміумвміст або додаткові функції.
+
+en: Restrict access to videos and certain types of content.
+uk: Обмежити доступ до відео та певних типів вмісту.
+
+en: Restrict viewing of adult content by users 18 years and older.
+uk: Обмежити перегляд вмісту для дорослих (від 18 років).
+
+en: This page may contain adult content. Customers under age 18 should not view this type of content. Are you over 18 years old?
+uk: Ця сторінка може містити матеріали для дорослих. Особам до 18 років не слід їх переглядати. Вам уже виповнилося 18 років?
+
+en: Restrict viewing of adult content intended for users 18 and older
+uk: Обмежити перегляд вмісту для дорослих (від 18 років)
+
+en: Manage kids profile settings including adding content, setting time limits and managing your Child PIN.
+uk: Налаштування дитячого профілю: додавання вмісту, обмеження часу та дитячий PIN-код.
+
+en: Automatically block adult content from apps and games when this session ends. If your Fire TV goes into sleep mode, adult content will not be viewable when your device wakes up.
+uk: Автоматично блокувати вміст для дорослих із застосунків та ігор після завершення цього сеансу. Якщо Fire TV перейде в режим сну, після пробудження пристрою вміст для дорослих буде недоступний.
+
+# ---- Read these first: descriptions about advertising and what Amazon collects ----
+
+en: Allow supported apps to share your viewing and content information with Amazon.
+uk: Дозволити підтримуваним застосункам передавати Amazon дані про ваш перегляд і вміст.
+
+en: Use personal data collected by the operating system of this device for marketing and product improvement purposes.
+uk: Використовувати особисті дані, зібрані операційною системою цього пристрою, для маркетингу та вдосконалення продуктів.
+
+en: Allow Amazon to collect information relating to the frequency and duration of your use of third-party apps downloaded from Appstore.
+uk: Дозволити Amazon збирати дані про те, як часто і як довго ви користуєтеся сторонніми застосунками, завантаженими з Appstore.
+
+en: Allow apps on this device to use your advertising ID to show interest-based ads that display products and services that might be of interest to you.
+uk: Дозволити застосункам на цьому пристрої використовувати ваш рекламний ідентифікатор, щоб показувати рекламу на основі інтересів: продукти й послуги, які можуть вас зацікавити.
+
+en: To stop seeing photos from your Amazon Photos account, disable this setting. Once disabled, photo and video data will no longer be downloaded to this TV. To PIN protect your photos, enable Parental Controls.
+uk: Щоб більше не бачити фото зі свого облікового запису Amazon Photos, вимкніть це налаштування. Після цього фото й відео більше не завантажуватимуться на цей телевізор. Щоб захистити фото PIN-кодом, увімкніть батьківський контроль.
+
+en: Manage the use of your data for cross-context behavioral ads.
+uk: Керування використанням ваших даних для поведінкової реклами, що враховує ваші дії в різних сервісах.
+
+en: Allow Amazon to use automatic content recognition to collect data about what you watch on this TV and improve our products and services.
+uk: Дозволити Amazon використовувати автоматичне розпізнавання вмісту, щоб збирати дані про те, що ви дивитеся на цьому телевізорі, і вдосконалювати свої продукти та послуги.
+
+en: An advertising ID is a user-resettable, unique, random identifier we make available to apps on certain devices for advertising purposes. When you reset your advertising ID, you create a new advertising ID.
+uk: Рекламний ідентифікатор — це унікальний випадковий ідентифікатор, який ви можете скинути. На деяких пристроях ми надаємо його застосункам для рекламних цілей. Коли ви скидаєте рекламний ідентифікатор, створюється новий.
+
+en: Click  to Reset your Advertising ID
+uk: Натисніть кнопку меню, щоб скинути рекламний ідентифікатор
+
+en: Allow Amazon to collect information relating to your use of over-the-air TV content and the frequency and duration of your use of third-party apps downloaded from Appstore.
+uk: Дозволити Amazon збирати дані про те, як ви дивитеся ефірне телебачення, а також як часто і як довго користуєтеся сторонніми застосунками, завантаженими з Appstore.
+
+en: We use cookies, device identifiers, and similar tools ("Cookies") to provide and improve your experience on Fire TV.
+uk: Ми використовуємо файли cookie, ідентифікатори пристроїв і подібні засоби («файли cookie»), щоб забезпечувати й покращувати вашу роботу з Fire TV.
+
+en: If you accept, we will also use Cookies to enhance your advertising experience on this Fire TV device. This includes showing you more relevant ads and reducing ad repetition. It also allows 103 third parties to display and measure personalized ads, generate audience insights, and develop and improve products.
+uk: Якщо ви погодитеся, ми використовуватимемо файли cookie й для реклами на цьому пристрої Fire TV: щоб вона була доречнішою й рідше повторювалася. Також 103 сторонні організації зможуть показувати персоналізовану рекламу й вимірювати її ефективність, отримувати дані про аудиторію, розробляти та вдосконалювати продукти.
+
+en: If you accept, we will also use Cookies to enhance your advertising experience. This includes showing you more relevant ads and reducing ad repetition. It also allows 103 third parties to display and measure personalized ads, generate audience insights, and develop and improve products.
+uk: Якщо ви погодитеся, ми використовуватимемо файли cookie й для реклами: щоб вона була доречнішою й рідше повторювалася. Також 103 сторонні організації зможуть показувати персоналізовану рекламу й вимірювати її ефективність, отримувати дані про аудиторію, розробляти та вдосконалювати продукти.
+
+en: If you decline, the ads you see may be more repetitive and less relevant to you.
+uk: Якщо ви відмовитеся, реклама може частіше повторюватися й бути менш доречною для вас.
+
+en: This setting will not affect the use of Cookies by third-party apps or other Amazon services on Fire TV, such as Prime Video.
+uk: Це налаштування не впливає на використання файлів cookie сторонніми застосунками та іншими службами Amazon на Fire TV, як-от Prime Video.
+
+en: You can withdraw your consent anytime by visiting Settings > Preferences > Privacy Settings. Visit %s to make more detailed choices.
+uk: Згоду можна будь-коли відкликати: Налаштування > Параметри > Налаштування конфіденційності. Докладніший вибір: %s.
+
+en: You can change your choice any time by visiting Settings > Preferences > Privacy Settings. Visit %s to make more detailed choices.
+uk: Свій вибір можна будь-коли змінити: Налаштування > Параметри > Налаштування конфіденційності. Докладніший вибір: %s.
+
+en: Allow use of cookies, device identifiers, and similar tools to enhance your advertising experience on this Fire TV device. Visit %s to make more detailed choices.
+uk: Дозволити використовувати файли cookie, ідентифікатори пристроїв і подібні засоби для покращення реклами на цьому пристрої Fire TV. Докладніший вибір: %s.
+
+en: Press  to visit Amazon's Privacy Notice and learn more about Cookies.
+uk: Натисніть кнопку меню, щоб відкрити повідомлення Amazon про конфіденційність і дізнатися більше про файли cookie.
+
+en: If you opt-out of interest-based ads on this device, apps will be instructed not to use the advertising ID to build profiles for advertising purposes or target you with interest-based ads on this device. The advertising ID is a resettable identifier that can be used to build profiles or show you interest-based ads.
+uk: Якщо ви відмовитеся від реклами на основі інтересів, застосункам на цьому пристрої буде вказано не використовувати рекламний ідентифікатор, щоб створювати рекламні профілі або показувати вам таку рекламу. Рекламний ідентифікатор можна скинути. За ним можуть створювати профілі або показувати рекламу на основі інтересів.
+
+en: Allow Freeview Play to use personal data collected on the device by the Freeview Play service for marketing and product improvement purposes. An Internet connection is required to enable Freeview Play.
+uk: Дозволити Freeview Play використовувати особисті дані, які ця служба збирає на пристрої, для маркетингу та вдосконалення продуктів. Щоб увімкнути Freeview Play, потрібне з’єднання з інтернетом.
+
+en: When you select Allow All, all supported and installed third-party apps will share your viewing and content information with Amazon. This makes it easier to continue watching your favorite shows, improve your recommendations and ads, and more.
+uk: Якщо вибрати «Дозволити все», усі встановлені підтримувані сторонні застосунки передаватимуть Amazon дані про ваш перегляд і вміст. Так легше продовжувати перегляд улюблених передач, покращувати рекомендації, рекламу тощо.
+
+en: When allowed, this app will share your viewing and content information with Amazon. This makes it easier to continue watching your favorite shows, improve your recommendations and ads, and more.
+uk: Якщо дозволити, цей застосунок передаватиме Amazon дані про ваш перегляд і вміст. Так легше продовжувати перегляд улюблених передач, покращувати рекомендації, рекламу тощо.
+
+en: Update sharing options for each installed and supported third-party app.
+uk: Змінити параметри передавання даних для кожного встановленого підтримуваного стороннього застосунку.
+
+en: This setting will be populated after you’ve installed supported third-party apps.
+uk: Тут з’являться підтримувані сторонні застосунки, коли ви їх установите.
+
+en: This setting will be available after you have enabled Share App Viewing and Content Info. You will be able to manage sharing permissions for individual supported third-party apps.
+uk: Це налаштування стане доступним, коли ви ввімкнете «Передавати дані про перегляд і вміст у застосунках». Тоді можна буде керувати дозволами окремих підтримуваних сторонніх застосунків.
+
+en: An advertising ID is a user-resettable, unique, random identifier we make available to apps in Fire TV on certain devices for advertising purposes. When you reset your Fire TV advertising ID, you create a new Fire TV advertising ID.
+uk: Рекламний ідентифікатор — це унікальний випадковий ідентифікатор, який ви можете скинути. На деяких пристроях ми надаємо його застосункам у Fire TV для рекламних цілей. Коли ви скидаєте рекламний ідентифікатор Fire TV, створюється новий.
+
+en: Collect App Usage Data in Fire TV
+uk: Збирати дані про використання застосунків у Fire TV
+
+en: Allows Appstore to collect information on the frequency and duration of use of downloaded apps in Fire TV.
+uk: Дозволяє Appstore збирати дані про те, як часто і як довго використовуються завантажені застосунки у Fire TV.
+
+en: Allow apps in Fire TV on this device to use your advertising ID to show interest-based ads that display products and services that might be of interest to you.
+uk: Дозволити застосункам у Fire TV на цьому пристрої використовувати ваш рекламний ідентифікатор, щоб показувати рекламу на основі інтересів: продукти й послуги, які можуть вас зацікавити.
+
+en: Press OK to reset your Advertising ID
+uk: Натисніть OK, щоб скинути ваш рекламний ідентифікатор
+
+en: Sync your viewing and content information from supported third-party apps across your Amazon devices. When ON, your viewing and content information from supported third-party apps on this Fire TV will be synced across your Amazon devices, and viewing and content information from other devices will be reflected on this Fire TV. When OFF, your viewing and content information from supported third-party apps on this Fire TV will not be synced across your Amazon devices, and viewing and content information from other devices will not be reflected on this Fire TV.
+uk: Синхронізувати дані про перегляд і вміст із підтримуваних сторонніх застосунків між вашими пристроями Amazon. Якщо ввімкнено, дані із цього Fire TV передаються на інші ваші пристрої Amazon, а дані з них показуються на цьому Fire TV. Якщо вимкнено, дані не передаються в жодному напрямку.
+
+en: When allowed, this app will share your viewing and content information with Amazon.
+uk: Якщо дозволити, цей застосунок передаватиме Amazon дані про ваш перегляд і вміст.
+
+en: Make it easier to continue watching your favorite shows, improve your recommendations and ads, and more. Select On to allow supported third-party apps to share your viewing and content information with Amazon.
+uk: Виберіть «Увімк.», щоб дозволити підтримуваним стороннім застосункам передавати Amazon дані про ваш перегляд і вміст. Так легше продовжувати перегляд улюблених передач, покращувати рекомендації, рекламу тощо.
+
+# ---- Descriptions: Network ----
+
+en: See the complete list of discovered Wi-Fi networks.
+uk: Переглянути повний список знайдених мереж Wi-Fi.
+
+en: Specify your SSID, security type, and enter password.
+uk: Укажіть SSID і тип захисту та введіть пароль.
+
+en: Turn ON or Turn OFF Wi-Fi. For Alexa to respond, your Fire TV must be connected to the internet via Wi-Fi or through Ethernet. Screen mirroring will not be available if Wi-Fi is OFF.
+uk: Увімкнути або вимкнути Wi-Fi. Щоб Alexa відповідала, Fire TV має бути під’єднано до інтернету через Wi-Fi або Ethernet. Якщо Wi-Fi вимкнено, дублювання екрана недоступне.
+
+en: Fire TV is having trouble connecting. Please try again later.
+uk: Fire TV не вдається під’єднатися. Спробуйте пізніше.
+
+en: Your TV must be connected to the Internet using Wi-Fi or Ethernet. If Wi-Fi is off, screen mirroring will be unavailable.
+uk: Телевізор має бути під’єднано до інтернету через Wi-Fi або Ethernet. Якщо Wi-Fi вимкнено, дублювання екрана недоступне.
+
+en: Turn on to disable the wireless radio. Note that all wireless accessories (Fire TV Remotes, Fire Game Controllers, and Bluetooth accessories) will be disabled. A power cycle is required to re-enable the wireless connectivity and remotes.
+uk: Увімкніть, щоб вимкнути бездротовий зв’язок. Зважайте: усі бездротові аксесуари (пульти Fire TV, ігрові контролери Fire і пристрої Bluetooth) перестануть працювати. Щоб бездротовий зв’язок і пульти запрацювали знову, потрібно вимкнути й увімкнути живлення пристрою.
+
+en: Gateway network part does not match with IP Address.
+uk: Мережева частина адреси шлюзу не збігається з IP-адресою.
+
+en: Type a network prefix length between 0 and 32.
+uk: Уведіть довжину префікса мережі від 0 до 32.
+
+en: Optional: Press SELECT to manually configure your Ethernet connection.
+uk: Необов’язково: натисніть OK, щоб налаштувати з’єднання Ethernet вручну.
+
+en: IPV4 address: %1$s Gateway: %2$s Netmask: %3$s DNS 1: %4$s DNS 2: %5$s
+uk: Адреса IPv4: %1$s\nШлюз: %2$s\nМаска мережі: %3$s\nDNS 1: %4$s\nDNS 2: %5$s
+
+en: Press SELECT to manually configure your Ethernet connection.
+uk: Натисніть OK, щоб налаштувати з’єднання Ethernet вручну.
+
+en: Unplug your network cable to connect to Wi-Fi.
+uk: Від’єднайте мережевий кабель, щоб під’єднатися до Wi-Fi.
+
+en: Press the Wi-Fi Protected Setup button on your router. It may be called "WPS" or contain this symbol:
+uk: Натисніть кнопку Wi-Fi Protected Setup на маршрутизаторі. На ній може бути напис «WPS» або такий символ:
+
+en: Enter pin %1$s on your Wi-Fi router. The setup can take up to two minutes to complete.
+uk: Уведіть PIN-код %1$s на маршрутизаторі Wi-Fi. Налаштування може тривати до двох хвилин.
+
+en: Connect to a Wi-Fi network by entering a PIN Code on your router. WPA3 is not supported in WPS.
+uk: Під’єднатися до мережі Wi-Fi, увівши PIN-код на маршрутизаторі. WPS не підтримує WPA3.
+
+en: Connect to a Wi-Fi network by entering a PIN Code on your router
+uk: Під’єднатися до мережі Wi-Fi, увівши PIN-код на маршрутизаторі
+
+en: Connect to a Wi-Fi network using the WPS Button on your router. WPA3 is not supported in WPS.
+uk: Під’єднатися до мережі Wi-Fi кнопкою WPS на маршрутизаторі. WPS не підтримує WPA3.
+
+en: Connect to a Wi-Fi network using the WPS Button on your router.
+uk: Під’єднатися до мережі Wi-Fi кнопкою WPS на маршрутизаторі.
+
+en: Enable devices and apps that you select to turn on your TV using Wake-on-LAN (WoL) and Wi-Fi. Turning this option on may increase your TV power consumption.
+uk: Дозволити вибраним пристроям і застосункам вмикати телевізор через Wake-on-LAN (WoL) і Wi-Fi. Телевізор може споживати більше енергії.
+
+en: Turn ON or Turn OFF Wi-Fi. For Alexa to respond, your Fire TV must be connected to the internet via Wi-Fi or through Ethernet. Screen mirroring will not be available if Wi-Fi is OFF. To see a list of available Wi-Fi networks, please disconnect Ethernet with Wi-Fi set to ON.
+uk: Увімкнути або вимкнути Wi-Fi. Щоб Alexa відповідала, Fire TV має бути під’єднано до інтернету через Wi-Fi або Ethernet. Якщо Wi-Fi вимкнено, дублювання екрана недоступне. Щоб побачити доступні мережі Wi-Fi, від’єднайте Ethernet і залиште Wi-Fi увімкненим.
+
+en: This will turn Wi-Fi off on your Fire TV. For Alexa to respond, please keep Wi-Fi on or alternatively connect your Fire TV to the internet via Ethernet. Do you want to continue to turn Wi-Fi off ?
+uk: Wi-Fi на Fire TV буде вимкнено. Щоб Alexa відповідала, не вимикайте Wi-Fi або під’єднайте Fire TV до інтернету через Ethernet. Вимкнути Wi-Fi?
+
+en: • Check that your internet signal is strong and working on other devices. • Verify that the Wi-Fi password is correct. • Try restarting your home network devices. Unplug your modem or adapter for several minutes before plugging them back in.%1$s • Try restarting the Fire TV device.
+uk: • Перевірте, чи інтернет добре працює на інших пристроях.\n• Перевірте, чи правильний пароль Wi-Fi.\n• Перезапустіть домашнє мережеве обладнання: вимкніть модем або адаптер із розетки на кілька хвилин і ввімкніть знову.%1$s\n• Перезапустіть Fire TV.
+
+en: • Turn OFF Wi-Fi on your Fire TV and switch it back ON. To do this, please visit Turn OFF/ON Network option within your network settings.
+uk: • Вимкніть Wi-Fi на Fire TV і ввімкніть знову. Для цього в налаштуваннях мережі є пункт вимкнення та ввімкнення мережі.
+
+en: • Turn OFF Wi-Fi on your Fire TV and switch it back ON. To do this, please visit Turn OFF/ON Wi-Fi option within your network settings.
+uk: • Вимкніть Wi-Fi на Fire TV і ввімкніть знову. Для цього в налаштуваннях мережі є пункт вимкнення та ввімкнення Wi-Fi.
+
+en: Press the Wi-Fi Protected Setup button on your router.
+uk: Натисніть кнопку Wi-Fi Protected Setup на маршрутизаторі.
+
+en: It may be called “WPS” or contain this symbol: 
+uk: На ній може бути напис «WPS» або символ із двох стрілок, що утворюють коло.
+
+# ---- Descriptions: Screen ----
+
+en: Personalize your screensaver: change albums, display order, slide style, and slide speed.
+uk: Налаштуйте заставку під себе: альбоми, порядок показу, стиль і швидкість зміни слайдів.
+
+en: Enable other mobile devices to temporarily mirror their display to your $(pn), by making it discoverable. This is referred to as Display Mirroring or Miracast on your mobile device.
+uk: Дозволити мобільним пристроям знаходити $(pn) і тимчасово показувати тут свій екран. На мобільному пристрої це називається «дублювання екрана» (Display Mirroring) або Miracast.
+
+en: Allows $(pn) to send a signal over HDMI that powers on your TV and AVR when woken from sleep, or when the HOME button is pressed. Depending on your TV, this may include additional CEC capabilities such as allowing your TV's remote to control $(pn).
+uk: Дозволяє $(pn) вмикати телевізор і AV-ресивер сигналом через HDMI під час виходу з режиму сну або після натискання кнопки Home. Залежно від телевізора можуть працювати й інші функції CEC, наприклад керування $(pn) з пульта телевізора.
+
+en: Check Audio and Video capabilities of your connected HDMI devices such as the TV or AVR.
+uk: Перевірити, які формати звуку й відео підтримують під’єднані пристрої HDMI, наприклад телевізор або AV-ресивер.
+
+en: Enable apps on your mobile device such as Prime Video to cast to your $(pn) using Matter Casting.
+uk: Дозволити застосункам на мобільному пристрої, як-от Prime Video, транслювати відео на $(pn) через Matter.
+
+en: Choose the resolution that you want applied on your $(pn).
+uk: Виберіть роздільну здатність для $(pn).
+
+en: When Match Original Frame Rate is on, supported apps will use the native content frame rate during video playback. Video Resolution must be set to Auto.
+uk: Якщо «Початкова частота кадрів» увімкнена, підтримувані застосунки відтворюють відео з його власною частотою кадрів. У налаштуванні «Роздільна здатність відео» має бути вибрано «Автоматично».
+
+en: Choose the color depth for your $(pn)
+uk: Виберіть глибину кольору для $(pn)
+
+en: Choose the color format for your $(pn).
+uk: Виберіть формат кольору для $(pn).
+
+en: For best experience, calibrate display so that pictures are fully displayed.
+uk: Відкалібруйте екран, щоб зображення було видно повністю.
+
+en: Choose the Dynamic Range Setting that you want applied to your $(pn).
+uk: Виберіть динамічний діапазон для $(pn).
+
+en: Game Mode reduces lag when you’re using supported gaming apps and connected gaming consoles. This feature is available only on compatible TVs.
+uk: Ігровий режим зменшує затримку в підтримуваних ігрових застосунках і на під’єднаних ігрових консолях. Працює лише із сумісними телевізорами.
+
+en: Choose if $(pn) sends HDMI signals when your TV is in Sleep Mode.
+uk: Виберіть, чи надсилатиме $(pn) сигнал HDMI, коли телевізор у режимі сну.
+
+en: With Ambient Experience ON, your TV can automatically display curated art or personal photos. With Ambient Experience OFF, your TV will go to Standby mode whenever the screen is idle.
+uk: Якщо фоновий режим увімкнено, телевізор може автоматично показувати добірку творів мистецтва або ваші фото. Якщо вимкнено, телевізор переходить у режим очікування, коли на екрані нічого не відбувається.
+
+en: Customize how your widgets and background images are displayed while in Ambient Experience.
+uk: Налаштуйте вигляд віджетів і тла у фоновому режимі.
+
+en: Allows your TV to control connected CEC-capable HDMI devices using your TV remote. Playback, navigation, and power on/off can all be accomplished via a single TV remote.
+uk: Дозволяє телевізору керувати під’єднаними пристроями HDMI з підтримкою CEC. Відтворення, навігація, увімкнення та вимкнення — усе з одного пульта телевізора.
+
+en: Select to turn on 8-bit color depth.
+uk: Виберіть, щоб увімкнути глибину кольору 8 біт.
+
+en: Your current color depth is up to 10-bits. If your TV does not support 10-bit colors, your screen may not display properly.
+uk: Поточна глибина кольору — до 10 біт. Якщо телевізор не підтримує 10-бітовий колір, зображення може бути неправильним.
+
+en: Select to turn on up to 10-bit color depth. If your TV does not support 10-bit colors, your screen may not display properly.
+uk: Виберіть, щоб увімкнути глибину кольору до 10 біт. Якщо телевізор не підтримує 10-бітовий колір, зображення може бути неправильним.
+
+en: Your current color depth is up to 12-bits. If your TV does not support 12-bit colors, your screen may not display properly.
+uk: Поточна глибина кольору — до 12 біт. Якщо телевізор не підтримує 12-бітовий колір, зображення може бути неправильним.
+
+en: Select to turn on up to 12-bit color depth. If your TV does not support 12-bit colors, your screen may not display properly.
+uk: Виберіть, щоб увімкнути глибину кольору до 12 біт. Якщо телевізор не підтримує 12-бітовий колір, зображення може бути неправильним.
+
+en: Displays content to match original Dynamic Range of the content.
+uk: Показує вміст у його початковому динамічному діапазоні.
+
+en: Displays all content in High Dynamic Range mode on supported HDR televisions.
+uk: Показує весь вміст у режимі HDR на телевізорах із підтримкою HDR.
+
+en: Select this option if flickering and brightness issues are occurring when playing HDR content.
+uk: Виберіть, якщо вміст HDR мерехтить або має неправильну яскравість.
+
+en: When ON, $(pn) will match the HDMI output to the original audio/video format of the source content from the HDMI input device (cable box, satellite receiver, gaming console). If your Fire TV is in Sleep Mode, your TV will not receive any signal.
+uk: Якщо ввімкнено, $(pn) виводить через HDMI той самий формат звуку й відео, що надходить із пристрою на вході HDMI (кабельної приставки, супутникового ресивера, ігрової консолі). Коли Fire TV у режимі сну, телевізор не отримує сигналу.
+
+en: Set the IR LED lights in the display to be always on or off
+uk: ІЧ-підсвітка екрана: завжди ввімкнена або завжди вимкнена
+
+en: Automatically switch your TV to Game Mode when you’re using supported gaming apps and connected gaming consoles.
+uk: Автоматично перемикати телевізор в ігровий режим для підтримуваних ігрових застосунків і під’єднаних ігрових консолей.
+
+en: Select to turn on Game Mode. Image processing features will be turned off to reduce lag times.
+uk: Виберіть, щоб увімкнути ігровий режим. Обробку зображення буде вимкнено, щоб зменшити затримку.
+
+en: Allow casting to this device from Prime Video on Android, iOS and Fire tablets. Disabling it clears casting cache.
+uk: Дозволити трансляцію на цей пристрій із Prime Video на Android, iOS і планшетах Fire. Якщо вимкнути, кеш трансляції буде очищено.
+
+en: Allow casting to this device from Prime Video and other compatible apps. Disabling this setting clears casting cache.
+uk: Дозволити трансляцію на цей пристрій із Prime Video та інших сумісних застосунків. Якщо вимкнути, кеш трансляції буде очищено.
+
+en: When enabled, $(pn) will output all HDMI device content in the maximum possible resolution supported by the TV to provide the best picture clarity and sharpness. If disabled, $(pn) will output all HDMI device content in the mode matching the HDMI device plugged into $(pn)
+uk: Якщо ввімкнено, $(pn) виводить вміст усіх пристроїв HDMI з найвищою роздільною здатністю, яку підтримує телевізор, щоб зображення було якнайчіткішим. Якщо вимкнено, $(pn) виводить вміст усіх пристроїв HDMI у режимі пристрою, під’єднаного до $(pn)
+
+en: Picture Settings are input-specific. Choose which Picture Settings to adjust from the list.
+uk: Кожен вхід має власні налаштування зображення. Виберіть у списку, які з них змінити.
+
+en: Select to turn Picture in Picture On/Off.
+uk: Виберіть, щоб увімкнути або вимкнути режим «Картинка в картинці».
+
+en: Automatically improve the resolution for a sharper picture.
+uk: Автоматично підвищувати роздільну здатність для чіткішого зображення.
+
+en: Automatically use the optimal resolution for your TV.
+uk: Автоматично використовувати найкращу роздільну здатність для вашого телевізора.
+
+en: Select to automatically use the optimal resolution for your TV.
+uk: Виберіть, щоб автоматично використовувати найкращу роздільну здатність для вашого телевізора.
+
+en: Automatically use the optimal resolution for your TV, up to 4K Ultra HD.
+uk: Автоматично використовувати найкращу роздільну здатність для вашого телевізора, до 4K Ultra HD.
+
+en: Select to automatically use the optimal resolution for your TV, up to 4K Ultra HD.
+uk: Виберіть, щоб автоматично використовувати найкращу роздільну здатність для вашого телевізора, до 4K Ultra HD.
+
+en: Check the overscan calibration for your TV.
+uk: Перевірте калібрування розміру зображення на телевізорі.
+
+en: If not, your TV is scaling the picture which may be blocking part of the Fire TV screen.
+uk: Якщо ні, телевізор масштабує зображення й може приховувати частину екрана Fire TV.
+
+en: To fix this, adjust the picture settings (overscan) on your TV. This setting may be called Zoom, Picture Size, Aspect Ratio, Just Fit, Full / Size 2, Scale or Dot by Dot.
+uk: Щоб виправити це, змініть налаштування зображення (overscan) на телевізорі. Воно може називатися Zoom, Picture Size, Aspect Ratio, Just Fit, Full / Size 2, Scale або Dot by Dot.
+
+en: Are the grey arrows touching the edge of your display?
+uk: Сірі стрілки торкаються країв екрана?
+
+en: Press UP and DOWN to adjust the display so that the arrows are completely visible.
+uk: Натискайте «вгору» та «вниз», доки стрілки не стане видно повністю.
+
+en: Adjust your display for the best full-screen experience on your $(pn).
+uk: Налаштуйте екран, щоб зображення з $(pn) якнайкраще його заповнювало.
+
+en: Select to set $(pn) display resolution to %s.
+uk: Виберіть, щоб установити для $(pn) роздільну здатність %s.
+
+en: %1$s Note that this will lock Fire TV's display resolution causing Ultra HD content to play back in %2$s.
+uk: %1$s Зважайте: роздільну здатність Fire TV буде зафіксовано, тому вміст Ultra HD відтворюватиметься у %2$s.
+
+en: Select to have Fire TV choose color format.
+uk: Виберіть, щоб Fire TV сам визначав формат кольору.
+
+en: Select to turn on RGB color format.
+uk: Виберіть, щоб увімкнути формат кольору RGB.
+
+en: Select to turn YCbCr color format. If your TV does not support this format, your screen may not display properly.
+uk: Виберіть, щоб увімкнути формат кольору YCbCr. Якщо телевізор не підтримує цей формат, зображення може бути неправильним.
+
+en: Automatically use the optimal resolution for your TV. This TV HDMI port does not support HDCP 2.2. Content will play back at the next best supported resolution. Try connecting to other HDMI ports on your TV. For more information about Ultra HD playback, visit %s.
+uk: Автоматично використовувати найкращу роздільну здатність для вашого телевізора. Цей порт HDMI телевізора не підтримує HDCP 2.2, тому вміст відтворюватиметься з найкращою з підтримуваних роздільних здатностей. Спробуйте інші порти HDMI телевізора. Докладніше про відтворення Ultra HD: %s.
+
+en: Select to automatically use the optimal resolution for your TV. This TV HDMI port does not support HDCP 2.2. Content will play back at the next best supported resolution. Try connecting to other HDMI ports on your TV. For more information about Ultra HD playback, visit %s.
+uk: Виберіть, щоб автоматично використовувати найкращу роздільну здатність для вашого телевізора. Цей порт HDMI телевізора не підтримує HDCP 2.2, тому вміст відтворюватиметься з найкращою з підтримуваних роздільних здатностей. Спробуйте інші порти HDMI телевізора. Докладніше про відтворення Ultra HD: %s.
+
+en: %1$s Your $(pn) menus may not appear as smooth when displayed at %2$s. If you encounter issues, we recommend using 'Auto' mode.
+uk: %1$s Меню $(pn) може працювати не так плавно у %2$s. Якщо виникнуть проблеми, радимо режим «Автоматично».
+
+# ---- Descriptions: Sound ----
+
+en: Manage home theater system settings for your Fire TV and Echo device(s).
+uk: Налаштування домашнього кінотеатру з Fire TV і пристроїв Echo.
+
+en: Specify audio output, set Dialogue Boost and personalize navigation sounds.
+uk: Вихід звуку, підсилення діалогів і звуки навігації.
+
+en: Navigation sound is the sound played when navigating or selecting an item on the $(pn) screen. Press SELECT to turn off navigation sounds.
+uk: Звуки навігації лунають, коли ви переміщуєтеся екраном $(pn) або вибираєте щось на ньому. Натисніть OK, щоб вимкнути звуки навігації.
+
+en: Specify audio output for your connected HDMI audio device (TV, AVR, or soundbar).
+uk: Виберіть вихід звуку для аудіопристрою, під’єднаного через HDMI (телевізора, AV-ресивера або саундбара).
+
+en: Increase the volume of dialogue relative to background music and effects.
+uk: Підвищити гучність діалогів відносно фонової музики й ефектів.
+
+en: Manage your Volume Leveler and Dolby Dialogue Enhancer settings here.
+uk: Налаштування «Вирівнювання гучності» та «Покращення діалогів Dolby».
+
+en: If you are experiencing issues with audio and video synchronization while watching media, adjust the settings for audio delay on your device here.
+uk: Якщо під час перегляду звук не збігається із зображенням, налаштуйте тут затримку звуку.
+
+en: Sets a consistent volume level across your streaming content and apps. Press SELECT to turn on Volume Leveler.
+uk: Підтримує однакову гучність потокового вмісту та застосунків. Натисніть OK, щоб увімкнути вирівнювання гучності.
+
+en: Sets a consistent volume level across your streaming content and apps. Press SELECT to turn off Volume Leveler.
+uk: Підтримує однакову гучність потокового вмісту та застосунків. Натисніть OK, щоб вимкнути вирівнювання гучності.
+
+en: If your HDMI device does not support Dolby Digital, you will receive stereo quality audio.
+uk: Якщо ваш пристрій HDMI не підтримує Dolby Digital, ви чутимете стереозвук.
+
+en: Dolby Digital Plus is enabled automatically over HDMI.
+uk: Dolby Digital Plus через HDMI вмикається автоматично.
+
+en: Select for Dolby Digital Plus to be enabled automatically over HDMI.
+uk: Виберіть, щоб Dolby Digital Plus через HDMI вмикався автоматично.
+
+en: Select to turn OFF Always Dolby Digital.
+uk: Виберіть, щоб вимкнути «Завжди Dolby Digital».
+
+en: Play the best audio format up to Dolby Digital, based on the content being played.
+uk: Відтворювати найкращий формат звуку, до Dolby Digital включно, залежно від вмісту.
+
+en: Pass through the best audio format up to Dolby Digital, based on the content being played.
+uk: Передавати без змін найкращий формат звуку, до Dolby Digital включно, залежно від вмісту.
+
+en: Select to turn ON Always Dolby Digital.
+uk: Виберіть, щоб увімкнути «Завжди Dolby Digital».
+
+en: Select to play the best audio format up to Dolby Digital, based on the content being played.
+uk: Виберіть, щоб відтворювати найкращий формат звуку, до Dolby Digital включно, залежно від вмісту.
+
+en: Select to pass through the best audio format up to Dolby Digital, based on the content being played.
+uk: Виберіть, щоб передавати без змін найкращий формат звуку, до Dolby Digital включно, залежно від вмісту.
+
+en: Plays the best audio format, based on your connected HDMI device and the content being played. Supports Dolby Atmos, Dolby Digital Plus, Dolby Digital, and PCM.
+uk: Відтворює найкращий формат звуку залежно від під’єднаного пристрою HDMI та вмісту. Підтримує Dolby Atmos, Dolby Digital Plus, Dolby Digital і PCM.
+
+en: Pass through the best audio format, based on your connected HDMI device and the content being played. Supports HDMI passthrough of Dolby Atmos, Dolby Digital Plus, Dolby Digital, and PCM.
+uk: Передавати без змін найкращий формат звуку залежно від під’єднаного пристрою HDMI та вмісту. Через HDMI без змін передаються Dolby Atmos, Dolby Digital Plus, Dolby Digital і PCM.
+
+en: Select to turn ON Dolby Digital automatically.
+uk: Виберіть, щоб Dolby Digital вмикався автоматично.
+
+en: Select to play the best audio format, based on your connected HDMI device and the content being played. Supports Dolby Atmos, Dolby Digital Plus, Dolby Digital, and PCM.
+uk: Виберіть, щоб відтворювати найкращий формат звуку залежно від під’єднаного пристрою HDMI та вмісту. Підтримує Dolby Atmos, Dolby Digital Plus, Dolby Digital і PCM.
+
+en: Select to pass through the best audio format, based on your connected HDMI device and the content being played. Supports HDMI passthrough of Dolby Atmos, Dolby Digital Plus, Dolby Digital, and PCM.
+uk: Виберіть, щоб передавати без змін найкращий формат звуку залежно від під’єднаного пристрою HDMI та вмісту. Через HDMI без змін передаються Dolby Atmos, Dolby Digital Plus, Dolby Digital і PCM.
+
+en: Select to turn OFF Always Dolby Digital Plus.
+uk: Виберіть, щоб вимкнути «Завжди Dolby Digital Plus».
+
+en: Play the best audio format up to Dolby Digital Plus, based on the content being played.
+uk: Відтворювати найкращий формат звуку, до Dolby Digital Plus включно, залежно від вмісту.
+
+en: Pass through the best audio format up to Dolby Digital Plus, based on the content being played.
+uk: Передавати без змін найкращий формат звуку, до Dolby Digital Plus включно, залежно від вмісту.
+
+en: Select to turn ON Always Dolby Digital Plus.
+uk: Виберіть, щоб увімкнути «Завжди Dolby Digital Plus».
+
+en: Select to play the best audio format up to Dolby Digital Plus, based on the content being played.
+uk: Виберіть, щоб відтворювати найкращий формат звуку, до Dolby Digital Plus включно, залежно від вмісту.
+
+en: Select to pass through the best audio format up to Dolby Digital Plus, based on the content being played.
+uk: Виберіть, щоб передавати без змін найкращий формат звуку, до Dolby Digital Plus включно, залежно від вмісту.
+
+en: Always PCM audio, which supports stereo and multichannel surround sound, is turned ON.
+uk: «Завжди PCM» увімкнено. Підтримує стерео та багатоканальний об’ємний звук.
+
+en: Play PCM audio (uncompressed stereo or multichannel audio). Dolby audio is disabled.
+uk: Відтворювати звук PCM (нестиснений, стерео або багатоканальний). Звук Dolby вимкнено.
+
+en: Play PCM audio (uncompressed stereo or multichannel audio). HDMI passthrough of Dolby audio is disabled.
+uk: Відтворювати звук PCM (нестиснений, стерео або багатоканальний). Передавання звуку Dolby через HDMI без змін вимкнено.
+
+en: Select to turn ON Always PCM audio, which supports stereo and multichannel surround sound.
+uk: Виберіть, щоб увімкнути «Завжди PCM». Підтримує стерео та багатоканальний об’ємний звук.
+
+en: Select to disable Dolby audio over HDMI and always play PCM audio (uncompressed stereo or multichannel audio).
+uk: Виберіть, щоб вимкнути звук Dolby через HDMI й завжди відтворювати звук PCM (нестиснений, стерео або багатоканальний).
+
+en: Select to disable HDMI passthrough of Dolby audio and always play PCM audio (uncompressed stereo or multichannel audio).
+uk: Виберіть, щоб вимкнути передавання звуку Dolby через HDMI без змін і завжди відтворювати звук PCM (нестиснений, стерео або багатоканальний).
+
+en: Specify audio output and enable/disable navigation sounds.
+uk: Вихід звуку та звуки навігації.
+
+en: Selects the Audio Format for the HDMI ARC and Optical Out outputs. PCM passes the uncompressed audio data, Dolby Digital Plus and Dolby Digital would both be passed through in Dolby Digital format. Auto works with an ARC device to determine the best format and is not recommended for Optical.
+uk: Формат звуку для HDMI ARC та оптичного виходу. PCM передає нестиснений звук. Dolby Digital Plus і Dolby Digital передаються у форматі Dolby Digital. «Автоматично» визначає найкращий формат разом із пристроєм ARC; для оптичного виходу не рекомендовано.
+
+en: Select to enable Dolby Digital Plus output on either HDMI or Optical Audio.
+uk: Виберіть, щоб увімкнути Dolby Digital Plus через HDMI або оптичний вихід.
+
+en: Select to enable Dolby Digital Plus output on HDMI.
+uk: Виберіть, щоб увімкнути Dolby Digital Plus на виході HDMI.
+
+en: Select to enable Dolby Digital Plus output on Optical
+uk: Виберіть, щоб увімкнути Dolby Digital Plus на оптичному виході
+
+en: If your HDMI device does not support Dolby Digital, you may not hear sound.
+uk: Якщо ваш пристрій HDMI не підтримує Dolby Digital, звуку може не бути.
+
+en: If your connected HDMI audio device does not support Dolby Digital, you may not hear sound.
+uk: Якщо аудіопристрій, під’єднаний через HDMI, не підтримує Dolby Digital, звуку може не бути.
+
+en: Select to turn on Dolby Digital over HDMI.
+uk: Виберіть, щоб увімкнути Dolby Digital через HDMI.
+
+en: If your HDMI device does not support Dolby Digital Plus, you may not hear sound.
+uk: Якщо ваш пристрій HDMI не підтримує Dolby Digital Plus, звуку може не бути.
+
+en: If your connected HDMI audio device does not support Dolby Digital Plus, you may not hear sound.
+uk: Якщо аудіопристрій, під’єднаний через HDMI, не підтримує Dolby Digital Plus, звуку може не бути.
+
+en: Dolby Digital Plus is enabled over HDMI. Optical Audio is providing stereo audio.
+uk: Dolby Digital Plus через HDMI увімкнено. На оптичному виході — стереозвук.
+
+en: Dolby Digital Plus is enabled over HDMI.
+uk: Dolby Digital Plus через HDMI увімкнено.
+
+en: Select to turn on Dolby Digital Plus over HDMI. Optical Audio will provide stereo audio.
+uk: Виберіть, щоб увімкнути Dolby Digital Plus через HDMI. На оптичному виході буде стереозвук.
+
+en: Select to turn on Dolby Digital Plus over HDMI.
+uk: Виберіть, щоб увімкнути Dolby Digital Plus через HDMI.
+
+en: Your TV defaults to supporting 5.1 channels through Dolby Audio playback. Turn off Audio Mixing to support a max of 7.1 channels.
+uk: За замовчуванням телевізор підтримує 5.1 каналу під час відтворення Dolby Audio. Вимкніть мікшування звуку, щоб отримати до 7.1 каналу.
+
+en: Navigation sound is the sound played when navigating or selecting an item on the $(pn) screen. Press SELECT to turn on navigation sounds.
+uk: Звуки навігації лунають, коли ви переміщуєтеся екраном $(pn) або вибираєте щось на ньому. Натисніть OK, щоб увімкнути звуки навігації.
+
+en: Both HDMI and Optical Audio are providing stereo quality audio.
+uk: На HDMI та оптичному виході — стереозвук.
+
+en: Both HDMI and Optical Audio will provide stereo quality audio.
+uk: На HDMI та оптичному виході буде стереозвук.
+
+en: Dolby surround sound will be turned OFF.
+uk: Об’ємний звук Dolby буде ВИМКНЕНО.
+
+en: Select to turn off Dolby Digital Plus.
+uk: Виберіть, щоб вимкнути Dolby Digital Plus.
+
+en: If your Optical Audio device does not support Dolby Digital, you may not hear sound.
+uk: Якщо пристрій на оптичному виході не підтримує Dolby Digital, звуку може не бути.
+
+en: Dolby Digital is enabled over Optical Audio. HDMI is providing stereo audio.
+uk: Dolby Digital через оптичний вихід увімкнено. На HDMI — стереозвук.
+
+en: Dolby Digital Plus is enabled over Optical Audio. HDMI is providing stereo audio.
+uk: Dolby Digital Plus через оптичний вихід увімкнено. На HDMI — стереозвук.
+
+en: Select to turn on Dolby Digital over Optical Audio. HDMI will provide stereo audio.
+uk: Виберіть, щоб увімкнути Dolby Digital через оптичний вихід. На HDMI буде стереозвук.
+
+en: Select to turn on Dolby Digital Plus over Optical Audio. HDMI will provide stereo audio.
+uk: Виберіть, щоб увімкнути Dolby Digital Plus через оптичний вихід. На HDMI буде стереозвук.
+
+en: PCM Stereo is enabled over Optical Audio.
+uk: PCM стерео через оптичний вихід увімкнено.
+
+en: Navigation sound is the sound played when navigating or selecting an item on the TV screen. Press SELECT to turn on navigation sounds.
+uk: Звуки навігації лунають, коли ви переміщуєтеся екраном телевізора або вибираєте щось на ньому. Натисніть OK, щоб увімкнути звуки навігації.
+
+en: Navigation sound is the sound played when navigating or selecting an item on the TV screen. Press SELECT to turn off navigation sounds.
+uk: Звуки навігації лунають, коли ви переміщуєтеся екраном телевізора або вибираєте щось на ньому. Натисніть OK, щоб вимкнути звуки навігації.
+
+en: Disable Audio Return Channel (ARC) to stop audio from going from other devices connected to the HDMI ARC Input to the $(pn). If ARC is disabled, and devices are connected to the Optical Input, audio will come from the devices connected to Optical.
+uk: Вимкніть ARC (зворотний звуковий канал), щоб звук з інших пристроїв, під’єднаних до входу HDMI ARC, не надходив на $(pn). Якщо ARC вимкнено, а пристрої під’єднано до оптичного входу, звук надходитиме з них.
+
+en: If you notice an excessive delay between the action seen on the screen and the audio that you hear, use this setting to adjust.
+uk: Якщо звук помітно не збігається із зображенням, скористайтеся цим налаштуванням.
+
+en: Use this application to adjust the timing delay between television video and speaker audio.
+uk: Налаштуйте тут затримку між зображенням на телевізорі та звуком із колонок.
+
+en: Enable this setting to ensure optimal audio quality when gaming. This setting uses your TV speakers. When done gaming, this setting should be disabled.
+uk: Увімкніть для найкращого звуку в іграх. Звук ітиме з динаміків телевізора. Після гри вимкніть це налаштування.
+
+en: Audio from Fire TV will play on your home theater speakers. Enable to use TV speakers when gaming. When done gaming, this setting should be disabled.
+uk: Звук із Fire TV відтворюватиметься на колонках домашнього кінотеатру. Увімкніть, щоб під час гри працювали динаміки телевізора. Після гри вимкніть це налаштування.
+
+en: TV speakers are enabled. When done gaming, this setting should be disabled.
+uk: Динаміки телевізора ввімкнено. Після гри вимкніть це налаштування.
+
+en: Navigation Sounds will not be heard in Home Theater mode.
+uk: У режимі домашнього кінотеатру звуків навігації не буде чути.
+
+en: Surround Sound will be set to Dolby Digital Plus while in Home Theater mode.
+uk: У режимі домашнього кінотеатру для об’ємного звуку буде вибрано Dolby Digital Plus.
+
+en: Your Fire TV remote can control the volume of your home theater or your TV speakers.
+uk: Пульт Fire TV може керувати гучністю домашнього кінотеатру або динаміків телевізора.
+
+en: Your Fire TV remote is now controlling the volume of your home theater speakers.
+uk: Зараз пульт Fire TV керує гучністю колонок домашнього кінотеатру.
+
+en: Your Fire TV remote is now controlling the volume of your TV speakers.
+uk: Зараз пульт Fire TV керує гучністю динаміків телевізора.
+
+en: Adjust the audio synchronization between $(pn) and other connected devices.
+uk: Налаштуйте синхронізацію звуку між $(pn) та іншими під’єднаними пристроями.
+
+en: Select audio output method of TV speakers,HDMI, or Optical
+uk: Виберіть вихід звуку: динаміки телевізора, HDMI або оптичний
+
+en: Long press Home button  from anywhere to access Sound Settings, including sound mode, surround sound, and more.
+uk: Утримуйте кнопку Home на будь-якому екрані, щоб відкрити налаштування звуку: режим звуку, об’ємний звук тощо.
+
+en: Adjust sound on the soundbar connected to this TV.
+uk: Налаштуйте звук саундбара, під’єднаного до цього телевізора.
+
+en: Use the build in speakers in your Fire TV
+uk: Використовувати вбудовані динаміки Fire TV
+
+en: Boosts the vocals to make it easier to understand the dialogue. Press SELECT to turn on Dolby Dialogue Enhancer.
+uk: Підсилює голоси, щоб діалоги було легше зрозуміти. Натисніть OK, щоб увімкнути покращення діалогів Dolby.
+
+en: Boosts the vocals to make it easier to understand the dialogue. Enabling this setting turns off the Dialogue Boost setting. Press SELECT to turn on Dolby Dialogue Enhancer.
+uk: Підсилює голоси, щоб діалоги було легше зрозуміти. Якщо ввімкнути, підсилення діалогів вимкнеться. Натисніть OK, щоб увімкнути покращення діалогів Dolby.
+
+en: Boosts the vocals to make it easier to understand the dialogue. Press SELECT to turn off Dolby Dialogue Enhancer.
+uk: Підсилює голоси, щоб діалоги було легше зрозуміти. Натисніть OK, щоб вимкнути покращення діалогів Dolby.
+
+en: Sets a consistent volume level across your streaming content and apps. Enabling this setting turns off the Dialogue Boost setting. Press SELECT to turn on Volume Leveler.
+uk: Підтримує однакову гучність потокового вмісту та застосунків. Якщо ввімкнути, підсилення діалогів вимкнеться. Натисніть OK, щоб увімкнути вирівнювання гучності.
+
+en: Increase the volume of dialogue relative to background music and effects. Enabling this setting turns off the Volume Leveler and Dolby Dialogue Enhancer settings under Advanced Audio.
+uk: Підвищити гучність діалогів відносно фонової музики й ефектів. Якщо ввімкнути, «Вирівнювання гучності» та «Покращення діалогів Dolby» в додаткових налаштуваннях звуку вимкнуться.
+
+en: Dialogue is considerably louder than background music and effects, and high frequency speech is moderately enhanced.
+uk: Діалоги істотно гучніші за фонову музику й ефекти, а високі частоти мовлення помірно підсилено.
+
+en: Dialogue is substantially louder than background music and effects, and high frequency speech is significantly enhanced.
+uk: Діалоги набагато гучніші за фонову музику й ефекти, а високі частоти мовлення значно підсилено.
+
+en: Dialogue is significantly louder than background music and effects. Overall volume doesn't increase.
+uk: Діалоги значно гучніші за фонову музику й ефекти. Загальна гучність не зростає.
+
+en: Dialogue is slightly louder than background music and effects. Overall volume doesn't increase.
+uk: Діалоги трохи гучніші за фонову музику й ефекти. Загальна гучність не зростає.
+
+en: Dialogue is moderately louder than background music and effects. Overall volume doesn't increase.
+uk: Діалоги помірно гучніші за фонову музику й ефекти. Загальна гучність не зростає.
+
+# ---- Descriptions: Remotes, other devices and equipment ----
+
+en: Pair, unpair, and update your Amazon Fire TV Remotes.
+uk: З’єднати, роз’єднати або оновити пульти Amazon Fire TV.
+
+en: Pair, unpair, and update your Amazon Fire TV Game Controllers and other Bluetooth game controllers.
+uk: З’єднати, роз’єднати або оновити ігрові контролери Amazon Fire TV та інші ігрові контролери Bluetooth.
+
+en: Pair, unpair, and manage other Bluetooth devices, including speakers, headphones, remotes, keyboards, and mice.
+uk: З’єднати, роз’єднати або налаштувати інші пристрої Bluetooth: колонки, навушники, пульти, клавіатури та миші.
+
+en: Tip: For the best results, use alkaline replacement batteries.
+uk: Порада: на заміну найкраще підходять лужні батарейки.
+
+en: Select this option to search for a new remote.
+uk: Виберіть, щоб знайти новий пульт.
+
+en: Select this option to search for new game controllers.
+uk: Виберіть, щоб знайти нові ігрові контролери.
+
+en: Control your TV and audio equipment with Fire TV and Alexa.
+uk: Керуйте телевізором та аудіотехнікою за допомогою Fire TV і Alexa.
+
+en: Fine tune how Fire TV controls your TV, audio and other equipment.
+uk: Точне налаштування того, як Fire TV керує телевізором, аудіотехнікою та іншим обладнанням.
+
+en: Add additional devices that Fire TV and Alexa can switch to or control.
+uk: Додати пристрої, на які Fire TV та Alexa зможуть перемикатися або якими зможуть керувати.
+
+en: Fine tune how Fire TV controls your TV.
+uk: Точне налаштування того, як Fire TV керує телевізором.
+
+en: Set a shortcut for customizable button 1.
+uk: Призначте дію для програмованої кнопки 1.
+
+en: Set a shortcut for customizable button 2.
+uk: Призначте дію для програмованої кнопки 2.
+
+en: Put your desired controller into Bluetooth pairing mode. Once it is discovered, select the controller from the list.
+uk: Переведіть контролер у режим з’єднання Bluetooth. Коли його буде виявлено, виберіть його в списку.
+
+en: For Nyko PlayPad Pro controllers, ensure the switch on the bottom of the controller is set to the gamepad icon. Turn the controller on, then hold  for 3-4 seconds until the LED blinks rapidly. Once it is discovered, select the controller from the list.
+uk: Для контролерів Nyko PlayPad Pro: переведіть перемикач знизу контролера на значок геймпада. Увімкніть контролер і 3–4 секунди утримуйте кнопку Home, доки індикатор не почне швидко блимати. Коли контролер буде виявлено, виберіть його в списку.
+
+en: Learn how to use your TV remote control
+uk: Дізнайтеся, як користуватися пультом телевізора
+
+en: Select this input device from the list to pair with Amazon Fire TV.
+uk: Виберіть цей пристрій введення в списку, щоб з’єднати його з Amazon Fire TV.
+
+en: Press SELECT to pair to this device.
+uk: Натисніть OK, щоб з’єднатися із цим пристроєм.
+
+en: Select this controller from the list to pair with your $(pn).
+uk: Виберіть цей контролер у списку, щоб з’єднати його з $(pn).
+
+en: Pair, unpair and update your Alexa voice remotes
+uk: З’єднати, роз’єднати або оновити голосові пульти Alexa
+
+en: A software update is available. Press SELECT to begin installing.
+uk: Доступне оновлення ПЗ. Натисніть OK, щоб почати встановлення.
+
+en: A software update is available. Press  to begin installing.
+uk: Доступне оновлення ПЗ. Натисніть кнопку A, щоб почати встановлення.
+
+en: You cannot unpair a controller that is in use.
+uk: Не можна роз’єднати контролер, який зараз використовується.
+
+en: You cannot unpair an input device that is in use.
+uk: Не можна роз’єднати пристрій введення, який зараз використовується.
+
+en: You cannot unpair a remote that is in use.
+uk: Не можна роз’єднати пульт, який зараз використовується.
+
+en: You must start the update with the selected remote
+uk: Оновлення потрібно запустити з вибраного пульта
+
+# ---- Descriptions: Apps ----
+
+en: Automatically offload unused apps when your Fire TV is low on storage. App data will be saved so you can easily reinstall the app later.
+uk: Автоматично вивантажувати застосунки, якими ви не користуєтеся, коли на Fire TV бракує місця. Дані застосунку збережуться, тож його легко буде встановити знову.
+
+en: When automatic updates are enabled, Appstore will install new versions of your apps with no additional action needed by you. Updates featuring new or changed permissions will not be automatically installed. You will have the opportunity to review any new permissions before installing the update.
+uk: Якщо автоматичні оновлення ввімкнено, Appstore сам установлює нові версії ваших застосунків. Оновлення з новими або зміненими дозволами автоматично не встановлюються: спершу ви зможете переглянути нові дозволи.
+
+en: Sign in to supported apps on Fire devices with one click
+uk: Входьте в підтримувані застосунки на пристроях Fire одним натисканням
+
+en: Automatically download an app when you select the app or content from it. Games and paid apps will only automatically download after being offloaded. This setting does not apply to offloaded apps. Offloaded apps will download automatically for easy reinstallation.
+uk: Автоматично завантажувати застосунок, коли ви вибираєте його або вміст із нього. Ігри та платні застосунки завантажуються автоматично, лише якщо їх було вивантажено. Це налаштування не стосується вивантажених застосунків: вони завантажуються автоматично, щоб їх було легко встановити знову.
+
+en: Manage installed applications from both Amazon and other sources.
+uk: Керування встановленими застосунками з Amazon та інших джерел.
+
+en: Display all apps installed on your $(pn).
+uk: Показати всі застосунки, установлені на $(pn).
+
+en: Display apps installed on the internal storage of your $(pn).
+uk: Показати застосунки у внутрішньому сховищі $(pn).
+
+# Amazon puts these together from single sentences
+en: Currently showing all installed applications. Apps are sorted alphabetically.
+uk: Показано всі встановлені застосунки. Їх упорядковано за абеткою.
+
+en: Currently showing all installed applications. Apps are sorted alphabetically.\n\nYou can sort the listed apps by Name, App Size or App Unused Days.
+uk: Показано всі встановлені застосунки. Їх упорядковано за абеткою.\n\nЗастосунки можна впорядкувати за назвою, розміром або кількістю днів без використання.
+
+en: You can sort the listed apps by Name, App Size or App Unused Days.
+uk: Застосунки можна впорядкувати за назвою, розміром або кількістю днів без використання.
+
+en: Display apps based on the last time they were used. Apps are sorted by days since last opened.
+uk: Показувати застосунки за часом останнього використання. Їх упорядковано за кількістю днів від останнього відкриття.
+
+en: Display apps based on the last time they were used.
+uk: Показувати застосунки за часом останнього використання.
+
+en: Display apps based on how much storage they use.
+uk: Показувати застосунки за місцем, яке вони займають у сховищі.
+
+en: Currently showing applications installed on USB drive.
+uk: Показано застосунки на USB-накопичувачі.
+
+en: Currently showing applications installed on SD Card. Apps are sorted by size.
+uk: Показано застосунки на SD-картці. Їх упорядковано за розміром.
+
+en: Display apps installed on the USB drive connected to your $(pn).
+uk: Показати застосунки на USB-накопичувачі, під’єднаному до $(pn).
+
+en: Display apps installed on the SD Card connected to your $(pn). Apps are sorted by size.
+uk: Показати застосунки на SD-картці, під’єднаній до $(pn). Їх упорядковано за розміром.
+
+en: This app will launch by default for some actions.
+uk: Цей застосунок за замовчуванням запускатиметься для деяких дій.
+
+en: Select to remove your default launch preference.
+uk: Виберіть, щоб скасувати запуск за замовчуванням.
+
+en: This app has been offloaded. You can bring back offloaded apps any time via the Appstore. App data is saved on your Fire TV to make using these apps again as easy as possible.
+uk: Цей застосунок вивантажено. Повернути вивантажені застосунки можна будь-коли через Appstore. Дані застосунків зберігаються на Fire TV, щоб ними було якнайлегше користуватися знову.
+
+en: Offloading this app will free %s of storage.
+uk: Якщо вивантажити цей застосунок, у сховищі звільниться %s.
+
+en: Not used for more than 120 days
+uk: Не використовувався понад 120 днів
+
+# ---- Descriptions: Storage ----
+
+en: %1$s of %3$s used %2$s of %3$s available
+uk: Використано %1$s з %3$s\nДоступно %2$s з %3$s
+
+en: Storage is calculated based on the international system of units (SI) where 1 KB = 1000 Bytes.
+uk: Обсяг сховища вказано за міжнародною системою одиниць (SI), де 1 КБ = 1000 байтів.
+
+en: %1$s used for System, Apps & Data
+uk: Система, застосунки й дані: %1$s
+
+en: Safely Ejects your USB drive and identifies which apps will no longer be available.
+uk: Безпечно виймає USB-накопичувач і показує, які застосунки стануть недоступними.
+
+en: Please wait. Moving time will depend on the app size and the speed of your USB drive. Please do not unplug the USB drive during the move.
+uk: Зачекайте. Тривалість переміщення залежить від розміру застосунку та швидкості USB-накопичувача. Не від’єднуйте USB-накопичувач під час переміщення.
+
+en: Please wait. Moving time will depend on the app size and the speed of your SD Card. Please do not unplug the SD Card during the move.
+uk: Зачекайте. Тривалість переміщення залежить від розміру застосунку та швидкості SD-картки. Не виймайте SD-картку під час переміщення.
+
+en: Please wait. Moving time will depend on the app size and the speed of your USB drive. Some apps will continue to store data on internal storage even when moved to USB. Please do not unplug the USB drive during the move.
+uk: Зачекайте. Тривалість переміщення залежить від розміру застосунку та швидкості USB-накопичувача. Деякі застосунки й після переміщення зберігатимуть дані у внутрішньому сховищі. Не від’єднуйте USB-накопичувач під час переміщення.
+
+en: Please wait. Moving time will depend on the app size and the speed of your SD Card. Some apps will continue to store data on internal storage even when moved to SD Card. Please do not unplug the SD Card during the move.
+uk: Зачекайте. Тривалість переміщення залежить від розміру застосунку та швидкості SD-картки. Деякі застосунки й після переміщення зберігатимуть дані у внутрішньому сховищі. Не виймайте SD-картку під час переміщення.
+
+en: Hint: You can expand available storage by connecting a compatible external USB storage device.
+uk: Порада: місця стане більше, якщо під’єднати сумісний зовнішній USB-накопичувач.
+
+en: To reinstate all installed apps on your USB drive, simply plug the drive back in.
+uk: Щоб повернути всі застосунки, установлені на USB-накопичувачі, просто під’єднайте його знову.
+
+en: To reinstate all installed apps on your SD card, simply plug the card back in.
+uk: Щоб повернути всі застосунки, установлені на SD-картці, просто вставте її знову.
+
+en: Safely unmounts your USB drive and confirms which apps will no longer be available.
+uk: Безпечно від’єднує USB-накопичувач і показує, які застосунки стануть недоступними.
+
+en: Safely unmounts your SD Card and confirms which apps will no longer be available.
+uk: Безпечно від’єднує SD-картку й показує, які застосунки стануть недоступними.
+
+en: How do you want to use your USB device?
+uk: Як ви хочете використовувати USB-пристрій?
+
+en: View USB devices connected or registered to this TV and manage how they are used.
+uk: Переглянути USB-пристрої, під’єднані до цього телевізора або зареєстровані на ньому, і вибрати, як їх використовувати.
+
+en: Select the hard disk you want to manage.
+uk: Виберіть жорсткий диск, яким хочете керувати.
+
+# ---- Descriptions: Data use ----
+
+en: Monitor data consumption on your Fire TV.
+uk: Контроль використання даних на Fire TV.
+
+en: Reports data consumption used by Apps for the current billing cycle month specified in the Data Alert setting.
+uk: Показує, скільки даних застосунки використали за поточний розрахунковий період, указаний у налаштуванні «Сповіщення про дані».
+
+en: Reports Wi-Fi data consumption used by Apps for the current billing cycle month specified in the Data Alert setting.
+uk: Показує, скільки даних застосунки використали через Wi-Fi за поточний розрахунковий період, указаний у налаштуванні «Сповіщення про дані».
+
+en: Monthly Data Usage for Top 20 Apps
+uk: Використання даних за місяць: перші 20 застосунків
+
+en: Watching 1 hour uses up to X GB of your data plan.
+uk: За 1 годину перегляду використовується до X ГБ вашого тарифу.
+
+en: Highest quality video streaming experience. Consumes the most Internet data.
+uk: Найвища якість потокового відео. Використовує найбільше інтернет-даних.
+
+en: Good quality video streaming experience. Saves Internet data by streaming at lower bit rates.
+uk: Добра якість потокового відео. Заощаджує інтернет-дані завдяки нижчому бітрейту.
+
+en: Saves the most amount of Internet data by streaming at lower bit rates and minimizing caching.
+uk: Найбільше заощаджує інтернет-дані завдяки нижчому бітрейту та мінімальному кешуванню.
+
+en: Prevent your Fire TV from using data when the TV is off. When this setting is ON you will be prompted to confirm you’re still watching after 4 hours of not using the remote to navigate.
+uk: Щоб Fire TV не використовував дані, коли телевізор вимкнено. Якщо ввімкнено, після 4 годин без натискань на пульті з’явиться запитання, чи ви ще дивитеся.
+
+en: Manage video quality for Prime Video and select video apps.
+uk: Керування якістю відео для Prime Video та вибраних відеозастосунків.
+
+en: Set a data consumption limit for Fire TV from your monthly broadband plan. Fire TV will notify you when your data limit is up.
+uk: Установіть для Fire TV ліміт даних у межах вашого місячного тарифу. Fire TV сповістить, коли ліміт буде вичерпано.
+
+en: Receive on-screen alerts when your $(pn) data consumption reaches 90%% and 100%% of the set limit. NOTE: This is for information only - does not block data consumption after 100%% is reached.
+uk: Отримувати сповіщення на екрані, коли $(pn) використає 90%% і 100%% установленого ліміту даних. ПРИМІТКА: це лише для інформації. Після 100%% використання даних не блокується.
+
+en: Set a data limit for Fire TV based on your monthly broadband plan. Fire TV will notify you when your data limit is reached.
+uk: Установіть для Fire TV ліміт даних з огляду на ваш місячний тариф. Fire TV сповістить, коли ліміт буде досягнуто.
+
+# ---- Descriptions: Captions, VoiceView and the like ----
+
+en: Manage voice guidance settings, including turning VoiceView on and off, reading speed, and volume.
+uk: Керування голосовими підказками: увімкнення VoiceView, швидкість читання та гучність.
+
+en: Enables the use of button combinations to magnify the screen.
+uk: Дає змогу збільшувати зображення на екрані комбінаціями кнопок.
+
+en: Changes text to black or white and adds a border.
+uk: Робить текст чорним або білим і додає контур.
+
+en: Allows you to add an audio track containing a verbal description of images and actions to over-the-air channels and Prime Video content.
+uk: Додає звукову доріжку зі словесним описом зображення та дій для ефірних каналів і вмісту Prime Video.
+
+en: Your suggestions are important and help us improve the accessibility of Fire TV. Please email us at device-accessibility@amazon.com, and mention you are using a Fire TV. If you need help now, please contact Amazon Customer Service Accessibility Support. Call 1-888-283-1678. For relay service, please dial 711.
+uk: Ваші пропозиції важливі: вони допомагають нам покращувати спеціальні можливості Fire TV. Напишіть на device-accessibility@amazon.com і зазначте, що користуєтеся Fire TV. Якщо допомога потрібна зараз, зателефонуйте до служби підтримки Amazon зі спеціальних можливостей: 1-888-283-1678. Служба ретрансляції (relay service): 711.
+
+en: Your suggestions are important and help us improve the accessibility of Fire TV. Please email us at %1$s, and mention you are using a Fire TV.
+uk: Ваші пропозиції важливі: вони допомагають нам покращувати спеціальні можливості Fire TV. Напишіть на %1$s і зазначте, що користуєтеся Fire TV.
+
+en: If you need help now, please contact Amazon Support.
+uk: Якщо допомога потрібна зараз, зверніться до служби підтримки Amazon.
+
+en: If you need help now, please contact Amazon Customer Service Accessibility Support. Call %1$s. For relay service, please dial %2$s.
+uk: Якщо допомога потрібна зараз, зателефонуйте до служби підтримки Amazon зі спеціальних можливостей: %1$s. Служба ретрансляції (relay service): %2$s.
+
+en: Adds a descriptive audio track and speaks subtitles for supported broadcast content.
+uk: Додає доріжку з аудіоописом та озвучує субтитри підтримуваних ефірних передач.
+
+en: Default setting – no audio description or spoken subtitles enabled.
+uk: За замовчуванням: без аудіоопису й озвучених субтитрів.
+
+en: Play the Audio Description Track, Select between Audio Description, Hard of Hearing and Spoken Subtitles.
+uk: Відтворювати доріжку з аудіоописом. Виберіть аудіоопис, звук для людей із вадами слуху або озвучені субтитри.
+
+en: Add a descriptive audio track to over the air programs.
+uk: Додати доріжку з аудіоописом до ефірних передач.
+
+en: Add a descriptive audio track to Prime Videos.
+uk: Додати доріжку з аудіоописом до відео Prime Video.
+
+en: Save your subtitle preferences for the channel.
+uk: Зберегти параметри субтитрів для цього каналу.
+
+en: Allows you to add an audio track containing a verbal description of images and actions to over the air channels and Prime Video content.
+uk: Додає звукову доріжку зі словесним описом зображення та дій для ефірних каналів і вмісту Prime Video.
+
+en: Show Hard of Hearing closed captions when available.
+uk: Показувати субтитри для людей із вадами слуху, якщо вони є.
+
+en: Reset all Closed Caption settings to default values.
+uk: Скинути всі налаштування субтитрів до стандартних значень.
+
+en: Displays text related to the focused item in a box with customizable font size, colors, and more.
+uk: Показує текст вибраного елемента в рамці. Можна змінити розмір шрифту, кольори тощо.
+
+en: Manage your Prime Video closed caption settings under Subtitle Preferences at %s
+uk: Налаштуйте субтитри Prime Video в розділі Subtitle Preferences на %s
+
+en: Use Amazon Web Settings for Prime Video Captions
+uk: Використовувати для субтитрів Prime Video вебналаштування Amazon
+
+en: Mix the descriptive audio track in louder than the normal track.
+uk: Доріжка з аудіоописом гучніша за звичайну.
+
+en: Mix the descriptive audio track in quieter than the normal track.
+uk: Доріжка з аудіоописом тихіша за звичайну.
+
+en: Mix the descriptive audio track in equal to the normal track.
+uk: Доріжка з аудіоописом має таку саму гучність, як звичайна.
+
+en: Do not play the descriptive audio track.
+uk: Не відтворювати доріжку з аудіоописом.
+
+# ---- Descriptions: Account, preferences, notifications, Alexa and Live TV ----
+
+en: Manage the profiles associated with your account.
+uk: Керування профілями вашого облікового запису.
+
+en: Profile sharing allows Amazon Family adults to select each other's profiles on Prime Video and Fire TV.
+uk: Завдяки спільному доступу дорослі учасники Amazon Family можуть вибирати профілі одне одного в Prime Video та на Fire TV.
+
+en: Press SELECT to learn about the Alexa App.
+uk: Натисніть OK, щоб дізнатися про застосунок Alexa.
+
+en: Turn off all notification pop-ups or block/unblock notifications from specific apps.
+uk: Вимкнути всі спливні сповіщення або заборонити чи дозволити сповіщення окремих застосунків.
+
+en: Manage video and audio in the Featured Content area on Home.
+uk: Керування відео та звуком у рекомендованому вмісті на головному екрані.
+
+en: Display temperature and distance in metric units. You can also set this in the Alexa App.
+uk: Показувати температуру й відстань у метричних одиницях. Це можна змінити й у застосунку Alexa.
+
+en: Allow Featured Rotator to autoplay video. When OFF, only still images will appear.
+uk: Дозволити автовідтворення відео в рекомендованому вмісті. Якщо вимкнено, показуються лише нерухомі зображення.
+
+en: Allow Featured Rotator to autoplay sound. When OFF, video will play back silently.
+uk: Дозволити автовідтворення звуку в рекомендованому вмісті. Якщо вимкнено, відео відтворюється без звуку.
+
+en: Turn on to hide all application notification pop-ups.
+uk: Увімкніть, щоб приховати всі спливні сповіщення застосунків.
+
+en: Customize your Live TV viewing experience by setting up your favorite channels to ensure quick and easy access from the Guide.
+uk: Налаштуйте телебачення під себе: додайте улюблені канали, щоб швидко й легко відкривати їх із програми передач.
+
+en: Add, manage and customize channels from broadcast and streaming sources, including setting your preferred order for live sources across browse, search, and voice.
+uk: Додавайте й налаштовуйте ефірні та потокові канали. Також можна вибрати порядок джерел телебачення під час перегляду, пошуку та голосових запитів.
+
+en: Sync your Live TV sources to refresh the data on this device.
+uk: Синхронізувати джерела телебачення, щоб оновити дані на цьому пристрої.
+
+en: Please enter your 6 to 8-character alphanumeric postcode.
+uk: Уведіть поштовий індекс: від 6 до 8 літер і цифр.
+
+en: Please enter your 4 to 5-digit postal code.
+uk: Уведіть поштовий індекс: 4 або 5 цифр.
+
+en: Please enter your 6-character alphanumeric postal code
+uk: Уведіть поштовий індекс: 6 літер і цифр
+
+en: Press SELECT to learn what you can do with Alexa. Make sure to speak to Alexa in English.
+uk: Натисніть OK, щоб дізнатися, що вміє Alexa. Говоріть з Alexa англійською.
+
+en: Enable Freeview Play to discover fresh live and on demand shows from UK broadcasters, all together in one place. Freeview Play requires a network connection.
+uk: Увімкніть Freeview Play, щоб знаходити в одному місці нові прямі ефіри й передачі на вимогу від британських телеканалів. Для Freeview Play потрібне з’єднання з мережею.
+
+en: Enable Voice Commands When TV Screen is Off?
+uk: Увімкнути голосові команди, коли екран телевізора вимкнено?
+
+en: Turn on to hide all application notifications.
+uk: Увімкніть, щоб приховати всі сповіщення застосунків.
+
+en: Turn off to receive all application notifications.
+uk: Вимкніть, щоб отримувати всі сповіщення застосунків.
+
+en: Set your postal code to customize weather. You can also set this in the Alexa App.
+uk: Укажіть поштовий індекс, щоб бачити погоду для вашого місця. Це можна зробити й у застосунку Alexa.
+
+en: Set your ZIP code to customize weather. You can also set this in the Alexa App.
+uk: Укажіть поштовий індекс (ZIP), щоб бачити погоду для вашого місця. Це можна зробити й у застосунку Alexa.
+
+en: Receive personalized weather on your device by entering your device's location in the Alexa app. Download and install the Alexa app on your mobile device, then select Devices > Echo & Alexa. Select your Fire TV from the list, then enter your device's location.
+uk: Щоб бачити погоду для вашого місця, укажіть розташування пристрою в застосунку Alexa. Установіть його на мобільний пристрій, відкрийте Devices > Echo & Alexa, виберіть у списку свій Fire TV і введіть розташування.
+
+en: Time zone cannot be changed for your TV operator
+uk: Для вашого телеоператора часовий пояс змінити не можна
+
+en: Allow a supported TV Everywhere app to use the credentials previously inputted on another supported TV Everywhere app to automatically login. Disabling will require you to login to every TV Everywhere app independently.
+uk: Дозволити підтримуваному застосунку TV Everywhere автоматично входити з даними, які ви вже ввели в іншому такому застосунку. Якщо вимкнути, доведеться входити в кожен застосунок TV Everywhere окремо.
+
+en: Include Prime Video titles watched on other devices in the Recent row on this device.
+uk: Показувати в ряду нещодавнього вмісту на цьому пристрої відео Prime Video, які ви дивилися на інших пристроях.
+
+# ---- Descriptions: About the device, and updates ----
+
+en: View and manage device information, available storage space, network connections, and system updates.
+uk: Відомості про пристрій, вільне місце, мережеві з’єднання та оновлення системи.
+
+en: Put $(pn) into a low power mode. To wake up $(pn) press SELECT button on the remote.
+uk: Перевести $(pn) у режим низького енергоспоживання. Щоб увімкнути $(pn) знову, натисніть кнопку OK на пульті.
+
+en: The update will automatically begin the next time your $(pn) is not in use. Installing the update may require a device reboot. Press SELECT to install now.
+uk: Оновлення почнеться автоматично, коли ви наступного разу не користуватиметеся $(pn). Можливо, пристрій доведеться перезапустити. Натисніть OK, щоб установити зараз.
+
+en: Discover and download the Fire TV Mobile App
+uk: Дізнайтеся про мобільний застосунок Fire TV і завантажте його
+
+en: Receive software updates prior to the general release.
+uk: Отримувати оновлення ПЗ до їхнього загального випуску.
+
+en: Press SELECT to view Terms of Use
+uk: Натисніть OK, щоб переглянути умови використання
+
+en: Press SELECT or visit www.amazon.com/devicesupport to view
+uk: Щоб переглянути, натисніть OK або відкрийте www.amazon.com/devicesupport
+
+en: Installing the update requires a system reboot. Press SELECT to reboot now.
+uk: Щоб установити оновлення, потрібно перезапустити систему. Натисніть OK, щоб перезапустити зараз.
+
+en: The update will automatically be available the next time your device reboots. Installing the update will require a device reboot. SELECT Install Update to install now.
+uk: Оновлення стане доступним автоматично після наступного перезапуску пристрою. Для встановлення потрібен перезапуск. Виберіть «Установити оновлення», щоб установити зараз.
+
+en: The update will automatically be available the next time your device reboots or you start your car. Installing the update will require a device reboot. SELECT Install Update to install now.
+uk: Оновлення стане доступним автоматично після наступного перезапуску пристрою або запуску автомобіля. Для встановлення потрібен перезапуск пристрою. Виберіть «Установити оновлення», щоб установити зараз.
+
+en: Installing the update may require a device reboot. If you leave this page, this update will be installed later when your $(pn) is not in use.
+uk: Для встановлення оновлення пристрій, можливо, доведеться перезапустити. Якщо вийти з цієї сторінки, оновлення встановиться пізніше, коли ви не користуватиметеся $(pn).
+
+en: Installing the update will require a device reboot. If you leave this page, you will be notified when your update is ready for installation.
+uk: Для встановлення оновлення потрібен перезапуск пристрою. Якщо вийти з цієї сторінки, ви отримаєте сповіщення, коли оновлення буде готове до встановлення.
+
+en: The system will reboot and the update will finish in a few minutes.
+uk: Система перезапуститься, і за кілька хвилин оновлення завершиться.
+
+en: Once the update is completed, the latest version will be available when you restart the $(pn).
+uk: Коли оновлення завершиться, найновіша версія стане доступною після перезапуску $(pn).
+
+en: Once the update is completed, the latest version will be available when you restart the car.
+uk: Коли оновлення завершиться, найновіша версія стане доступною після перезапуску автомобіля.
+
+en: Your $(pn) is low on storage which impacts software updates. You can remove apps by navigating to Settings -> Applications -> Manage All Installed Applications.
+uk: На $(pn) бракує місця, і це заважає оновленням ПЗ. Видалити застосунки можна тут: Налаштування > Застосунки > Керування встановленими застосунками.
+
+en: Your Fire TV is up to date.
+uk: На Fire TV встановлено найновішу версію.
+
+en: Configure auto download settings for device software updates.
+uk: Налаштування автоматичного завантаження оновлень ПЗ пристрою.
+
+en: Allow your TV to automatically synchronize date and time with an Internet time server. If disabled, your TV will sync with broadcast time which will result in network connection and playback issues. You must restart your Fire TV if you choose to enable it again.
+uk: Дозволити телевізору автоматично синхронізувати дату й час із сервером часу в інтернеті. Якщо вимкнути, телевізор братиме час з ефіру, а це призведе до проблем із мережею та відтворенням. Якщо ввімкнути знову, потрібно перезапустити Fire TV.
+
+en: Displays the eHELP and built-in operating instructions.
+uk: Показує eHELP та вбудовану інструкцію з використання.
+
+en: TV power LED lights up when the TV is powered on.
+uk: Індикатор живлення світиться, коли телевізор увімкнено.
+
+en: When your TV is in stand by, the white LED on front of the TV will be off.
+uk: Коли телевізор у режимі очікування, білий індикатор на передній панелі не світиться.
+
+en: When your TV is in stand by, the white LED on front of the TV will be on.
+uk: Коли телевізор у режимі очікування, білий індикатор на передній панелі світиться.
+
+en: Enable your TV to automatically turn off when there has been no activity for four hours.
+uk: Дозволити телевізору автоматично вимикатися, якщо ним не користувалися чотири години.
+
+en: HDMI signals are sent to your TV and a black screen is shown during sleep mode. Use this setting to shorten wake times, or if you’d like to listen to audio with the TV screen off.
+uk: У режимі сну на телевізор надходить сигнал HDMI та показується чорний екран. Так телевізор швидше прокидається, а звук можна слухати з вимкненим екраном.
+
+en: HDMI signals are turned off during sleep mode to reduce energy consumption.
+uk: У режимі сну сигнал HDMI вимкнено, щоб зменшити споживання енергії.
+
+en: Put $(pn) to sleep. To wake up $(pn), press the Power button or Select button on the remote.
+uk: Перевести $(pn) у режим сну. Щоб увімкнути $(pn) знову, натисніть на пульті кнопку живлення або OK.
+
+en: Put $(pn) to sleep. To wake up $(pn), press the Power button on the remote.
+uk: Перевести $(pn) у режим сну. Щоб увімкнути $(pn) знову, натисніть на пульті кнопку живлення.
+
+en: Put $(pn) into Deep Sleep. Network connectivity will be disabled. To wake your TV, press Select on the remote. When your TV is in Deep Sleep, you won’t be able to use Remote Finder, Multi-Room Music, and a home theatre system comprised of Alexa-enabled speakers.
+uk: Перевести $(pn) у глибокий сон. З’єднання з мережею буде вимкнено. Щоб увімкнути телевізор, натисніть OK на пульті. Під час глибокого сну не працюють пошук пульта, музика в кількох кімнатах і домашній кінотеатр із колонок з Alexa.
+
+en: USB power may not be sufficient for a system update. We recommend using the included USB cable and Amazon power adapter for best results.
+uk: Живлення через USB може бути недостатньо для оновлення системи. Радимо використовувати USB-кабель із комплекту та адаптер живлення Amazon.
+
+en: Display time on your $(pn) in 24-Hour format
+uk: Показувати час на $(pn) у 24-годинному форматі
+
+# ---- Descriptions: Search, keyboard and hints ----
+
+en: Use Left and Right to move between items.
+uk: Переходьте між елементами кнопками «ліворуч» і «праворуч».
+
+en: Use up or down to move between items.
+uk: Переходьте між елементами кнопками «вгору» та «вниз».
+
+en: Compiling your Settings results. Your results may dynamically update as we find the best matches for your search terms.
+uk: Шукаємо в налаштуваннях. Результати можуть змінюватися, доки ми добираємо найкращі збіги.
+
+en: On-screen Keyboard. All rows and columns of keys wrap. Row 1 contains numbers. Rows 2 through 4 contain letters a through z, and some punctuation keys. Row 5 contains keys for shift lock, toggle to symbols, delete, and other option buttons. The Play Pause button is a shortcut to submit your entry.
+uk: Екранна клавіатура. Ряди й стовпці замкнені по колу. Ряд 1 — цифри. Ряди 2–4 — літери від a до z і деякі розділові знаки. Ряд 5 — великі літери, символи, видалення та інші кнопки. Кнопка відтворення й паузи підтверджує введене.
+
+en: On-screen Keyboard. All rows and columns of keys wrap. Row 1 contains numbers. Rows 2 through 4 contain letters a through z, and some punctuation keys. Row 5 contains shortcuts to enter popular email suffixes such as @gmail.com, @yahoo.com, .com, .net, etc. Rows 6 and 7 contain keys for caps lock, toggle to symbols, delete, and other option buttons. The Play Pause button is a shortcut to submit your entry.
+uk: Екранна клавіатура. Ряди й стовпці замкнені по колу. Ряд 1 — цифри. Ряди 2–4 — літери від a до z і деякі розділові знаки. Ряд 5 — закінчення адрес: @gmail.com, @yahoo.com, .com, .net тощо. Ряди 6 і 7 — великі літери, символи, видалення та інші кнопки. Кнопка відтворення й паузи підтверджує введене.
+
+en: On-screen number pad. All rows and columns of keys wrap. Rows 1 and 2 contain digits 1 through 0. Rows 3 contains keys for delete, period, and clear. Row 4 contains the buttons Cancel and Next.
+uk: Екранна цифрова клавіатура. Ряди й стовпці замкнені по колу. Ряди 1 і 2 — цифри від 1 до 0. Ряд 3 — видалення, крапка й очищення. Ряд 4 — кнопки «Скасувати» та «Далі».
+
+en: On-screen Keyboard. All rows and columns of keys wrap. Rows 1 and 2 contain numbers. Row 3 contains keys to Delete and Clear. The Play Pause button is a shortcut to submit your entry.
+uk: Екранна клавіатура. Ряди й стовпці замкнені по колу. Ряди 1 і 2 — цифри. Ряд 3 — видалення та очищення. Кнопка відтворення й паузи підтверджує введене.
+
+en: On-screen Keyboard. All rows and columns of keys wrap. Row 1 contains numbers. Rows 2 through 4 contain letters a through z, and some punctuation keys. Rows 5 and 6 contain keys for caps lock, toggle to symbols, delete, and other option buttons. The Play Pause button is a shortcut to submit the password.
+uk: Екранна клавіатура. Ряди й стовпці замкнені по колу. Ряд 1 — цифри. Ряди 2–4 — літери від a до z і деякі розділові знаки. Ряди 5 і 6 — великі літери, символи, видалення та інші кнопки. Кнопка відтворення й паузи підтверджує пароль.
+
+en: On-screen Keyboard. All rows and columns of keys wrap. Rows 1 and 2 contain letters A through Z. Row 3 contains digits 1 through 0 as well as the delete and space buttons. Move below the keyboard for results list.
+uk: Екранна клавіатура. Ряди й стовпці замкнені по колу. Ряди 1 і 2 — літери від A до Z. Ряд 3 — цифри від 1 до 0, видалення та пробіл. Список результатів — під клавіатурою.
+
+en: It’s easier to type on your phone. Use your phone’s camera to scan the QR code.
+uk: Друкувати простіше на телефоні. Відскануйте QR-код камерою телефона.
+
+en: Press and hold  to say words and phrases
+uk: Натисніть і утримуйте кнопку мікрофона, щоб вимовити слова та фрази
+
+en: Quick Settings. Contains shortcuts to Apps, Screen Mirroring, and Settings.
+uk: Швидкі налаштування. Перехід до застосунків, дублювання екрана та налаштувань.
+
+en: Use Right and Left to move between items.
+uk: Переходьте між елементами кнопками «праворуч» і «ліворуч».
+
+en: %d results found. Navigate right to review.
+uk: Знайдено результатів: %d. Щоб переглянути, перейдіть праворуч.
+
+en: Press and hold to search with voice
+uk: Натисніть і утримуйте, щоб шукати голосом
+
+en: Use Up and Down to move between items.
+uk: Переходьте між елементами кнопками «вгору» та «вниз».
+
+# ---- Descriptions in English on purpose ----
+
+# Names of apps:
+# en: Disney+, Hulu, Max, MGM+, Peacock TV, STARZ, Tubi
+# Has tags, which the TV doesn't show:
+# en: Press SELECT on your <b><i>"old"</i></b> remote to confirm adding this new remote.
+# A note of Amazon's developers:
+# en: Target API 25 drop for app upgrade to FOS6
+
 # ---- In English on purpose: never seen in the settings (names inside the app, the keyboard, the player) ----
 
 # en: FR
