@@ -5,6 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -21,6 +22,11 @@ final class AppUpdateTests {
         recordedReleases();
         choosingAVariant();
         failures();
+        sideloaded();
+        times();
+        remembering();
+        interrupted();
+        offering();
     }
 
     // ---- APKMirror, without the network ----
@@ -256,5 +262,138 @@ final class AppUpdateTests {
         ApkMirror n = b.mirror();
         check("nor after a page that blocks", fails(() -> n.newest("dev/app", "1.0", 10, null))
                 && fails(() -> n.newest("dev/two", "1.0", 10, null)) && b.asked.size() == 1);
+    }
+
+    // ---- Which apps, and when ----
+
+    static final long NOW = 1797811200000L, HOUR = 60 * 60 * 1000L; // 2026-12-21
+
+    static final class Kept implements AppCheck.Store {
+        final Map<String, String> notes = new HashMap<>();
+        @Override public String get(String key) { return notes.get(key); }
+        @Override public void put(String key, String value) {
+            if (value == null) notes.remove(key); else notes.put(key, value);
+        }
+    }
+
+    static AppCheck.App from(String source, boolean system) {
+        return new AppCheck.App("a.b", "App", "1.0", 10, source, system);
+    }
+
+    static AppCheck.App app(String pkg, String name, String version, long code) {
+        return new AppCheck.App(pkg, name, version, code, null, false);
+    }
+
+    static void sideloaded() {
+        String self = "ua.ukrsofttech.fireframe";
+        check("installed by firetv", AppCheck.sideloaded(from(null, false), self));
+        check("installed by other apps", AppCheck.sideloaded(from("com.apkmirror.helper.prod", false), self)
+                && AppCheck.sideloaded(from("com.android.packageinstaller", false), self));
+        check("the stores update their own", !AppCheck.sideloaded(from("com.amazon.venezia", false), self)
+                && !AppCheck.sideloaded(from("com.android.vending", false), self));
+        check("a part of Fire OS", !AppCheck.sideloaded(from(null, true), self));
+        check("FireFrame itself", !AppCheck.sideloaded(from(null, false), "a.b"));
+    }
+
+    static void times() {
+        check("the first check", AppCheck.due(0, NOW, AppCheck.DAY));
+        check("a day later", AppCheck.due(NOW - 25 * HOUR, NOW, AppCheck.DAY));
+        check("not an hour later", !AppCheck.due(NOW - HOUR, NOW, AppCheck.DAY));
+        check("a time noted while the clock was wrong", AppCheck.due(NOW + 365 * 24 * HOUR, NOW, AppCheck.DAY));
+    }
+
+    // ---- What is remembered ----
+
+    // "a.b" has the page dev/app with 3.0 (30).
+    static Site site() {
+        return new Site().with(search("a.b"), found("dev/app")).with("/apk/dev/app/", app("a.b"))
+                .with(feed("dev/app"), releases("3.0", "1.0")).with(release("3.0"), variants(fits("three", 30)));
+    }
+
+    static List<AppCheck.App> list(AppCheck.App... apps) {
+        return Arrays.asList(apps);
+    }
+
+    static void remembering() throws Exception {
+        AppCheck.App a = app("a.b", "App", "1.0", 10);
+        Kept kept = new Kept();
+        AppCheck c = new AppCheck(kept);
+        check("nothing before the first check", c.page(a) == null && c.update(a) == null && c.listed(list(a)).isEmpty());
+        Site s = site();
+        c.run(list(a), s.mirror(), NOW);
+        check("its page and its update are found", "dev/app".equals(c.page(a)) && is(c.update(a), "3.0", 30, false, "/three-download/"));
+        c = new AppCheck(kept);
+        check("and kept", "dev/app".equals(c.page(a)) && is(c.update(a), "3.0", 30, false, "/three-download/"));
+        s.asked.clear();
+        c.run(list(a), s.mirror(), NOW + 24 * HOUR);
+        check("the next check only reads the feed", s.asked.size() == 1 && s.asked.get(0).equals(feed("dev/app")));
+        check("and still knows the update", is(c.update(a), "3.0", 30, false, "/three-download/"));
+
+        check("gone once it's installed", c.update(app("a.b", "App", "3.0", 30)) == null);
+        check("gone if something newer is installed", c.update(app("a.b", "App", "4.0", 40)) == null);
+        c.run(list(app("a.b", "App", "3.0", 30)), s.mirror(), NOW + 48 * HOUR);
+        check("an update that is installed isn't kept", c.update(a) == null && "dev/app".equals(c.page(a)));
+
+        s = new Site().with(search("a.b"), file("search-apkpure.html"));
+        c = new AppCheck(new Kept());
+        c.run(list(a), s.mirror(), NOW);
+        c.run(list(a), s.mirror(), NOW + 29 * 24 * HOUR);
+        check("an app that isn't there isn't searched for again soon", s.asked.size() == 1 && c.page(a) == null);
+        c.run(list(a), s.mirror(), NOW + 30 * 24 * HOUR);
+        check("but after 30 days", s.asked.size() == 2);
+
+        AppCheck.App plain = app("a.b", "App", null, 10);
+        c = new AppCheck(new Kept());
+        c.run(list(plain), site().mirror(), NOW);
+        check("an app without a version name", c.update(plain) != null && c.listed(list(plain)).size() == 1);
+
+        for (String damaged : new String[] {"x", "", "1|a|b|c", "3.0|30|/apk/x", "|||"}) {
+            kept = new Kept();
+            kept.put("page:a.b", "dev/app");
+            kept.put("update:a.b", damaged);
+            check("a damaged note: " + damaged, new AppCheck(kept).update(a) == null);
+        }
+    }
+
+    static void interrupted() throws Exception {
+        AppCheck.App a = app("a.b", "A", "1.0", 10), b = app("b.c", "B", "1.0", 10), d = app("c.d", "C", "1.0", 10);
+        Site s = site().with(search("b.c"), Site.REFUSED);
+        Kept kept = new Kept();
+        AppCheck c = new AppCheck(kept);
+        ApkMirror m = s.mirror();
+        check("a refusal ends the check", fails(() -> { c.run(list(a, b, d), m, NOW); return null; }));
+        check("what was found before is kept", c.update(a) != null);
+        check("the other apps aren't asked for", !s.asked.contains(search("c.d")));
+        check("an app that couldn't be searched for isn't noted as missing", !kept.notes.toString().contains("b.c"));
+
+        Kept two = new Kept();
+        two.put("page:a.b", "dev/old");
+        two.put("update:a.b", "2.0|20|/apk/dev/old/x/y-download/|false");
+        two.put("page:b.c", "dev/app");
+        AppCheck e = new AppCheck(two);
+        Site t = site();
+        e.run(list(a, b), t.mirror(), NOW);
+        check("a page that is gone is forgotten", e.page(a) == null && e.update(a) == null);
+        check("the other apps are still checked", e.update(b) != null);
+        e.run(list(a, b), t.mirror(), NOW + 24 * HOUR);
+        check("and it's searched for again", "dev/app".equals(e.page(a)));
+    }
+
+    static void offering() {
+        Kept kept = new Kept();
+        List<AppCheck.App> apps = new ArrayList<>();
+        for (String name : new String[] {"beta", "Alpha", "gamma", "Delta"}) apps.add(app("x." + name, name, "1.0", 10));
+        for (String name : new String[] {"beta", "Alpha", "Delta"}) kept.put("page:x." + name, "dev/" + name);
+        kept.put("update:x.Delta", "2.0|20|/apk/d/e/f/g-download/|true");
+        StringBuilder names = new StringBuilder();
+        for (AppCheck.App a : new AppCheck(kept).listed(apps)) names.append(a.name).append(' ');
+        check("updates first, then by name, and none without a page", "Delta Alpha beta ".equals(names.toString()));
+        check("a bundle", new AppCheck(kept).update(apps.get(3)).bundle);
+
+        for (int i = 0; i < 20; i++) {
+            apps.add(app("y" + i, "y" + i, "1.0", 10));
+            kept.put("page:y" + i, "dev/y");
+        }
+        check("at most ten", new AppCheck(kept).listed(apps).size() == 10);
     }
 }
