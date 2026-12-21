@@ -9,7 +9,7 @@
 Your apps, a photo and the time. Nothing else.
 Plus one command that turns off Amazon's ads, tracking and background bloat.
 
-<img src="docs/home.jpg" alt="FireFrame, a minimal custom home screen on an Amazon Fire TV Stick" width="100%">
+<img src="docs/home-uk.jpg" alt="FireFrame in Ukrainian on an Amazon Fire TV Stick, with MEGOGO, Kyivstar TV and SWEET.TV on the dock" width="100%">
 
 </div>
 
