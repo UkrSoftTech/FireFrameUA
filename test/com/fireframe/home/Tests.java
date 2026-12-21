@@ -263,6 +263,7 @@ public class Tests {
                 !BootMath.openAtBoot(amazon + ".extra/x.HomeActivity", amazon));
 
         AmazonTests.run(); // Amazon's settings in Ukrainian
+        AppUpdateTests.run(); // App updates
 
         if (failed > 0) { System.out.println(failed + " failed"); System.exit(1); }
         System.out.println("All checks passed");
