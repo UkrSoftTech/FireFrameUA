@@ -93,13 +93,13 @@ On 2026-12-21, on a Fire TV Stick 4K Plus with Fire OS 8.1.8.6:
 - App updates, in a test build:
   - The first check took 80 seconds and 22 requests, 3 seconds apart, and later ones 20 seconds and 6 requests. It found the pages of all six sideloaded apps that APKMirror has, and offered SWEET.TV 3.63.2 over 3.63.0.
   - The message on the home screen, the entry in the gear's menu, and the menu under *Settings > Updates > Apps*, also with ten apps. The page of the right variant opened in Downloader.
-  - One check at a time, none during the setup guide, and none with the automatic check off. Without a connection, the check failed at once and was noted as due again after 10 minutes. That next try wasn't waited for.
+  - One check at a time, none during the setup guide, and none with the automatic check off. Without a connection, the check failed at once, and the next one came when the home screen appeared more than 10 minutes later.
+  - SWEET.TV updated to 3.63.2 with the remote, from the gear's menu to the installed app. FireFrame stopped offering it at once. Downloader didn't offer to open the `.apkm` file, so FireFrame now says to open it with APKMirror Installer: as the page opens, and on the home screen until the update is installed.
   - Downloader or APKMirror Installer missing: its page opened. The message wasn't seen over the Appstore.
 
 Not checked yet:
 - Amazon's settings in Ukrainian on any other Fire TV.
 - Descriptions that only other models show.
-- App updates with a remote, from the menu to the installed update.
 - App updates on any other Fire TV. On Fire OS 7, the Appstore's page for Downloader could be covered by FireFrame; there is a fix for it that was never tried there.
 
 ## Known issues

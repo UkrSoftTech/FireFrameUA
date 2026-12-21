@@ -40,6 +40,7 @@ final class AppUpdates {
     static final String SITE = "www.apkmirror.com";
     static final String APPSTORE = "com.amazon.venezia", DOWNLOADER = "com.esaba.downloader", INSTALLER = "com.apkmirror.helper.prod";
     static final long PAUSE = 3000;                // between two requests, as APKMirror's robots.txt asks for
+    static final long REMIND = 30 * 60 * 1000L;    // so long the next step is shown after a page was opened
     static final int MOST_BYTES = 2 * 1024 * 1024; // its pages have up to 400 KB
 
     // Both are only used on the main thread.
@@ -64,9 +65,10 @@ final class AppUpdates {
     static void check(HomeScreen s) {
         front = new WeakReference<>(s);
         if (s.settings.settingsRefresh != null) s.settings.settingsRefresh.run(); // back from an installation
+        boolean reminded = remind(s);
         if ("off".equals(s.prefs.getString("update_check", "daily"))) return;
         if (s.prefs.getString("welcome", "").isEmpty()) return; // the setup guide comes first, and says what is sent
-        tell(s);
+        if (!reminded) tell(s);
         if (AppCheck.due(notes(s.ctx).getLong("at", 0), System.currentTimeMillis(), AppCheck.DAY)) start(s, true);
     }
 
@@ -176,8 +178,33 @@ final class AppUpdates {
             toast(s.ctx, L.t("Install APKMirror Installer first. It installs the downloaded file."));
             openPage(s, "/apk/apkmirror/apkmirror-installer-official/");
         } else {
+            if (u != null && u.bundle) {
+                notes(s.ctx).edit().putString("opened", a.pkg).putLong("opened_at", System.currentTimeMillis()).apply();
+                toast(s.ctx, nextStep());
+            }
             openPage(s, u != null ? u.page : "/apk/" + checks.page(a) + "/");
         }
+    }
+
+    private static String nextStep() {
+        return L.t("After the download, open the file with APKMirror Installer, from the list of apps.");
+    }
+
+    // Downloader can't open a bundle and doesn't say what can. So the next step is shown as its page opens, and again
+    // on the home screen, on the way to the list of apps: for half an hour, or until the update is installed.
+    private static boolean remind(HomeScreen s) {
+        SharedPreferences notes = notes(s.ctx);
+        String opened = notes.getString("opened", null);
+        if (opened == null || !(s.ctx instanceof Activity) || !s.layers.isEmpty()) return false;
+        if (!AppCheck.due(notes.getLong("opened_at", 0), System.currentTimeMillis(), REMIND)) {
+            for (AppCheck.App a : updates(s.ctx, checks(s.ctx))) {
+                if (!a.pkg.equals(opened)) continue;
+                toast(s.ctx, nextStep()); // stays longer than FireFrame's own messages
+                return true;
+            }
+        }
+        notes.edit().remove("opened").remove("opened_at").apply();
+        return false;
     }
 
     // Downloader takes no ordinary web links on a Fire TV, but these are made for other apps.
