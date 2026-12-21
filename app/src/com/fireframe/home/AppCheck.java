@@ -1,6 +1,7 @@
 package com.fireframe.home;
 
 import java.io.IOException;
+import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -10,6 +11,7 @@ import java.util.List;
 final class AppCheck {
     static final long DAY = 24 * 60 * 60 * 1000L;
     static final long SEARCH_AGAIN = 30 * DAY; // for an app that APKMirror didn't have
+    static final long OFFLINE = 10 * 60 * 1000L;
     static final int MOST_ROWS = 10;           // FireFrame's menu doesn't scroll
 
     // Where the notes are kept. get gives null if there is none, and put(key, null) removes one.
@@ -46,6 +48,12 @@ final class AppCheck {
     // span has passed since at. So it has if at is in the future: the clock is wrong until a Fire TV is online.
     static boolean due(long at, long now, long span) {
         return Math.abs(now - at) >= span;
+    }
+
+    // The time to note for a check that ended with failure, or with null. If the TV was offline, APKMirror wasn't
+    // asked at all, so the next check may come after 10 minutes and not after a day.
+    static long noted(long now, Exception failure) {
+        return failure instanceof UnknownHostException ? now - DAY + OFFLINE : now;
     }
 
     // Checks all these apps. What is found is kept app by app, also if APKMirror refuses halfway.

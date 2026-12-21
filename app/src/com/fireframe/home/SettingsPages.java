@@ -96,6 +96,7 @@ final class SettingsPages {
         new Setting("update_now", "Check for updates", "", null, null), // not a value: OK checks now, the row shows the result
         new Setting("update_check", "Automatic update check", "daily", new String[] {"daily", "off"}, OFF_ON_SHOWN_REV),
         new Setting("update_install", "Install update", "", null, null), // shown only while a newer release is known (openSettingsPage)
+        new Setting("app_updates", "Apps", "", null, null), // App updates
     };
     static final Setting[] SETTINGS = {
         new Setting("lang", "Language", "auto", new String[] {"auto", "en", "de", "uk"}, new String[] {"Auto", "English", "Deutsch", "Українська"}),
@@ -114,6 +115,7 @@ final class SettingsPages {
     };
 
     String settingValue(Setting st) {
+        if (AppUpdates.owns(st.key)) return AppUpdates.value(s); // App updates
         if (st.sub != null) return "›";
         if ("icon_preview".equals(st.key)) return "›";
         if ("hidden_apps_open".equals(st.key)) {
@@ -210,6 +212,7 @@ final class SettingsPages {
                 if ("amazon_uk".equals(st.key)) row.setVisibility(AmazonSettings.possible() ? View.VISIBLE : View.GONE);
             });
             row.setOnClickListener(v -> {
+                if (AppUpdates.owns(st.key)) { AppUpdates.open(s, v); return; } // App updates
                 if (st.sub != null) {
                     openSettingsPage(st.label, st.sub, v, false);
                 } else if ("icon_preview".equals(st.key)) {

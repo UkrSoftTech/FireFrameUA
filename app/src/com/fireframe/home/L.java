@@ -192,6 +192,7 @@ final class L {
             {"Thunderstorm", "Gewitter"},
         };
         for (String[] e : m) DE.put(e[0], e[1]);
+        DE.putAll(AppUpdateTexts.DE); // App updates
     }
 
     static boolean german() {
