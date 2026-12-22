@@ -34,6 +34,17 @@ final class PaymentHintTests {
         check("the same words from another app", PaymentHints.find("tv.sweet.tvplayer", seen) == null);
         check("no app", PaymentHints.find(null, seen) == null);
 
+        // TV Bro can pay there and Silk can't, so Silk is only for a TV without TV Bro.
+        check("TV Bro before Silk", PaymentHints.TV_BRO.equals(PaymentHints.browser(true, true)));
+        check("TV Bro alone", PaymentHints.TV_BRO.equals(PaymentHints.browser(true, false)));
+        check("Silk without TV Bro", PaymentHints.SILK.equals(PaymentHints.browser(false, true)));
+        check("no browser", PaymentHints.browser(false, false) == null);
+        check("TV Bro comes from its developer, over https, in the small version",
+                PaymentHints.TV_BRO_APK.matches("https://github\\.com/truefedex/tv-bro/releases/download/v[0-9.]+/tvbro-[0-9.]+-generic-geckoExcluded\\.apk"));
+
+        check("TV Bro's checksum is written as it's computed", PaymentHints.TV_BRO_SHA256.matches("[0-9a-f]{64}")
+                && PaymentHints.hex(new byte[] {0, 10, (byte) 0xFF}).equals("000aff"));
+
         for (PaymentHints.App app : PaymentHints.APPS) {
             check(app.name + " has messages", app.messages.length > 0);
             check(app.name + "'s website is only a host, as the card shows it", app.site.matches("[a-z0-9.-]+\\.[a-z]+"));

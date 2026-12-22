@@ -76,6 +76,8 @@ hint HomeService.java 'payments = new PaymentHint(this);'
 hint HomeService.java 'if (payments != null) payments.event(e);'
 hint HomeService.java 'if (payments != null) payments.close();' 2
 hint L.java 'DE.putAll(PaymentHints.DE);'
+grep -qF 'android:name="com.fireframe.home.BrowserInstall" android:exported="false"' "$MANIFEST" \
+  || problem "$MANIFEST has no receiver BrowserInstall any more, which installs TV Bro for the payment hint."
 grep -qF 'typeNotificationStateChanged' app/res/xml/home_service.xml \
   || problem "home_service.xml doesn't ask for typeNotificationStateChanged any more, which the payment hint needs."
 if sed -n '/int MORE_EVENTS = /,/;/p' app/src/com/fireframe/home/AmazonSettings.java | grep -qF 'TYPE_NOTIFICATION_STATE_CHANGED'; then

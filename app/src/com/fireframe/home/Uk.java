@@ -188,6 +188,11 @@ final class Uk {
             {"Buy at %s on your phone, with the same account, and watch it here.", "Купіть на %s з телефона, з тим самим акаунтом, і дивіться тут."},
             {"Got it", "Зрозуміло"},
             {"Open here in Silk", "Відкрити тут, у Silk"},
+            {"Open here in TV Bro", "Відкрити тут, у TV Bro"},
+            {"To buy on this TV, install the TV Bro browser.", "Щоб купити на цьому телевізорі, встановіть браузер TV Bro."},
+            {"Install TV Bro", "Встановити TV Bro"},
+            {"Downloading TV Bro…", "Завантаження TV Bro…"},
+            {"Couldn't install TV Bro. Check the Wi-Fi and try again.", "Не вдалося встановити TV Bro. Перевірте Wi-Fi і спробуйте ще раз."},
 
             {"Clear", "Ясно"},
             {"Mostly clear", "Переважно ясно"},
