@@ -1,5 +1,6 @@
 package com.fireframe.home;
 
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
@@ -26,10 +27,9 @@ import java.io.InputStream;
 
 // Fire TVs have no Google Play, and an app that needs it for a purchase may only say that something went wrong. This
 // recognises such a message (see PaymentHints), and explains it on a card over the app, with a QR code to buy on a
-// phone. OK on the code opens the same website in Silk. Nothing else is sent: the message is only compared, and the
-// code is a picture in the app.
+// phone. OK on the code opens the same website in TV Bro, or else in Silk. Without TV Bro, the card also has a button
+// to install it, see BrowserInstall. Nothing else is sent: the message is only compared, and the code is a picture in the app.
 final class PaymentHint {
-    static final String SILK = "com.amazon.cloud9"; // Amazon's browser
     static final int TOO_SOON = 800; // ms in which keys do nothing: they were meant for the app underneath
 
     private final HomeService service;
@@ -87,14 +87,13 @@ final class PaymentHint {
         made.button.requestFocus();
     }
 
-    // Silk is named, because other apps take web links too: SWEET.TV has a browser of its own.
-    private void openInSilk(PaymentHints.App about) {
-        close();
+    // The browser is named, because other apps take web links too: SWEET.TV has a browser of its own.
+    static void openSite(Context c, String site, String browser) {
         try {
-            service.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://" + about.site))
-                    .setPackage(SILK).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            c.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://" + site))
+                    .setPackage(browser).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         } catch (RuntimeException e) {
-            Toast.makeText(service, L.t("Couldn't open that"), Toast.LENGTH_SHORT).show();
+            Toast.makeText(c, L.t("Couldn't open that"), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -112,6 +111,8 @@ final class PaymentHint {
         Card(PaymentHints.App about) throws IOException {
             super(service);
             HomeScreen s = service.overlay; // for its fonts and its measures
+            boolean tvBro = has(PaymentHints.TV_BRO);
+            String browser = PaymentHints.browser(tvBro, has(PaymentHints.SILK));
             setBackgroundColor(0xB3000000);
 
             LinearLayout box = new LinearLayout(service);
@@ -128,14 +129,16 @@ final class PaymentHint {
             words.addView(text(s, L.t("This TV has no Google Play"), 44, true));
             words.addView(text(s, String.format(L.t("%s only takes payments through Google Play here, so the purchase didn't work."), about.name), 30, false), below(s, 32));
             words.addView(text(s, String.format(L.t("Buy at %s on your phone, with the same account, and watch it here."), about.site), 30, false), below(s, 22));
-            button = s.focusTile(22, 1f);
-            TextView label = text(s, L.t("Got it"), 30, true);
-            label.setPadding(s.px(48), s.px(20), s.px(48), s.px(20));
-            button.addView(label, new FrameLayout.LayoutParams(-2, -2));
-            button.setOnClickListener(v -> close());
-            LinearLayout.LayoutParams lp = below(s, 44);
-            lp.width = -2;
-            words.addView(button, lp);
+            if (!tvBro) words.addView(text(s, L.t("To buy on this TV, install the TV Bro browser."), 30, false), below(s, 22));
+            LinearLayout buttons = new LinearLayout(service);
+            button = button(s, L.t("Got it"), v -> close());
+            buttons.addView(button, new LinearLayout.LayoutParams(-2, -2));
+            if (!tvBro) {
+                LinearLayout.LayoutParams next = new LinearLayout.LayoutParams(-2, -2);
+                next.leftMargin = s.px(16);
+                buttons.addView(button(s, L.t("Install TV Bro"), v -> { close(); BrowserInstall.start(service, about.site); }), next);
+            }
+            words.addView(buttons, below(s, 44));
             box.addView(words, new LinearLayout.LayoutParams(s.px(940), -2));
 
             Bitmap code;
@@ -152,9 +155,18 @@ final class PaymentHint {
             int side = code.getWidth() * Math.max(1, s.px(11));
             LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(-2, -2);
             plp.leftMargin = s.px(56);
-            box.addView(has(SILK) ? link(s, about, picture, side) : framed(picture, side), plp);
+            box.addView(browser != null ? link(s, about, picture, side, browser) : framed(picture, side), plp);
 
             addView(box, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
+        }
+
+        private FrameLayout button(HomeScreen s, String name, OnClickListener pressed) {
+            FrameLayout tile = s.focusTile(22, 1f);
+            TextView label = text(s, name, 30, true);
+            label.setPadding(s.px(48), s.px(20), s.px(48), s.px(20));
+            tile.addView(label, new FrameLayout.LayoutParams(-2, -2));
+            tile.setOnClickListener(pressed);
+            return tile;
         }
 
         private View framed(ImageView picture, int side) {
@@ -164,19 +176,19 @@ final class PaymentHint {
         }
 
         // The code as a button: it lights up when it's selected, and says what OK does.
-        private View link(HomeScreen s, PaymentHints.App about, ImageView picture, int side) {
+        private View link(HomeScreen s, PaymentHints.App about, ImageView picture, int side, String browser) {
             LinearLayout column = new LinearLayout(service);
             column.setOrientation(LinearLayout.VERTICAL);
             column.setPadding(s.px(18), s.px(18), s.px(18), s.px(18));
             column.addView(picture, new LinearLayout.LayoutParams(side, side));
-            TextView label = text(s, L.t("Open here in Silk"), 26, true);
+            TextView label = text(s, browser.equals(PaymentHints.TV_BRO) ? L.t("Open here in TV Bro") : L.t("Open here in Silk"), 26, true);
             label.setGravity(Gravity.CENTER_HORIZONTAL);
             LinearLayout.LayoutParams lp = below(s, 18);
             lp.width = side;
             column.addView(label, lp);
             FrameLayout tile = s.focusTile(26, 1f);
             tile.addView(column, new FrameLayout.LayoutParams(-2, -2));
-            tile.setOnClickListener(v -> openInSilk(about));
+            tile.setOnClickListener(v -> { close(); openSite(service, about.site, browser); });
             return tile;
         }
 

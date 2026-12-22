@@ -20,7 +20,7 @@ This is [UkrSoftTech](https://github.com/UkrSoftTech)'s fork of [FireFrame](http
 - **In Ukrainian** on a Ukrainian TV, or when you choose *Українська* under *Settings > Language*.
 - **Amazon's settings in Ukrainian (Beta),** on Fire OS 8. Amazon has no Ukrainian, so FireFrame reads the page and lays a Ukrainian copy over it. See [below](#amazons-settings-in-ukrainian).
 - **Updates of sideloaded apps,** such as MEGOGO and SWEET.TV. FireFrame says when there's a newer version, and opens its download page. No computer needed. See [below](#updates-of-sideloaded-apps).
-- **Help when a purchase fails in MEGOGO,** which needs Google Play for it. FireFrame says why, and shows a QR code to buy on your phone. See [below](#purchases-without-google-play).
+- **Help when a purchase fails in MEGOGO,** which needs Google Play for it. FireFrame says why, and shows a QR code to buy on your phone, or helps you buy on the TV with the TV Bro browser. See [below](#purchases-without-google-play).
 - **Ukrainian apps first:** a new dock starts with MEGOGO, Kyivstar TV, SWEET.TV, YouTube and the Silk browser, as far as they're installed. A dock you've already arranged stays as it is.
 
 What else is different:
@@ -63,10 +63,11 @@ The Appstore only updates its own apps. For all others, FireFrame looks for newe
 
 A Fire TV has no Google Play. MEGOGO shows its prices there, but after you pick one it only says that it forgot to put a price in. When that happens, FireFrame explains the reason, and shows a QR code that opens megogo.net. Buy the film there on your phone, with the same account, and watch it on the TV: MEGOGO [says](https://megogo.net/en/features) that purchases are available on all your devices.
 
-- **On the TV itself:** move right to the QR code and press OK. That opens megogo.net in Silk, if you have it. It may not get you to the payment: on a Fire TV Stick 4K Plus in December 2026, signing in worked, but the film's page asked for another browser. The phone is the safer way.
+- **On the TV itself, with TV Bro:** MEGOGO's website turns Amazon's Silk browser away, but takes [TV Bro](https://github.com/truefedex/tv-bro), a free browser made for the remote. If you don't have it, choose *Install TV Bro* on the card. FireFrame downloads it from its developer's page on GitHub (4 MB), checks the file, and opens megogo.net in it once you've confirmed the installation. The first time, Fire OS may ask you to allow FireFrame to install apps.
+- **Next time,** move right to the QR code and press OK: that opens megogo.net in TV Bro. Without TV Bro it opens in Silk, where you can sign in, but not buy.
 - **OK on the button, or Back,** closes the card.
 - **Only then:** FireFrame shows nothing on a TV with Google Play, and nothing for other apps.
-- **Nothing is sent.** FireFrame only compares the message with the ones it knows. The code opens the website, not the film, so search for the film there.
+- **Nothing is sent about you.** FireFrame only compares the message with the ones it knows. The code opens the website, not the film, so search for the film there.
 - **Not on Fire OS 6,** and only while FireFrame has the Home button.
 
 ### Publish a release

@@ -91,7 +91,8 @@ An app that can only be paid through Google Play may say something misleading wh
 | File in `app/src/com/fireframe/home` | What it does |
 | --- | --- |
 | `PaymentHints.java` | The list of apps with their messages, and the German texts. The Ukrainian ones are in `Uk.java` |
-| `PaymentHint.java` | Gets the service's events, looks for Google Play, shows the card, and opens the website in Silk. Needs Android, so `test.sh` doesn't cover it |
+| `PaymentHint.java` | Gets the service's events, looks for Google Play, shows the card, and opens the website in TV Bro, or else in Silk. Needs Android, so `test.sh` doesn't cover it |
+| `BrowserInstall.java` | Downloads TV Bro, compares its checksum, and hands it to Android's installer. Then it opens the website. Needs Android too |
 
 **To add an app,** see first on a TV that its payment really fails without Google Play. A card would be in the way of an app that takes cards itself. Then add to `APPS` in `PaymentHints.java`:
 
@@ -109,7 +110,11 @@ The original doesn't have this. Its files have these lines, each marked `// Paym
 | `HomeService.java` | in `homePressed`, before `cover();`, and in `onUnbind`, after the line with `amazon.detach();` | `if (payments != null) payments.close();` |
 | `L.java` | after the line with `AppUpdateTexts.DE` | `DE.putAll(PaymentHints.DE);` |
 
-`home_service.xml` also has to ask for `typeNotificationStateChanged`. `check-fork.sh` looks for all of it.
+`AndroidManifest.xml` has the receiver `BrowserInstall`, and `home_service.xml` also has to ask for `typeNotificationStateChanged`. `check-fork.sh` looks for all of it.
+
+**TV Bro or Silk:** MEGOGO's server goes by the browser's name. With "Silk" in the user agent, or the marks of Android's WebView, a film's page has no prices and no way to pay. The same user agent without them gets both (compared on 2026-12-21). TV Bro's normal user agent is accepted.
+
+**A newer TV Bro:** `TV_BRO_APK` and `TV_BRO_SHA256` in `PaymentHints.java` belong together. The checksum is on the release's page on GitHub. Take the version `geckoExcluded`, and try it on a TV first. An installed TV Bro looks for updates itself. The link doesn't go through Downloader, because that fetched the file twice and asked twice.
 
 Why FireFrame doesn't make the payment work, as tried on a 4K Plus on 2026-12-21 with MEGOGO 4.15.0: MEGOGO's server only offers Google Play there. An app that stands in for Google's billing service gets as far as the refusal. microG is refused by Google, because without root it isn't signed like the Play Store.
 
@@ -129,9 +134,16 @@ On 2026-12-21, on a Fire TV Stick 4K Plus with Fire OS 8.1.8.6:
   - The card appeared after a price was picked, and a phone read the QR code.
   - OK, Back and Home closed it. A second OK right after it appeared didn't.
   - It still appeared after Amazon's settings had been opened and left.
-  - OK on the QR code opened megogo.net in Silk 156, and signing in worked there. The film's page then said that the video only plays in the latest Chrome, Firefox, Opera and Edge, so the payment couldn't be reached. The link stays for now, in case MEGOGO or another browser changes that. It's `SILK` in `PaymentHint.java`.
+  - OK on the QR code opened megogo.net in Silk 156, and signing in worked there. The film's page then said that the video only plays in the latest Chrome, Firefox, Opera and Edge, so the payment couldn't be reached.
+
+On 2026-12-22, on the same TV, in a test build with MEGOGO 4.15.0 and TV Bro 3.2.0:
+- megogo.net in TV Bro: the film's page showed its prices, signing in worked, and the purchase window came up with a saved card. Nothing was bought.
+- The card without TV Bro: *Install TV Bro* downloaded it and brought up Fire OS's question whether FireFrame may install apps. Cancelling that led back to MEGOGO without a message. Android kept the cancelled download, so the next attempt now removes it first. OK on the QR code opened Silk.
+- The card with TV Bro: no button to install it, and OK on the QR code opened megogo.net in TV Bro, still signed in.
+- Once, right after the test build was installed again and while Fire OS was closing apps for want of memory, MEGOGO's message came and the card didn't. It came all three times after that, once of them right after installing again too. The cause wasn't found.
 
 Not checked yet:
+- The payment hint: confirming the installation of TV Bro that FireFrame started, and the website opening after it. Paying with a new card in TV Bro, and playing a bought film there.
 - The payment hint on any other Fire TV, and in German or English. Nor whether a film bought on megogo.net plays on the TV: that is what MEGOGO says.
 - Amazon's settings in Ukrainian on any other Fire TV.
 - Descriptions that only other models show.
