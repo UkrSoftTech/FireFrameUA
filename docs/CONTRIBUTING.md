@@ -66,7 +66,8 @@ FireFrame looks for updates of apps that didn't come from the Appstore, and open
 | --- | --- |
 | `ApkMirror.java` | Finds an app's page on APKMirror, and its newest version that fits the TV |
 | `AppCheck.java` | Decides which apps to check, what to remember and what to offer |
-| `AppUpdates.java` | Asks once a day, shows the result, and opens the page in Downloader. The only one that needs Android and FireFrame's own code, so `test.sh` doesn't cover it |
+| `AppUpdates.java` | Asks once a day, shows the result, and opens the page in Downloader. Needs Android and FireFrame's own code, so `test.sh` doesn't cover it |
+| `Downloader.java` | Opens a page or a file in the Downloader app, or Downloader's page in the Appstore if it's missing. Needs Android too |
 | `AppUpdateTexts.java` | The German texts. The Ukrainian ones are in `Uk.java` |
 
 The original doesn't have this. So that its next version is easy to take over, its files only call it in these six lines, each marked `// App updates`:
@@ -84,6 +85,14 @@ The original doesn't have this. So that its next version is easy to take over, i
 
 The rules of APKMirror allow reading its pages, 3 seconds apart, but not downloading. So FireFrame only opens the page. Keep it that way: no faster requests, no other user agent, and nothing to get around a refusal. The pages in [test/apkmirror](../test/apkmirror) were recorded there, and the checks go through them.
 
+## Installing apps
+
+Apps from the web all go through `Downloader.java`: the pages of the app updates, and TV Bro's file for the payment hint. Only FireFrame's own updates don't. They are part of the original, in `Updater.java`. Use `Downloader.java` for anything new too, so that installing always looks the same.
+
+What Downloader 2.0.4 does with a link, as tried on a 4K Plus on 2026-12-22:
+- The same link a second time only brings Downloader back as it was left: with the window about the last file, or empty after *Done*. So FireFrame starts it afresh each time (`FLAG_ACTIVITY_CLEAR_TASK`).
+- Sometimes it downloads a file twice and asks twice. That happened once with the window about the last file still open, and once when it wasn't known whether one was. It never happened after *Done*, in 3 tries. So FireFrame says to choose *Done*.
+
 ## Payments without Google Play
 
 An app that can only be paid through Google Play may say something misleading when it's missing. FireFrame recognises such a message through the accessibility service, and explains it on a card with a QR code.
@@ -92,7 +101,6 @@ An app that can only be paid through Google Play may say something misleading wh
 | --- | --- |
 | `PaymentHints.java` | The list of apps with their messages, and the German texts. The Ukrainian ones are in `Uk.java` |
 | `PaymentHint.java` | Gets the service's events, looks for Google Play, shows the card, and opens the website in TV Bro, or else in Silk. Needs Android, so `test.sh` doesn't cover it |
-| `BrowserInstall.java` | Downloads TV Bro, compares its checksum, and hands it to Android's installer. Then it opens the website. Needs Android too |
 
 **To add an app,** see first on a TV that its payment really fails without Google Play. A card would be in the way of an app that takes cards itself. Then add to `APPS` in `PaymentHints.java`:
 
@@ -110,11 +118,11 @@ The original doesn't have this. Its files have these lines, each marked `// Paym
 | `HomeService.java` | in `homePressed`, before `cover();`, and in `onUnbind`, after the line with `amazon.detach();` | `if (payments != null) payments.close();` |
 | `L.java` | after the line with `AppUpdateTexts.DE` | `DE.putAll(PaymentHints.DE);` |
 
-`AndroidManifest.xml` has the receiver `BrowserInstall`, and `home_service.xml` also has to ask for `typeNotificationStateChanged`. `check-fork.sh` looks for all of it.
+`home_service.xml` also has to ask for `typeNotificationStateChanged`. `check-fork.sh` looks for all of it.
 
 **TV Bro or Silk:** MEGOGO's server goes by the browser's name. With "Silk" in the user agent, or the marks of Android's WebView, a film's page has no prices and no way to pay. The same user agent without them gets both (compared on 2026-12-21). TV Bro's normal user agent is accepted.
 
-**A newer TV Bro:** `TV_BRO_APK` and `TV_BRO_SHA256` in `PaymentHints.java` belong together. The checksum is on the release's page on GitHub. Take the version `geckoExcluded`, and try it on a TV first. An installed TV Bro looks for updates itself. The link doesn't go through Downloader, because that fetched the file twice and asked twice.
+**A newer TV Bro:** change `TV_BRO_APK` in `PaymentHints.java`. Take the version `geckoExcluded`, and try it on a TV first. An installed TV Bro looks for updates itself.
 
 Why FireFrame doesn't make the payment work, as tried on a 4K Plus on 2026-12-21 with MEGOGO 4.15.0: MEGOGO's server only offers Google Play there. An app that stands in for Google's billing service gets as far as the refusal. microG is refused by Google, because without root it isn't signed like the Play Store.
 
@@ -138,12 +146,13 @@ On 2026-12-21, on a Fire TV Stick 4K Plus with Fire OS 8.1.8.6:
 
 On 2026-12-22, on the same TV, in a test build with MEGOGO 4.15.0 and TV Bro 3.2.0:
 - megogo.net in TV Bro: the film's page showed its prices, signing in worked, and the purchase window came up with a saved card. Nothing was bought.
-- The card without TV Bro: *Install TV Bro* downloaded it and brought up Fire OS's question whether FireFrame may install apps. Cancelling that led back to MEGOGO without a message. Android kept the cancelled download, so the next attempt now removes it first. OK on the QR code opened Silk.
+- The card without TV Bro: *Install TV Bro* opened Downloader with the message about *Done*. It downloaded TV Bro once and asked once. After the installation and *Done*, the card offered TV Bro. OK on the QR code had opened Silk before.
+- App updates after the move to `Downloader.java`: the check, the list, and MEGOGO's page in Downloader. There was no update to install.
 - The card with TV Bro: no button to install it, and OK on the QR code opened megogo.net in TV Bro, still signed in.
 - Once, right after the test build was installed again and while Fire OS was closing apps for want of memory, MEGOGO's message came and the card didn't. It came all three times after that, once of them right after installing again too. The cause wasn't found.
 
 Not checked yet:
-- The payment hint: confirming the installation of TV Bro that FireFrame started, and the website opening after it. Paying with a new card in TV Bro, and playing a bought film there.
+- The payment hint: *Install TV Bro* without Downloader on the TV. Paying with a new card in TV Bro, and playing a bought film there.
 - The payment hint on any other Fire TV, and in German or English. Nor whether a film bought on megogo.net plays on the TV: that is what MEGOGO says.
 - Amazon's settings in Ukrainian on any other Fire TV.
 - Descriptions that only other models show.

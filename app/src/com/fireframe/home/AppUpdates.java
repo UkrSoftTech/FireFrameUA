@@ -8,7 +8,6 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -38,7 +37,7 @@ final class AppUpdates {
     private AppUpdates() {}
 
     static final String SITE = "www.apkmirror.com";
-    static final String APPSTORE = "com.amazon.venezia", DOWNLOADER = "com.esaba.downloader", INSTALLER = "com.apkmirror.helper.prod";
+    static final String APPSTORE = "com.amazon.venezia", INSTALLER = "com.apkmirror.helper.prod";
     static final long PAUSE = 3000;                // between two requests, as APKMirror's robots.txt asks for
     static final long REMIND = 30 * 60 * 1000L;    // so long the next step is shown after a page was opened
     static final int MOST_BYTES = 2 * 1024 * 1024; // its pages have up to 400 KB
@@ -170,19 +169,18 @@ final class AppUpdates {
     private static void choose(HomeScreen s, AppCheck.App a) {
         AppCheck checks = checks(s.ctx);
         ApkMirror.Update u = checks.update(a);
-        if (!installed(s.ctx, DOWNLOADER)) {
-            toast(s.ctx, L.t("Install Downloader first. It opens the download pages."));
-            HomeService.pause(false); // on Fire OS 7 it would cover the Appstore, see HomeScreen.launch
-            open(s, new Intent(Intent.ACTION_VIEW, Uri.parse("amzn://apps/android?p=" + DOWNLOADER)));
-        } else if (u != null && u.bundle && !installed(s.ctx, INSTALLER)) {
+        if (!Downloader.ready(s.ctx)) return;
+        if (u != null && u.bundle && !installed(s.ctx, INSTALLER)) {
             toast(s.ctx, L.t("Install APKMirror Installer first. It installs the downloaded file."));
-            openPage(s, "/apk/apkmirror/apkmirror-installer-official/");
+            Downloader.open(s.ctx, "https://" + SITE + "/apk/apkmirror/apkmirror-installer-official/");
         } else {
             if (u != null && u.bundle) {
                 notes(s.ctx).edit().putString("opened", a.pkg).putLong("opened_at", System.currentTimeMillis()).apply();
                 toast(s.ctx, nextStep());
+            } else if (u != null) {
+                Downloader.remindOfDone(s.ctx);
             }
-            openPage(s, u != null ? u.page : "/apk/" + checks.page(a) + "/");
+            Downloader.open(s.ctx, "https://" + SITE + (u != null ? u.page : "/apk/" + checks.page(a) + "/"));
         }
     }
 
@@ -205,15 +203,6 @@ final class AppUpdates {
         }
         notes.edit().remove("opened").remove("opened_at").apply();
         return false;
-    }
-
-    // Downloader takes no ordinary web links on a Fire TV, but these are made for other apps.
-    private static void openPage(HomeScreen s, String path) {
-        open(s, new Intent(Intent.ACTION_VIEW, Uri.parse("downloader://" + SITE + path)).setPackage(DOWNLOADER));
-    }
-
-    private static void open(HomeScreen s, Intent i) {
-        if (!s.start(i)) toast(s.ctx, L.t("Couldn't open that"));
     }
 
     private static void toast(Context c, String text) {
