@@ -63,6 +63,20 @@ public class Tests {
         check("1.2.0-beta counts as 1.2.0", !Version.newer("1.2.0-beta", "1.2.0"));
         check("rubbish is not newer", !Version.newer("abc", "1.0.0"));
 
+        // UpdateStep: one update at a time, and always a way to try again
+        UpdateStep u = new UpdateStep();
+        check("an update starts", u.start() && u.now == UpdateStep.DOWNLOADING);
+        check("a second press while downloading is ignored", !u.start());
+        check("a failed download can be tried again", u.ended(-1) && u.now == UpdateStep.IDLE && u.start());
+        u.committed(7);
+        check("a press while waiting for the OK is ignored", u.now == UpdateStep.CONFIRM && !u.start());
+        check("the answer to another session changes nothing", !u.ended(6) && !u.asked(6) && u.now == UpdateStep.CONFIRM);
+        check("the prompt is for this session", u.asked(7) && !u.start());
+        check("a cancelled prompt can be tried again", u.ended(7) && u.now == UpdateStep.IDLE && u.start());
+        check("a late answer doesn't stop the next download", !u.ended(7) && u.now == UpdateStep.DOWNLOADING);
+        u = new UpdateStep();
+        check("a prompt that arrives after a restart of FireFrame counts", u.asked(9) && u.now == UpdateStep.CONFIRM && u.session == 9);
+
         // Wmo
         check("code 0 is Clear", Wmo.describe(0).equals("Clear"));
         check("code 3 is Cloudy", Wmo.describe(3).equals("Cloudy"));

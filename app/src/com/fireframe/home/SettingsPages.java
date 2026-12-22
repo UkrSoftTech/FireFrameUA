@@ -124,6 +124,9 @@ final class SettingsPages {
         }
         if ("welcome_open".equals(st.key)) return "›";
         if ("update_now".equals(st.key)) return checkStatus != null ? checkStatus : currentVersion();
+        if ("update_install".equals(st.key) && Updater.step.now != UpdateStep.IDLE) {
+            return L.t(Updater.step.now == UpdateStep.CONFIRM ? "Confirm on the TV" : "Downloading…");
+        }
         if ("update_install".equals(st.key)) return installStatus != null ? installStatus : Updater.available(s.ctx);
         if (st.values == null) {
             String c = s.prefs.getString(st.key, st.def);
@@ -230,15 +233,12 @@ final class SettingsPages {
                         settingsRefresh.run();
                     });
                 } else if ("update_install".equals(st.key)) {
-                    installStatus = L.t("Downloading…");
-                    settingsRefresh.run();
+                    installStatus = null;
                     Updater.install(s.ctx, () -> {
-                        installStatus = L.t("Confirm on the TV");
-                        settingsRefresh.run();
-                    }, () -> {
                         installStatus = L.t("Couldn't download");
                         settingsRefresh.run();
                     });
+                    settingsRefresh.run();
                 } else if (st.values == null) {
                     openCityEntry(v);
                 } else {

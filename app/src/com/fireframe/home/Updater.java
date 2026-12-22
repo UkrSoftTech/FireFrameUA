@@ -93,13 +93,21 @@ public class Updater extends BroadcastReceiver {
         }
     }
 
-    static void install(final Context c, final Runnable failed) {
-        install(c, () -> { }, failed);
-    }
+    // The update under way, and Android's prompt for it once there is one. Only used on the main thread.
+    static final UpdateStep step = new UpdateStep();
+    private static Intent prompt;
 
-    // Downloads the APK straight into an install session. started runs once the installer has it, failed if that
-    // fails; both on the main thread.
-    static void install(final Context c, final Runnable started, final Runnable failed) {
+    // Downloads the APK straight into an install session. failed runs on the main thread if that fails.
+    // While an update is under way this starts no other one, but shows its prompt again if the user has left that.
+    static void install(final Context c, final Runnable failed) {
+        if (step.now == UpdateStep.CONFIRM && c.getPackageManager().getPackageInstaller().getSessionInfo(step.session) == null) {
+            step.ended(step.session); // gone without an answer
+        }
+        if (!step.start()) {
+            if (step.now == UpdateStep.CONFIRM && prompt != null) c.startActivity(prompt);
+            return;
+        }
+        prompt = null;
         final String url = prefs(c).getString("update_url", null);
         new Thread(() -> {
             PackageInstaller pi = c.getPackageManager().getPackageInstaller();
@@ -112,14 +120,17 @@ public class Updater extends BroadcastReceiver {
                     for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
                     s.fsync(out);
                 }
+                final int session = id;
+                new Handler(Looper.getMainLooper()).post(() -> { step.committed(session); AppUpdates.refresh(); });
+                // In the foreground, or the answer waits for minutes behind the broadcasts of a TV that has just booted.
+                Intent answer = new Intent(c, Updater.class).addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
                 // The installer adds its result to this intent, so it has to be mutable.
                 int flags = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? 0x02000000 : 0);
-                s.commit(PendingIntent.getBroadcast(c, id, new Intent(c, Updater.class), flags).getIntentSender());
+                s.commit(PendingIntent.getBroadcast(c, id, answer, flags).getIntentSender());
                 s.close();
-                new Handler(Looper.getMainLooper()).post(started);
             } catch (Exception e) {
                 if (id >= 0) pi.abandonSession(id);
-                new Handler(Looper.getMainLooper()).post(failed);
+                new Handler(Looper.getMainLooper()).post(() -> { step.ended(step.session); failed.run(); });
             }
         }).start();
     }
@@ -128,10 +139,14 @@ public class Updater extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent i) {
         int status = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
+        int session = i.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1);
         if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
             Intent confirm = i.getParcelableExtra(Intent.EXTRA_INTENT);
-            if (confirm != null) c.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-        } else if (status != PackageInstaller.STATUS_SUCCESS && status != PackageInstaller.STATUS_FAILURE_ABORTED) {
+            if (confirm != null && step.asked(session)) c.startActivity(prompt = confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            return;
+        }
+        if (step.ended(session)) AppUpdates.refresh();
+        if (status != PackageInstaller.STATUS_SUCCESS && status != PackageInstaller.STATUS_FAILURE_ABORTED) {
             // A different signing key: the installer refuses, and the message can say why. (Incompatible means
             // minSdk or ABI, so it gets the generic message.)
             boolean otherKey = status == PackageInstaller.STATUS_FAILURE_CONFLICT;

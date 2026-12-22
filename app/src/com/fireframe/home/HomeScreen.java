@@ -1144,8 +1144,9 @@ public class HomeScreen extends FrameLayout {
         if (update != null) {
             items.add(String.format(L.t("Update to FireFrame %s"), update));
             actions.add(() -> {
-                showCaption(String.format(L.t("Downloading FireFrame %s…"), update));
                 Updater.install(ctx, () -> showCaption(L.t("Couldn't download the update. Check the Wi-Fi and try again.")));
+                showCaption(Updater.step.now == UpdateStep.CONFIRM ? L.t("Confirm on the TV")
+                        : String.format(L.t("Downloading FireFrame %s…"), update));
             });
         }
         menu(anchor, items.toArray(new String[0]), which -> actions.get(which).run());

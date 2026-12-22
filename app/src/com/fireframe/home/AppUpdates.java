@@ -251,7 +251,7 @@ final class AppUpdates {
         if (s != null && s.hasWindowFocus()) tell(s);
     }
 
-    private static void refresh() {
+    static void refresh() { // Updater calls this too
         HomeScreen s = front.get();
         if (s != null && s.settings.settingsRefresh != null) s.settings.settingsRefresh.run();
     }

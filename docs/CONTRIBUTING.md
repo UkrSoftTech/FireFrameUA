@@ -150,6 +150,9 @@ On 2026-12-22, on the same TV, in a test build with MEGOGO 4.15.0 and TV Bro 3.2
 - App updates after the move to `Downloader.java`: the check, the list, and MEGOGO's page in Downloader. There was no update to install.
 - The card with TV Bro: no button to install it, and OK on the QR code opened megogo.net in TV Bro, still signed in.
 - Once, right after the test build was installed again and while Fire OS was closing apps for want of memory, MEGOGO's message came and the card didn't. It came all three times after that, once of them right after installing again too. The cause wasn't found.
+- FireFrame's own update, in test builds with a made-up release. Right after a restart, Android's prompt came 55 and 63 seconds after the download with the code of 1.4.1.4, and 34 and 46 milliseconds after it now, once with both in the same boot. The installer's answer no longer waits behind the messages about the boot.
+  - Several presses, on the updates page and in the gear's menu: one download and one prompt.
+  - Trying again after Back in the prompt, a failed or broken download, and an update signed with another key. After Home in the prompt, a press showed the same prompt again.
 
 Not checked yet:
 - The payment hint: *Install TV Bro* without Downloader on the TV. Paying with a new card in TV Bro, and playing a bought film there.
