@@ -29,13 +29,6 @@ final class PaymentHints {
     // The version that was tried on a TV, without Firefox's engine: 4 MB instead of more than 150. TV Bro looks for
     // later versions itself.
     static final String TV_BRO_APK = "https://github.com/truefedex/tv-bro/releases/download/v3.2.0/tvbro-3.2.0-generic-geckoExcluded.apk";
-    static final String TV_BRO_SHA256 = "4e610697825f57b468c5da13a66b9473411d0a39282d2cf4759ca475613de510";
-
-    static String hex(byte[] bytes) {
-        StringBuilder out = new StringBuilder();
-        for (byte b : bytes) out.append(String.format("%02x", b));
-        return out.toString();
-    }
 
     // The one to use, or null.
     static String browser(boolean tvBro, boolean silk) {
@@ -76,7 +69,5 @@ final class PaymentHints {
         DE.put("Open here in TV Bro", "Hier in TV Bro öffnen");
         DE.put("To buy on this TV, install the TV Bro browser.", "Um auf diesem TV zu kaufen, installiere den Browser TV Bro.");
         DE.put("Install TV Bro", "TV Bro installieren");
-        DE.put("Downloading TV Bro…", "TV Bro wird heruntergeladen…");
-        DE.put("Couldn't install TV Bro. Check the Wi-Fi and try again.", "TV Bro konnte nicht installiert werden. Prüfe das WLAN und versuche es noch einmal.");
     }
 }

@@ -28,7 +28,7 @@ import java.io.InputStream;
 // Fire TVs have no Google Play, and an app that needs it for a purchase may only say that something went wrong. This
 // recognises such a message (see PaymentHints), and explains it on a card over the app, with a QR code to buy on a
 // phone. OK on the code opens the same website in TV Bro, or else in Silk. Without TV Bro, the card also has a button
-// to install it, see BrowserInstall. Nothing else is sent: the message is only compared, and the code is a picture in the app.
+// to install it with Downloader. Nothing else is sent: the message is only compared, and the code is a picture in the app.
 final class PaymentHint {
     static final int TOO_SOON = 800; // ms in which keys do nothing: they were meant for the app underneath
 
@@ -136,7 +136,12 @@ final class PaymentHint {
             if (!tvBro) {
                 LinearLayout.LayoutParams next = new LinearLayout.LayoutParams(-2, -2);
                 next.leftMargin = s.px(16);
-                buttons.addView(button(s, L.t("Install TV Bro"), v -> { close(); BrowserInstall.start(service, about.site); }), next);
+                buttons.addView(button(s, L.t("Install TV Bro"), v -> {
+                    close();
+                    if (!Downloader.ready(service)) return;
+                    Downloader.remindOfDone(service);
+                    Downloader.open(service, PaymentHints.TV_BRO_APK);
+                }), next);
             }
             words.addView(buttons, below(s, 44));
             box.addView(words, new LinearLayout.LayoutParams(s.px(940), -2));

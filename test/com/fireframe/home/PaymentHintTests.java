@@ -42,9 +42,6 @@ final class PaymentHintTests {
         check("TV Bro comes from its developer, over https, in the small version",
                 PaymentHints.TV_BRO_APK.matches("https://github\\.com/truefedex/tv-bro/releases/download/v[0-9.]+/tvbro-[0-9.]+-generic-geckoExcluded\\.apk"));
 
-        check("TV Bro's checksum is written as it's computed", PaymentHints.TV_BRO_SHA256.matches("[0-9a-f]{64}")
-                && PaymentHints.hex(new byte[] {0, 10, (byte) 0xFF}).equals("000aff"));
-
         for (PaymentHints.App app : PaymentHints.APPS) {
             check(app.name + " has messages", app.messages.length > 0);
             check(app.name + "'s website is only a host, as the card shows it", app.site.matches("[a-z0-9.-]+\\.[a-z]+"));

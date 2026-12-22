@@ -57,14 +57,15 @@ The Appstore only updates its own apps. For all others, FireFrame looks for newe
 - **Not every app is on APKMirror,** and some are old there. For Kyivstar TV, it had nothing newer than 1.14.3 in December 2026.
 - **It's safe to use:** Android refuses an update that isn't signed by the app's own developer.
 - **What APKMirror sees:** the package names of your sideloaded apps and the TV's IP address, in addition to the requests listed under [Settings](#settings). To stop that, switch off *Settings > Updates > Automatic update check*. FireFrame then doesn't look for its own updates either.
+- **Choose *Done* in Downloader** after it has installed something. If its window about the file stays open, it can download the next file twice and ask you twice. The second time, just cancel.
 - **Old downloads take up space.** *Files > Delete All Files* in Downloader removes them.
 
 ### Purchases without Google Play
 
 A Fire TV has no Google Play. MEGOGO shows its prices there, but after you pick one it only says that it forgot to put a price in. When that happens, FireFrame explains the reason, and shows a QR code that opens megogo.net. Buy the film there on your phone, with the same account, and watch it on the TV: MEGOGO [says](https://megogo.net/en/features) that purchases are available on all your devices.
 
-- **On the TV itself, with TV Bro:** MEGOGO's website turns Amazon's Silk browser away, but takes [TV Bro](https://github.com/truefedex/tv-bro), a free browser made for the remote. If you don't have it, choose *Install TV Bro* on the card. FireFrame downloads it from its developer's page on GitHub (4 MB), checks the file, and opens megogo.net in it once you've confirmed the installation. The first time, Fire OS may ask you to allow FireFrame to install apps.
-- **Next time,** move right to the QR code and press OK: that opens megogo.net in TV Bro. Without TV Bro it opens in Silk, where you can sign in, but not buy.
+- **On the TV itself, with TV Bro:** MEGOGO's website turns Amazon's Silk browser away, but takes [TV Bro](https://github.com/truefedex/tv-bro), a free browser made for the remote. If you don't have it, choose *Install TV Bro* on the card. Downloader gets it from its developer's page on GitHub (4 MB) and offers to install it. Then choose *Done* in Downloader, and pick the price in MEGOGO again.
+- **With TV Bro installed,** move right to the QR code and press OK: that opens megogo.net in TV Bro. Without TV Bro it opens in Silk, where you can sign in, but not buy.
 - **OK on the button, or Back,** closes the card.
 - **Only then:** FireFrame shows nothing on a TV with Google Play, and nothing for other apps.
 - **Nothing is sent about you.** FireFrame only compares the message with the ones it knows. The code opens the website, not the film, so search for the film there.

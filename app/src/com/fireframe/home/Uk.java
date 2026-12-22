@@ -45,6 +45,7 @@ final class Uk {
             {"Update to %s", "Оновити до %s"},
             {"%s is out. Update it from Settings, top right.", "Вийшла нова версія %s. Установіть її в налаштуваннях угорі праворуч."},
             {"After the download, open the file with APKMirror Installer, from the list of apps.", "Після завантаження відкрийте файл в APKMirror Installer зі списку застосунків."},
+            {"After the installation, choose Done in Downloader.", "Після встановлення натисніть Done у Downloader."},
             {"Install Downloader first. It opens the download pages.", "Спершу встановіть Downloader. Він відкриває сторінки завантаження."},
             {"Install APKMirror Installer first. It installs the downloaded file.", "Спершу встановіть APKMirror Installer. Він установлює завантажений файл."},
             {"Updates", "Оновлення"},
@@ -191,8 +192,6 @@ final class Uk {
             {"Open here in TV Bro", "Відкрити тут, у TV Bro"},
             {"To buy on this TV, install the TV Bro browser.", "Щоб купити на цьому телевізорі, встановіть браузер TV Bro."},
             {"Install TV Bro", "Встановити TV Bro"},
-            {"Downloading TV Bro…", "Завантаження TV Bro…"},
-            {"Couldn't install TV Bro. Check the Wi-Fi and try again.", "Не вдалося встановити TV Bro. Перевірте Wi-Fi і спробуйте ще раз."},
 
             {"Clear", "Ясно"},
             {"Mostly clear", "Переважно ясно"},
