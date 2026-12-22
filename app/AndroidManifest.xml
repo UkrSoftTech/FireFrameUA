@@ -63,7 +63,6 @@
             </intent-filter>
         </receiver>
         <receiver android:name="com.fireframe.home.Updater" android:exported="false" />
-        <receiver android:name="com.fireframe.home.BrowserInstall" android:exported="false" /><!-- Payment hint -->
         <!-- Fire TV ignores third-party home screens. This service covers Amazon's home screen with
              FireFrame whenever it opens. Turned on by fireframe.sh install, off by fireframe.sh undo. -->
         <service android:name="com.fireframe.home.HomeService"
