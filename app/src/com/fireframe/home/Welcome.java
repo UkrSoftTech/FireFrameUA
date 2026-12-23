@@ -49,7 +49,7 @@ final class Welcome {
                 new String[] {"off", "city", "next"}, new String[] {"Off", "Choose a city…", "Next"}),
         new Step("bg_source", "Background",
                 "Where the wallpaper comes from. The built-in pictures work offline. Wikimedia or NASA picture of the day downloads one new picture a day (one request, up to 12 MB) and shows the TV's IP address to that site. Your own photos can be added from a computer later. Default: All.",
-                new String[] {"all", "builtin", "wiki", "nasa"}, new String[] {"All", "Built-in", "Wikimedia daily", "NASA daily"}),
+                new String[] {"all", "builtin", "ukraine", "wiki", "nasa"}, new String[] {"All", "Built-in", "Ukraine", "Wikimedia daily", "NASA daily"}),
         new Step("night", "Night mode",
                 "A warm, dark veil over FireFrame for the evening, with a moon button in the top row. Manual: you turn it on with the moon. Schedule: on from 22:00 to 6:00, which you can change in Settings. It uses almost no resources. Default: Off.",
                 new String[] {"off", "manual", "schedule"}, new String[] {"Off", "Manual", "Schedule"}),
@@ -136,7 +136,7 @@ final class Welcome {
             label.setGravity(Gravity.CENTER);
             tile.addView(label, new FrameLayout.LayoutParams(-1, -1));
             tile.setOnClickListener(v -> choose(st, value, v));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(s.px(360), s.px(100));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(s.px(UaWallpapers.tileWidth(st.values.length)), s.px(100)); // Ukrainian wallpapers
             lp.rightMargin = s.px(24);
             row.addView(tile, lp);
             if (focus == null || value.equals(current)) focus = tile;

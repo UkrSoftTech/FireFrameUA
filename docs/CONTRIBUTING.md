@@ -5,7 +5,7 @@ Thanks for helping. This page says where a change belongs, how to test and build
 ## Where a change belongs
 
 - **In the original.** Whatever isn't about Ukrainian viewers, such as the dock, the wallpapers, the weather or the debloat, is best reported and changed in [FireFrame](https://github.com/dyascj/FireFrame). It reaches this fork with the next version taken over from there.
-- **Here.** The Ukrainian texts, Amazon's settings in Ukrainian, the updates of sideloaded apps, the hint about payments without Google Play, the first apps on the dock, and what makes the fork an app of its own. Issues are switched off in this repository, so send a [pull request](#pull-requests).
+- **Here.** The Ukrainian texts, Amazon's settings in Ukrainian, the updates of sideloaded apps, the hint about payments without Google Play, the Ukrainian wallpapers, the first apps on the dock, and what makes the fork an app of its own. Issues are switched off in this repository, so send a [pull request](#pull-requests).
 
 If something is wrong on the TV, say which Fire TV it is, its Fire OS version, FireFrame's version, and the scale under Calibrate Display if it's about how something looks. A photo of the TV can show what a screenshot doesn't. Leave out IP addresses and the names of Wi-Fi networks.
 
@@ -127,6 +127,32 @@ The original doesn't have this. Its files have these lines, each marked `// Paym
 
 Why FireFrame doesn't make the payment work, as tried on a 4K Plus on 2026-12-21 with MEGOGO 4.15.0: MEGOGO's server only offers Google Play there. An app that stands in for Google's billing service gets as far as the refusal. microG is refused by Google, because without root it isn't signed like the Play Store.
 
+## Ukrainian wallpapers
+
+Ten Ukrainian photos, as the wallpaper source Ukraine, and in All before the NASA photos.
+
+| File | What it does |
+| --- | --- |
+| `app/assets/wallpapers-ua` | The photos, 1920×1080 JPEG, about 4 MB together |
+| `UaWallpapers.java` | Their list and captions, the German text, and the width of the setup guide's choices |
+| `test/com/fireframe/home/UaWallpaperTests.java` | Checks that each listed photo is there, is 1920×1080, has its captions and is credited |
+
+The original doesn't have this. Its files have these lines, each marked `// Ukrainian wallpapers`:
+
+| File | Place | Line |
+| --- | --- | --- |
+| `Wallpapers.java` | `choices`, before the line that adds `WALLPAPERS` | `if (src.equals("all") \|\| src.equals(UaWallpapers.SOURCE)) c.addAll(UaWallpapers.keys());` |
+| `Wallpapers.java` | `nextWallpaper`, after the loop over `WALLPAPERS` | `if (next.startsWith(UaWallpapers.PREFIX)) credit = UaWallpapers.caption(next, L.ukrainian());` |
+| `Wallpapers.java` | first line of `open` | `if (key.startsWith(UaWallpapers.PREFIX)) return s.ctx.getAssets().open(UaWallpapers.asset(key));` |
+| `Welcome.java` | the size of a choice, in `show` | `new LinearLayout.LayoutParams(s.px(UaWallpapers.tileWidth(st.values.length)), s.px(100));` |
+| `L.java` | after the line with `PaymentHints.DE` | `DE.putAll(UaWallpapers.DE);` |
+
+`SettingsPages.java` and `Welcome.java` also have `"ukraine"` / `"Ukraine"` right after `"builtin"` / `"Built-in"` in the choices of `bg_source`. With five choices, the setup guide's would run off the screen at FireFrame's width, so `tileWidth` narrows them. `check-fork.sh` looks for all of it.
+
+**Another photo:** put it in `app/assets/wallpapers-ua` as 1920×1080 JPEG, add a row to `PHOTOS` with the captions, and one to `THIRD_PARTY_NOTICES.md` with its source, author and license. Then run `sh test.sh`. Keep the place and the credit in the caption: CC BY-SA asks for the author and the license.
+
+**Where photos can come from:** Wikimedia Commons, under CC BY, CC BY-SA or public domain, and Unsplash, downloaded by hand under the Unsplash License. Their rules were read on 2026-12-23. The Unsplash API forbids wallpaper apps. Pexels forbids wallpaper apps and passing its photos on through wallpaper platforms. Pixabay forbids handing its pictures out unchanged. WallpaperCave and Magnific (formerly Freepik) forbid use in apps at all.
+
 ## Checked on a real TV
 
 On 2026-12-21, on a Fire TV Stick 4K Plus with Fire OS 8.1.8.6:
@@ -155,11 +181,18 @@ On 2026-12-22, on the same TV, in a test build with MEGOGO 4.15.0 and TV Bro 3.2
   - Several presses, on the updates page and in the gear's menu: one download and one prompt.
   - Trying again after Back in the prompt, a failed or broken download, and an update signed with another key. After Home in the prompt, a press showed the same prompt again.
 
+On 2026-12-23, on the same TV, the Ukrainian wallpapers in a test build, on a fresh install with the TV in Ukrainian:
+- The setup guide's Background step showed all five choices on one line, *Фото дня Wikimedia* too, and the remote reached each. Choosing Україна opened the home screen on Synevyr.
+- The picture button went through the ten photos and back to the first, with no NASA photo, each with its caption in Ukrainian. With FireFrame in English, the captions were in English.
+- In All, the ten Ukrainian photos came first, then the NASA photos.
+- In the Khotyn photo, the fortress stands low and is mostly behind the dock.
+
 Not checked yet:
 - The payment hint: *Install TV Bro* without Downloader on the TV. Paying with a new card in TV Bro, and playing a bought film there.
 - The payment hint on any other Fire TV, and in German or English. Nor whether a film bought on megogo.net plays on the TV: that is what MEGOGO says.
 - Amazon's settings in Ukrainian on any other Fire TV.
 - Descriptions that only other models show.
+- The Ukrainian wallpapers on any other Fire TV, and the setup guide's Background step in German.
 - App updates on any other Fire TV. On Fire OS 7, the Appstore's page for Downloader could be covered by FireFrame; there is a fix for it that was never tried there.
 
 ## Known issues

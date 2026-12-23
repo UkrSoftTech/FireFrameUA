@@ -115,13 +115,13 @@ The stock Fire TV home screen above was captured on the stick FireFrame was buil
 - **Move mode.** Hold OK on a dock app: it lifts, the others wiggle, and Left and Right move it. See [Moving apps on the dock](#moving-apps-on-the-dock).
 - **Settings on the TV.** Clock style and size, date, weather, dock size and style, a dynamic dock that's only as wide as its apps, default, white or colour icons, Down to open all apps, labels, glass darkness, and English, German or Ukrainian. All off or automatic until you change them. See [Settings](#settings).
 - **A setup guide** on the TV on a fresh install, and `./fireframe.sh setup` on your computer, which explains each option and each group of Amazon apps before changing anything. See [Guided setup](#guided-setup-recommended).
-- **Wallpapers.** Five public domain NASA photos of Earth at night, your own photo, a folder of photos as a slideshow, or the Wikimedia or NASA picture of the day. Wallpapers fade into each other.
+- **Wallpapers.** Ten photos of Ukraine, from the Carpathians to Kyiv and Lviv, five public domain NASA photos of Earth at night, your own photo, a folder of photos as a slideshow, or the Wikimedia or NASA picture of the day. Wallpapers fade into each other.
 - **Night mode.** A warm dark veil, on with the moon button or on a schedule, optionally over other apps too (Beta).
 - **Quick menu (Beta).** A long press on Home shows FireFrame's own version of Amazon's menu. Off by default. See [Quick menu](#quick-menu-beta).
 - **Crash guard.** If FireFrame crashes three times in five minutes, it steps aside for an hour so you are never stuck.
 - **A debloat script** that turns off Amazon's ads, screen tracking, telemetry, shopping, Alexa and Prime Video if you want. Every change is undoable.
 - **Updates itself** from this repo's releases. One OK on the remote, no computer needed.
-- **Small and fast.** A 2 MB app in plain Java with no libraries, made for a stick with 1 GB of RAM.
+- **Small and fast.** A 7 MB app in plain Java with no libraries, made for a stick with 1 GB of RAM.
 
 ## Screenshots
 
@@ -131,7 +131,7 @@ All taken on a Fire TV Stick HD.
 | --- | --- |
 | ![FireFrame app drawer listing every installed Fire TV app](docs/drawer.jpg) | ![FireFrame dock menu with Move left, Move right and Remove from Home](docs/menu.jpg) |
 
-The built-in wallpapers, all public domain photos from NASA:
+The built-in NASA wallpapers, all public domain photos. The ten Ukrainian ones and their authors are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md):
 
 ![Four FireFrame wallpapers: city lights from the ISS, Earthrise from Apollo 17, an aurora over the South Pacific, and sunrise over Earth](docs/wallpapers.jpg)
 
@@ -295,7 +295,7 @@ Settings at the top right, then **FireFrame settings**. Press OK on a row to go 
 | Weather > Weather | Off, On. Shows e.g. "Cloudy 12°C" next to the date |
 | Weather > Weather city | Type a city. Needs FireFrame opened from the app list, since the overlay after Home can't show the keyboard. Or from the computer: `./fireframe.sh weather <ip> "Berlin"` |
 | Weather > Temperature | Auto (°F in the US), °C, °F |
-| Background > Wallpaper source | All (default), Built-in, My photos, Wikimedia daily, NASA daily. The daily pictures download one new picture a day |
+| Background > Wallpaper source | All (default), Built-in, Ukraine, My photos, Wikimedia daily, NASA daily. Ukraine: the ten built-in photos of Ukraine. The daily pictures download one new picture a day |
 | Background > Slideshow | Off, 1 min, 5 min, 15 min, 1 hour. Cycles through the pictures of the chosen source |
 | Night mode > Night mode | Off (default), Manual, Schedule. Not Off adds a moon button to the top row; Manual: the moon turns it on and off, Schedule: on between the hours below |
 | Night mode > Night strength | Weak, Medium (default), Strong |
