@@ -8,6 +8,7 @@ FireFrame's own code is MIT licensed (see [LICENSE](LICENSE)). These bundled ass
 | UI icons: image, grid_view, settings (`app/assets/ui`) | [Material Symbols](https://github.com/google/material-design-icons) | Apache License 2.0 |
 | App logos (`app/assets/logos`) | [Simple Icons](https://github.com/simple-icons/simple-icons) | CC0 1.0. The logos are trademarks of their owners and are used only to label their apps. FireFrame is not affiliated with any of them. |
 | Wallpapers (`app/assets/wallpapers`) | [NASA Image and Video Library](https://images.nasa.gov) | Public domain (NASA media guidelines) |
+| Ukrainian wallpapers (`app/assets/wallpapers-ua`) | [Wikimedia Commons](https://commons.wikimedia.org) and [Unsplash](https://unsplash.com) | Each photo's own license, below |
 
 Wallpaper sources:
 
@@ -20,6 +21,23 @@ Wallpaper sources:
 | sunrise.jpg | [iss040e080833](https://images.nasa.gov/details/iss040e080833) | Sunrise over Earth's limb, ISS Expedition 40 |
 
 NASA does not endorse FireFrame.
+
+Ukrainian wallpapers:
+
+| File | Source | Author | License |
+| --- | --- | --- | --- |
+| synevyr-park.jpg | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:21-224-5054_NNP_Synevyr_RB_18.jpg) | Rbrechko | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| synevyr-lake.jpg | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ранкові_промені_на_Синевирі.jpg) | Misha Reme | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| carpathian-morning.jpg | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Карпатський_морозний_ранок.jpg) | Vian | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| hoverla.jpg | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ранковий_краєвид_з_полонини_Кукул_на_Говерлу_і_Петрос.jpg) | Misha Reme | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| vukhatyi-kamin.jpg | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Рододендронний_світанок_на_Вухатому_Камені.jpg) | Misha Reme | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| dniester-hills.jpg | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Пагорби_над_Дністром._Панорама.jpg) | Serhii Zysko | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| kamianets.jpg | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:68-104-9007_Kamianets-Podilskyi_Fortress_RB_18_2.jpg) | Rbrechko | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| khotyn.jpg | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Khotin_fortress_-_view_from_hill.jpg) | Курля Сергій | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| kyiv-night.jpg | [Unsplash](https://unsplash.com/photos/6J9rVhQhPSY) | Maksym Diachenko | [Unsplash License](https://unsplash.com/license) |
+| lviv-bernardine.jpg | [Unsplash](https://unsplash.com/photos/RwXu0WsZBVo) | Dima Pima | [Unsplash License](https://unsplash.com/license) |
+
+The photos are scaled and cropped to 1920×1080. The cropped CC BY-SA photos are under CC BY-SA 4.0 too. None of the authors endorses FireFrame.
 
 `app/assets/amazon-uk.txt` and the recorded pages in `test/amazon` contain English texts from the settings of Amazon's Fire TV. They are Amazon's, and not under FireFrame's license. They are only there so that FireFrame can recognise a setting and show its Ukrainian name. FireFrame is not affiliated with Amazon, and Amazon does not endorse it.
 
