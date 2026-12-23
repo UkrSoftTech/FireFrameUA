@@ -100,13 +100,14 @@ An app that can only be paid through Google Play may say something misleading wh
 | File in `app/src/com/fireframe/home` | What it does |
 | --- | --- |
 | `PaymentHints.java` | The list of apps with their messages, and the German texts. The Ukrainian ones are in `Uk.java` |
-| `PaymentHint.java` | Gets the service's events, looks for Google Play, shows the card, and opens the website in TV Bro, or else in Silk. Needs Android, so `test.sh` doesn't cover it |
+| `PaymentHint.java` | Gets the service's events, looks for Google Play, reads the film's title from the app's screen, shows the card, checks that the website's search is there, and opens it for the film in TV Bro, or else in Silk. Needs Android, so `test.sh` doesn't cover it |
 
 **To add an app,** see first on a TV that its payment really fails without Google Play. A card would be in the way of an app that takes cards itself. Then add to `APPS` in `PaymentHints.java`:
 
 1. The package, the name, and the website where one can buy with the same account.
 2. A part of the message, exactly as the TV shows it, in each language of the app. It must be one of Android's short messages, a toast. FireFrame doesn't hear of texts within a page.
-3. A QR code to the website, in `app/assets/pay`: a PNG with one pixel per module and a white border of 4. Read it with a phone before you commit it.
+3. The website's search up to the query, such as `megogo.net/search-extended?q=`, or `null`. And the names of the app's views that show the film's title, such as `videoTitle`, or `null`. OK on the code opens the search with the first of those texts on the screen. Don't go by `title` in a name alone: MEGOGO puts actors' names and price groups in such views too. Without a title it opens the website itself. If the title is missed, `adb logcat -s FireFrame` lists the views' names when the card shows. As the card shows, FireFrame asks for the search without a query (a `HEAD` request, redirects followed). If that answers 404 or 410, OK opens the website itself, so a search that moved doesn't end on an error page. The log has the answer, such as `Search of MEGOGO: 200`.
+4. A QR code to the website, in `app/assets/pay`: a PNG with one pixel per module and a white border of 4. Read it with a phone before you commit it.
 
 The original doesn't have this. Its files have these lines, each marked `// Payment hint`:
 
