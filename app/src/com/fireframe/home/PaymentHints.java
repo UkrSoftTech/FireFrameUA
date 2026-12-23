@@ -1,6 +1,10 @@
 package com.fireframe.home;
 
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 // Apps that can only be paid through Google Play here, and the message each shows when that fails. For another app,
@@ -11,14 +15,33 @@ final class PaymentHints {
 
     static final class App {
         final String pkg, name, site, picture;
+        final String search; // the website's search, without https:// and up to the query, or null
+        final String[] titles; // the names of the views that show the film's title, without the package
         final String[] messages; // a part of the message is enough, in each of the app's languages
 
-        App(String pkg, String name, String site, String picture, String... messages) {
+        App(String pkg, String name, String site, String search, String[] titles, String picture, String... messages) {
             this.pkg = pkg;
             this.name = name;
             this.site = site;
+            this.search = search;
+            this.titles = titles;
             this.picture = picture;
             this.messages = messages;
+        }
+
+        boolean says(String text) {
+            for (String part : messages) if (text.contains(part)) return true;
+            return false;
+        }
+    }
+
+    // A text on the app's screen, with the name of its view without the package ("title" for "com.megogo.application:id/title").
+    static final class Label {
+        final String id, text;
+
+        Label(String id, String text) {
+            this.id = id;
+            this.text = text;
         }
     }
 
@@ -37,7 +60,11 @@ final class PaymentHints {
 
     static final App[] APPS = {
         // Says that it forgot to put a price in, when no way to pay is left. Texts of version 4.15.0.
-        new App("com.megogo.application", "MEGOGO", "megogo.net", "pay/megogo.png",
+        // Its search takes the query without the language, and goes on to the viewer's one: /ua/ (tried on 2026-12-22).
+        // The title is in videoTitle on the film's page and in objectTitle over the prices. Other views have "title" in
+        // their names too: the actors' names, the price groups, titleImdb (seen on 2026-12-23).
+        new App("com.megogo.application", "MEGOGO", "megogo.net", "megogo.net/search-extended?q=",
+                new String[] {"videoTitle", "objectTitle"}, "pay/megogo.png",
                 "Схоже ми забули вказати ціну",
                 "Похоже мы забыли указать цену",
                 "It seems we have forgotten to put a price in",
@@ -51,11 +78,44 @@ final class PaymentHints {
     static App find(String pkg, CharSequence message) {
         if (pkg == null || message == null) return null;
         String text = message.toString();
-        for (App app : APPS) {
-            if (!app.pkg.equals(pkg)) continue;
-            for (String part : app.messages) if (text.contains(part)) return app;
+        for (App app : APPS) if (app.pkg.equals(pkg) && app.says(text)) return app;
+        return null;
+    }
+
+    // The film that was to be bought, as the app's screen names it: the first text in one of the app's views for the
+    // title, not the message itself. Null when there's none, so that nothing else on the screen is searched.
+    static String title(App app, List<Label> labels) {
+        if (app.titles == null) return null;
+        for (Label l : labels) {
+            if (l == null || l.id == null || l.text == null || !Arrays.asList(app.titles).contains(l.id)) continue;
+            String text = l.text.trim().replaceAll("\\s+", " ");
+            if (text.length() < 2 || text.length() > 200 || app.says(text)) continue;
+            return text;
         }
         return null;
+    }
+
+    // What is asked as the card shows, to see that the website's search is still there: the search without a query, so
+    // that the title isn't sent before OK. Null when there's nothing to ask.
+    static String searchCheck(App app, String title) {
+        if (app.search == null || title == null || title.trim().isEmpty()) return null;
+        return "https://" + app.search;
+    }
+
+    // Where OK on the code goes, after that check: the website's start when the search is gone (404 or 410). Any other
+    // answer keeps the search, and so does 0, for none yet or none at all: the browser would find the same.
+    static String page(App app, String title, int searchStatus) {
+        return searchStatus == 404 || searchStatus == 410 ? "https://" + app.site : page(app, title);
+    }
+
+    // Where OK on the code goes: the search for the film, or the website's start when the title isn't known.
+    static String page(App app, String title) {
+        if (app.search == null || title == null || title.trim().isEmpty()) return "https://" + app.site;
+        try {
+            return "https://" + app.search + URLEncoder.encode(title.trim(), "UTF-8");
+        } catch (UnsupportedEncodingException e) {
+            return "https://" + app.site;
+        }
     }
 
     // The German texts. They are here and not in L, so that taking over a later FireFrame stays easy.

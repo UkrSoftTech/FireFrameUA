@@ -16,6 +16,8 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.accessibility.AccessibilityWindowInfo;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -24,11 +26,17 @@ import android.widget.Toast;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 
 // Fire TVs have no Google Play, and an app that needs it for a purchase may only say that something went wrong. This
 // recognises such a message (see PaymentHints), and explains it on a card over the app, with a QR code to buy on a
-// phone. OK on the code opens the same website in TV Bro, or else in Silk. Without TV Bro, the card also has a button
-// to install it with Downloader. Nothing else is sent: the message is only compared, and the code is a picture in the app.
+// phone. OK on the code opens the website in TV Bro, or else in Silk: at its search for the film whose title the app's
+// screen shows, or at its start. As the card shows, FireFrame asks whether that search is still there, and opens the
+// start if it's gone. Without TV Bro, the card also has a button to install it with Downloader. Nothing else is sent:
+// the message is only compared, the title only goes to the app's own website on OK, and the code is a picture in the app.
 final class PaymentHint {
     static final int TOO_SOON = 800; // ms in which keys do nothing: they were meant for the app underneath
 
@@ -78,19 +86,74 @@ final class PaymentHint {
     }
 
     private void show(PaymentHints.App about) throws IOException {
-        Card made = new Card(about);
+        List<PaymentHints.Label> labels = labels(about.pkg);
+        String title = PaymentHints.title(about, labels);
+        if (title != null) Log.i("FireFrame", "Payment hint for " + about.name + ": " + title);
+        else { // the names of the views, not their texts, to see in adb logcat which one has the title
+            StringBuilder ids = new StringBuilder();
+            for (PaymentHints.Label l : labels) ids.append(' ').append(l.id);
+            Log.i("FireFrame", "Payment hint for " + about.name + " without a title. Views:" + ids);
+        }
+        Card made = new Card(about, title);
         service.wm.addView(made, new WindowManager.LayoutParams(
                 WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT,
                 WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY, HomeService.SHOWN, PixelFormat.TRANSLUCENT));
         app = about;
         card = made;
         made.button.requestFocus();
+        String check = PaymentHints.searchCheck(about, title);
+        if (check != null) new Thread(() -> made.searchStatus = status(about, check), "FireFrame payment hint").start();
+    }
+
+    // The status of the page, after any redirects, without its contents. 0 when there's no answer.
+    private static int status(PaymentHints.App about, String url) {
+        HttpURLConnection h = null;
+        try {
+            h = (HttpURLConnection) new URL(url).openConnection();
+            h.setRequestMethod("HEAD");
+            h.setRequestProperty("User-Agent", "FireFrame");
+            h.setConnectTimeout(5000);
+            h.setReadTimeout(5000);
+            int status = h.getResponseCode();
+            Log.i("FireFrame", "Search of " + about.name + ": " + status);
+            return status;
+        } catch (IOException | RuntimeException e) {
+            Log.i("FireFrame", "Search of " + about.name + " not checked: " + e);
+            return 0;
+        } finally {
+            if (h != null) h.disconnect();
+        }
+    }
+
+    // The texts on the app's windows, in the order of the screen, with the names of their views.
+    private List<PaymentHints.Label> labels(String pkg) {
+        List<PaymentHints.Label> found = new ArrayList<>();
+        try {
+            for (AccessibilityWindowInfo w : service.getWindows()) {
+                AccessibilityNodeInfo root = w.getRoot();
+                if (root != null && pkg.contentEquals(String.valueOf(root.getPackageName()))) collect(root, found, 0);
+            }
+        } catch (RuntimeException e) {
+            Log.w("FireFrame", "No texts of " + pkg, e); // then the card opens the website's start
+        }
+        return found;
+    }
+
+    private static void collect(AccessibilityNodeInfo n, List<PaymentHints.Label> found, int depth) {
+        if (depth > 40 || found.size() > 400) return;
+        String id = n.getViewIdResourceName();
+        CharSequence text = n.getText() != null ? n.getText() : n.getContentDescription();
+        if (id != null && text != null) found.add(new PaymentHints.Label(id.substring(id.indexOf('/') + 1), text.toString()));
+        for (int i = 0; i < n.getChildCount(); i++) {
+            AccessibilityNodeInfo c = n.getChild(i);
+            if (c != null) collect(c, found, depth + 1);
+        }
     }
 
     // The browser is named, because other apps take web links too: SWEET.TV has a browser of its own.
-    static void openSite(Context c, String site, String browser) {
+    static void openSite(Context c, String url, String browser) {
         try {
-            c.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://" + site))
+            c.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))
                     .setPackage(browser).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         } catch (RuntimeException e) {
             Toast.makeText(c, L.t("Couldn't open that"), Toast.LENGTH_SHORT).show();
@@ -107,8 +170,9 @@ final class PaymentHint {
     private final class Card extends FrameLayout {
         final long since = SystemClock.uptimeMillis();
         final FrameLayout button;
+        volatile int searchStatus; // of the website's search, from another thread; 0 until it's known
 
-        Card(PaymentHints.App about) throws IOException {
+        Card(PaymentHints.App about, String title) throws IOException {
             super(service);
             HomeScreen s = service.overlay; // for its fonts and its measures
             boolean tvBro = has(PaymentHints.TV_BRO);
@@ -160,7 +224,7 @@ final class PaymentHint {
             int side = code.getWidth() * Math.max(1, s.px(11));
             LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(-2, -2);
             plp.leftMargin = s.px(56);
-            box.addView(browser != null ? link(s, about, picture, side, browser) : framed(picture, side), plp);
+            box.addView(browser != null ? link(s, about, title, picture, side, browser) : framed(picture, side), plp);
 
             addView(box, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
         }
@@ -181,7 +245,7 @@ final class PaymentHint {
         }
 
         // The code as a button: it lights up when it's selected, and says what OK does.
-        private View link(HomeScreen s, PaymentHints.App about, ImageView picture, int side, String browser) {
+        private View link(HomeScreen s, PaymentHints.App about, String title, ImageView picture, int side, String browser) {
             LinearLayout column = new LinearLayout(service);
             column.setOrientation(LinearLayout.VERTICAL);
             column.setPadding(s.px(18), s.px(18), s.px(18), s.px(18));
@@ -193,7 +257,7 @@ final class PaymentHint {
             column.addView(label, lp);
             FrameLayout tile = s.focusTile(26, 1f);
             tile.addView(column, new FrameLayout.LayoutParams(-2, -2));
-            tile.setOnClickListener(v -> { close(); openSite(service, about.site, browser); });
+            tile.setOnClickListener(v -> { close(); openSite(service, PaymentHints.page(about, title, searchStatus), browser); });
             return tile;
         }
 

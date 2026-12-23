@@ -65,10 +65,10 @@ The Appstore only updates its own apps. For all others, FireFrame looks for newe
 A Fire TV has no Google Play. MEGOGO shows its prices there, but after you pick one it only says that it forgot to put a price in. When that happens, FireFrame explains the reason, and shows a QR code that opens megogo.net. Buy the film there on your phone, with the same account, and watch it on the TV: MEGOGO [says](https://megogo.net/en/features) that purchases are available on all your devices.
 
 - **On the TV itself, with TV Bro:** MEGOGO's website turns Amazon's Silk browser away, but takes [TV Bro](https://github.com/truefedex/tv-bro), a free browser made for the remote. If you don't have it, choose *Install TV Bro* on the card. Downloader gets it from its developer's page on GitHub (4 MB) and offers to install it. Then choose *Done* in Downloader, and pick the price in MEGOGO again.
-- **With TV Bro installed,** move right to the QR code and press OK: that opens megogo.net in TV Bro. Without TV Bro it opens in Silk, where you can sign in, but not buy.
+- **With TV Bro installed,** move right to the QR code and press OK: that opens MEGOGO's search for the film in TV Bro, or megogo.net itself if FireFrame couldn't read the title from the screen. Without TV Bro it opens in Silk, where you can sign in, but not buy.
 - **OK on the button, or Back,** closes the card.
 - **Only then:** FireFrame shows nothing on a TV with Google Play, and nothing for other apps.
-- **Nothing is sent about you.** FireFrame only compares the message with the ones it knows. The code opens the website, not the film, so search for the film there.
+- **Nothing is sent about you.** FireFrame only compares the message with the ones it knows. The film's title goes to megogo.net only when you press OK on the code. Before that, FireFrame asks megogo.net whether its search page is still there, without the title, and opens megogo.net itself if it isn't. On a phone, the QR code opens the website, not the film, so search for the film there.
 - **Not on Fire OS 6,** and only while FireFrame has the Home button.
 
 ### Publish a release
