@@ -68,8 +68,8 @@ final class SettingsPages {
         new Setting("temp", "Temperature", "auto", new String[] {"auto", "c", "f"}, new String[] {"Auto", "°C", "°F"}),
     };
     static final Setting[] BACKGROUND_SETTINGS = {
-        new Setting("bg_source", "Wallpaper source", "all", new String[] {"all", "builtin", "photos", "wiki", "nasa"},
-                new String[] {"All", "Built-in", "My photos", "Wikimedia daily", "NASA daily"}),
+        new Setting("bg_source", "Wallpaper source", "all", new String[] {"all", "builtin", "ukraine", "photos", "wiki", "nasa"},
+                new String[] {"All", "Built-in", "Ukraine", "My photos", "Wikimedia daily", "NASA daily"}),
         new Setting("slide", "Slideshow", "0", SLIDE_VALUES, new String[] {"Off", "1 min", "5 min", "15 min", "1 hour"}),
     };
     static final Setting[] NIGHT_SETTINGS = {

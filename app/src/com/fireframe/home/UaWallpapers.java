@@ -44,6 +44,12 @@ final class UaWallpapers {
         DE.put("Ukraine", "Ukraine");
     }
 
+    // The width of a choice in the setup guide, which shows them in a row from x 140 on a 1920 wide screen, 24 apart.
+    // 360 as in FireFrame, narrower when more would run off the screen: the wallpaper step has five with Ukraine.
+    static int tileWidth(int tiles) {
+        return Math.min(360, (1920 - 2 * 140 - 24 * (tiles - 1)) / tiles);
+    }
+
     static List<String> keys() {
         List<String> keys = new ArrayList<>();
         for (String[] p : PHOTOS) keys.add(PREFIX + p[0]);

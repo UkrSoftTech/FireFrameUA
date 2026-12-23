@@ -34,7 +34,14 @@ final class UaWallpaperTests {
         check("no other file in wallpapers-ua", files != null && files.length == 10);
         check("an unknown key has no caption",
                 UaWallpapers.caption("ua:nothing", false) == null && UaWallpapers.caption("aurora", true) == null);
-        check("German name of the source", "Ukraine".equals(UaWallpapers.DE.get("Ukraine")));
+        // The setup guide's choices are a row of tiles from x 140 on a 1920 wide screen, 24 apart.
+        check("up to four choices keep their size", UaWallpapers.tileWidth(2) == 360 && UaWallpapers.tileWidth(4) == 360);
+        for (int n = 1; n <= 6; n++) {
+            int w = UaWallpapers.tileWidth(n);
+            check(n + " choices fit on the screen", 140 + n * w + (n - 1) * 24 <= 1920 - 140);
+        }
+        check("five choices stay wide enough for their names", UaWallpapers.tileWidth(5) >= 300);
+        check("German name of the source","Ukraine".equals(UaWallpapers.DE.get("Ukraine")));
         check("Ukrainian name of the source", "Україна".equals(Uk.TEXTS.get("Ukraine")));
     }
 }

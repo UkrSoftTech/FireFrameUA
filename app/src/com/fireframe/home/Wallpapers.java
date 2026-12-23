@@ -118,6 +118,7 @@ final class Wallpapers {
                 for (File p : photos) c.add(PHOTO + p.getName());
             }
         }
+        if (src.equals("all") || src.equals(UaWallpapers.SOURCE)) c.addAll(UaWallpapers.keys()); // Ukrainian wallpapers
         if (src.equals("all") || src.equals("builtin")) for (String[] w : WALLPAPERS) c.add(w[0]);
         for (String d : new String[] {"wiki", "nasa"}) { // the one chosen, or in "all" any that has been fetched
             if ((src.equals(d) || src.equals("all")) && Daily.usable(s.ctx, d)) c.add(DAILY + d);
@@ -155,6 +156,7 @@ final class Wallpapers {
         showWallpaper(next);
         String credit = L.t("Your photo");
         for (String[] w : WALLPAPERS) if (w[0].equals(next)) credit = w[1];
+        if (next.startsWith(UaWallpapers.PREFIX)) credit = UaWallpapers.caption(next, L.ukrainian()); // Ukrainian wallpapers
         if (next.startsWith(DAILY)) credit = s.prefs.getString("daily_credit_" + next.substring(DAILY.length()), next);
         s.showCaption(credit);
     }
@@ -260,6 +262,7 @@ final class Wallpapers {
     }
 
     InputStream open(String key) throws Exception {
+        if (key.startsWith(UaWallpapers.PREFIX)) return s.ctx.getAssets().open(UaWallpapers.asset(key)); // Ukrainian wallpapers
         if (key.startsWith(DAILY)) return new FileInputStream(Daily.file(s.ctx, key.substring(DAILY.length())));
         if (key.startsWith(PHOTO)) return new FileInputStream(new File(photosDir(), new File(key.substring(PHOTO.length())).getName()));
         return key.equals(CUSTOM) ? new FileInputStream(customWallpaper()) : s.ctx.getAssets().open("wallpapers/" + key + ".jpg");

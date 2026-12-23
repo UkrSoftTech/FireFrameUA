@@ -82,6 +82,21 @@ if sed -n '/int MORE_EVENTS = /,/;/p' app/src/com/fireframe/home/AmazonSettings.
   problem "AmazonSettings.java would switch off the messages that the payment hint needs, once Amazon's settings close."
 fi
 
+# The Ukrainian wallpapers are called from FireFrame's own files too.
+wallpapers() {
+  [ "$(grep -cF "$2" "app/src/com/fireframe/home/$1")" -eq 1 ] \
+    || problem "$1 should have this line once, for the Ukrainian wallpapers: $2. See docs/CONTRIBUTING.md."
+}
+wallpapers Wallpapers.java 'if (src.equals("all") || src.equals(UaWallpapers.SOURCE)) c.addAll(UaWallpapers.keys());'
+wallpapers Wallpapers.java 'if (next.startsWith(UaWallpapers.PREFIX)) credit = UaWallpapers.caption(next, L.ukrainian());'
+wallpapers Wallpapers.java 'if (key.startsWith(UaWallpapers.PREFIX)) return s.ctx.getAssets().open(UaWallpapers.asset(key));'
+wallpapers L.java 'DE.putAll(UaWallpapers.DE);'
+wallpapers Welcome.java 'new LinearLayout.LayoutParams(s.px(UaWallpapers.tileWidth(st.values.length)), s.px(100));'
+for file in SettingsPages.java Welcome.java; do
+  wallpapers "$file" '"builtin", "ukraine"'
+  wallpapers "$file" '"Built-in", "Ukraine"'
+done
+
 if [ -n "$TAG" ]; then
   [ "$TAG" = "v$name" ] || problem "The tag $TAG doesn't fit version $name."
   # Android and firetv go by the code, so a release with an old one would never reach a stick.
