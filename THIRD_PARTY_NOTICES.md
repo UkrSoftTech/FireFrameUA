@@ -33,7 +33,7 @@ Ukrainian wallpapers:
 | vukhatyi-kamin.jpg | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Рододендронний_світанок_на_Вухатому_Камені.jpg) | Misha Reme | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | dniester-hills.jpg | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Пагорби_над_Дністром._Панорама.jpg) | Serhii Zysko | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | kamianets.jpg | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:68-104-9007_Kamianets-Podilskyi_Fortress_RB_18_2.jpg) | Rbrechko | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| khotyn.jpg | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Khotin_fortress_-_view_from_hill.jpg) | Курля Сергій | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| khotyn.jpg | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Khotyn_Fortress_RB.jpg) | Rbrechko | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | kyiv-night.jpg | [Unsplash](https://unsplash.com/photos/6J9rVhQhPSY) | Maksym Diachenko | [Unsplash License](https://unsplash.com/license) |
 | lviv-bernardine.jpg | [Unsplash](https://unsplash.com/photos/RwXu0WsZBVo) | Dima Pima | [Unsplash License](https://unsplash.com/license) |
 

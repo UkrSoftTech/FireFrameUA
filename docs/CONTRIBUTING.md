@@ -185,7 +185,7 @@ On 2026-12-23, on the same TV, the Ukrainian wallpapers in a test build, on a fr
 - The setup guide's Background step showed all five choices on one line, *Фото дня Wikimedia* too, and the remote reached each. Choosing Україна opened the home screen on Synevyr.
 - The picture button went through the ten photos and back to the first, with no NASA photo, each with its caption in Ukrainian. With FireFrame in English, the captions were in English.
 - In All, the ten Ukrainian photos came first, then the NASA photos.
-- In the Khotyn photo, the fortress stands low and is mostly behind the dock.
+- In the first Khotyn photo, the fortress stood low and was mostly behind the dock. Another photo of it, with the fortress in the upper half, took its place.
 
 Not checked yet:
 - The payment hint: *Install TV Bro* without Downloader on the TV. Paying with a new card in TV Bro, and playing a bought film there.
