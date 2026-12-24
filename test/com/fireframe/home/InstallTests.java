@@ -19,6 +19,7 @@ final class InstallTests {
         bundles();
         queue();
         texts();
+        ways();
     }
 
     // ---- APKMirror's download page ----
@@ -135,6 +136,17 @@ final class InstallTests {
                 ApkPage.NO_DOWNLOAD, InstallWays.AURORA_FIRST}) {
             Tests.translated(text, "InstallTests.java");
         }
+    }
+
+    // ---- The App installs setting ----
+
+    static void ways() {
+        check("an unknown way is Auto", InstallWays.way(null).equals("auto") && InstallWays.way("").equals("auto") && InstallWays.way("nonsense").equals("auto"));
+        check("a known way stays", InstallWays.way("aurora").equals("aurora") && InstallWays.way("downloader").equals("downloader"));
+        check("every way has a label", InstallWays.VALUES.length == InstallWays.SHOWN.length && InstallWays.VALUES[0].equals(InstallWays.DEF));
+        for (String label : InstallWays.SHOWN) Tests.translated(label, "InstallWays.java");
+        check("Aurora's file is pinned", InstallWays.AURORA_SHA256.matches("[0-9a-f]{64}") && InstallWays.AURORA_APK.startsWith("https://")
+                && InstallWays.aurora().direct() && InstallWays.aurora().pkg.equals(InstallWays.AURORA_PKG));
     }
 
     static boolean fails(String html) {

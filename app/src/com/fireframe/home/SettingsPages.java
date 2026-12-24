@@ -97,6 +97,7 @@ final class SettingsPages {
         new Setting("update_check", "Automatic update check", "daily", new String[] {"daily", "off"}, OFF_ON_SHOWN_REV),
         new Setting("update_install", "Install update", "", null, null), // shown only while a newer release is known (openSettingsPage)
         new Setting("app_updates", "Apps", "", null, null), // App updates
+        new Setting("app_installs", "App installs", "auto", InstallWays.VALUES, InstallWays.SHOWN), // One-step installs
     };
     static final Setting[] SETTINGS = {
         new Setting("lang", "Language", "auto", new String[] {"auto", "en", "de", "uk"}, new String[] {"Auto", "English", "Deutsch", "Українська"}),

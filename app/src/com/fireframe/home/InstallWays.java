@@ -8,9 +8,28 @@ import java.util.List;
 final class InstallWays {
     private InstallWays() {}
 
-    // Aurora Store, from its developers' own release (not F-Droid's build, which is signed with another key).
-    static final String AURORA_PKG = "com.aurora.store";
+    // The setting Settings > Updates > App installs: how a chosen update, or the setup guide's apps, get installed.
+    // auto: FireFrame's own screen, with Downloader when that fails. builtin: the screen only. downloader: the page
+    // in Downloader, as before. aurora: the app's page in Aurora Store.
+    static final String KEY = "app_installs", DEF = "auto";
+    static final String[] VALUES = {"auto", "builtin", "downloader", "aurora"};
+    static final String[] SHOWN = {"Auto", "Built-in only", "Downloader", "Aurora Store"};
+
+    static String way(String stored) {
+        for (String v : VALUES) if (v.equals(stored)) return v;
+        return DEF;
+    }
+
+    // Aurora Store, from its developers' own release (not F-Droid's build, which is signed with another key), checked
+    // against the hash of the file as it was on 2026-12-24.
+    static final String AURORA_PKG = "com.aurora.store", AURORA_VERSION = "4.8.6";
+    static final String AURORA_APK = "https://auroraoss.com/downloads/AuroraStore/Release/AuroraStore-4.8.6.apk";
+    static final String AURORA_SHA256 = "2d8af441c4c6ba638bd549c281dc8bea04bd8ae8389c916bfb11a92fb7e75045";
     static final String AURORA_FIRST = "FireFrame installs apps through Aurora Store, so it comes first.";
+
+    static Entry aurora() {
+        return new Entry(AURORA_PKG, "Aurora Store", AURORA_VERSION, AURORA_APK, 0, false, AURORA_SHA256);
+    }
 
     // An app to install. page is the variant's page on APKMirror, null while it isn't known yet (a fresh app, looked
     // up first), or the https address of a file of its own (Aurora Store, TV Bro), whose SHA-256 is fixed in sha256.

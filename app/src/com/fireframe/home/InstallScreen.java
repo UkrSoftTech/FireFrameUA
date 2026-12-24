@@ -35,6 +35,7 @@ final class InstallScreen implements AppInstaller.Answer {
     static final String CHECKING = "Checking the file…", INSTALLED = "Installed", USE_DOWNLOADER = "Use Downloader";
     static final String MISSING = "APKMirror doesn't have it.", OFFLINE = "Couldn't reach APKMirror.";
     static final String NOT_EXPECTED = "The file isn't the one FireFrame expects.";
+    static final String IN_DOWNLOADER = "Open in Downloader", IN_AURORA = "Open in Aurora Store";
     static final long NEXT_AFTER = 1500;
 
     private static InstallScreen open; // the one on screen, or null: one at a time
@@ -43,7 +44,8 @@ final class InstallScreen implements AppInstaller.Answer {
     final Context c;
     final List<InstallWays.Entry> queue;
     final String[] trouble; // why an app can't be installed, found while looking it up
-    final boolean fallback;
+    final String way;        // InstallWays: auto, builtin, downloader or aurora
+    final boolean fallback;  // Downloader when FireFrame's own way fails: not with "Built-in only"
     final Handler main = new Handler(Looper.getMainLooper());
     final File dir;
     FrameLayout layer;
@@ -51,27 +53,28 @@ final class InstallScreen implements AppInstaller.Answer {
     FrameLayout button;
     Runnable action; // what the button does now; null while it waits
     int at = -1;
-    boolean closed;
+    boolean closed, handedOver;
     Thread worker;
     Messenger service;
     ServiceConnection connection;
     ApkPage.Facts facts;
     String installedCert;
 
-    // fallback false: "Built-in only", which says why it failed but doesn't offer Downloader.
-    static void open(HomeScreen s, List<InstallWays.Entry> queue, boolean fallback) {
+    // way is the setting App installs (InstallWays.way).
+    static void open(HomeScreen s, List<InstallWays.Entry> queue, String way) {
         if (queue.isEmpty()) return;
         if (open != null && !open.closed) return;
-        open = new InstallScreen(s, queue, fallback);
+        open = new InstallScreen(s, queue, way);
         open.start();
     }
 
-    private InstallScreen(HomeScreen s, List<InstallWays.Entry> queue, boolean fallback) {
+    private InstallScreen(HomeScreen s, List<InstallWays.Entry> queue, String way) {
         this.s = s;
         this.c = s.ctx.getApplicationContext();
         this.queue = new ArrayList<>(queue);
         this.trouble = new String[queue.size()];
-        this.fallback = fallback;
+        this.way = way;
+        this.fallback = !"builtin".equals(way);
         this.dir = new File(c.getCacheDir(), "installs");
     }
 
@@ -119,6 +122,7 @@ final class InstallScreen implements AppInstaller.Answer {
     // ---- Looking up fresh apps on APKMirror ----
 
     private boolean needsLookup() {
+        if ("aurora".equals(way)) return false; // Aurora Store finds the app itself
         for (InstallWays.Entry e : queue) if (e.page == null) return true;
         return false;
     }
@@ -177,10 +181,20 @@ final class InstallScreen implements AppInstaller.Answer {
         }
         if (e.direct()) {
             line.setText(e.version + "  ·  " + L.t("from its developers"));
-            ready(this::downloadDirect);
+            if ("downloader".equals(way)) button(L.t(IN_DOWNLOADER), () -> handOver(() -> openDirect(e)));
+            else ready(this::downloadDirect);
+            return;
+        }
+        if ("aurora".equals(way)) {
+            line.setText("Aurora Store");
+            button(L.t(IN_AURORA), () -> handOver(() -> AppInstalls.openInAurora(s.ctx, e.pkg)));
             return;
         }
         line.setText(versions(e) + "  ·  " + L.t("from APKMirror"));
+        if ("downloader".equals(way)) {
+            button(L.t(IN_DOWNLOADER), () -> handOver(() -> openInDownloader(e)));
+            return;
+        }
         wait(L.t(PREPARING));
         connect(() -> send(ApkPageService.LOAD, e.page));
     }
@@ -224,17 +238,29 @@ final class InstallScreen implements AppInstaller.Answer {
         status.setText(why);
         final InstallWays.Entry e = entry();
         if (offerDownloader && fallback) {
-            button(L.t(USE_DOWNLOADER), () -> {
-                if (e.direct()) {
-                    if (Downloader.ready(s.ctx)) Downloader.open(s.ctx, e.page);
-                } else {
-                    AppUpdates.downloader(s, e.pkg, new ApkMirror.Update(e.version, e.code, e.page, e.bundle), null);
-                }
-                show(at + 1);
-            });
+            button(L.t(USE_DOWNLOADER), () -> handOver(() -> { if (e.direct()) openDirect(e); else openInDownloader(e); }));
         } else {
             button(L.t(last() ? "Finish" : "Next"), () -> show(at + 1));
         }
+    }
+
+    // ---- Another app takes over ----
+
+    // The owner goes to Downloader or Aurora Store. The apps after this one wait in AppInstalls, and the screen comes
+    // back with them when the home screen shows again.
+    private void handOver(Runnable open) {
+        AppInstalls.keep(c, new ArrayList<>(queue.subList(at + 1, queue.size())));
+        handedOver = true;
+        s.closeLayer();
+        open.run();
+    }
+
+    private void openInDownloader(InstallWays.Entry e) {
+        AppUpdates.downloader(s, e.pkg, new ApkMirror.Update(e.version, e.code, e.page, e.bundle), null);
+    }
+
+    private void openDirect(InstallWays.Entry e) {
+        if (Downloader.ready(s.ctx)) Downloader.open(s.ctx, e.page);
     }
 
     // ---- The hidden page ----
@@ -396,5 +422,6 @@ final class InstallScreen implements AppInstaller.Answer {
         }
         service = null;
         AppInstaller.clean(dir);
+        if (!handedOver) AppInstalls.cancelled(c); // Back or Home: the apps still to come are dropped too
     }
 }
