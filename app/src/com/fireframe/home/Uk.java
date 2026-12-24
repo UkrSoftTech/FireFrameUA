@@ -54,6 +54,7 @@ final class Uk {
             {"Checking the file…", "Перевірка файлу…"},
             {"Installed", "Встановлено"},
             {"Use Downloader", "Через Downloader"},
+            {"Install", "Встановити"},
             {"from APKMirror", "з APKMirror"},
             {"from its developers", "від розробників"},
             {"%s MB", "%s МБ"},
