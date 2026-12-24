@@ -6,8 +6,8 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.widget.Toast;
 
-// The one way to get apps from the web: everything goes through the Downloader app, where the owner sees what is
-// downloaded, and Android asks before it's installed. AppUpdates opens its pages here, and PaymentHint TV Bro's file.
+// The Downloader app, where the owner sees what is downloaded, and Android asks before it's installed: the way when
+// FireFrame's own install screen fails or isn't chosen (AppUpdates.downloader), and PaymentHint's way to TV Bro.
 final class Downloader {
     private Downloader() {}
 

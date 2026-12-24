@@ -19,7 +19,8 @@ This is [UkrSoftTech](https://github.com/UkrSoftTech)'s fork of [FireFrame](http
 
 - **In Ukrainian** on a Ukrainian TV, or when you choose *Українська* under *Settings > Language*.
 - **Amazon's settings in Ukrainian (Beta),** on Fire OS 8. Amazon has no Ukrainian, so FireFrame reads the page and lays a Ukrainian copy over it. See [below](#amazons-settings-in-ukrainian).
-- **Updates of sideloaded apps,** such as MEGOGO and SWEET.TV. FireFrame says when there's a newer version, and opens its download page. No computer needed. See [below](#updates-of-sideloaded-apps).
+- **Updates of sideloaded apps,** such as MEGOGO and SWEET.TV. FireFrame says when there's a newer version, and installs it with one press and Android's OK. No computer needed. See [below](#updates-of-sideloaded-apps).
+- **Ukrainian apps on a fresh stick:** the setup guide's last step offers MEGOGO, Kyivstar TV, SWEET.TV and the TV Bro browser, those that are missing, checked. Uncheck what you don't want and press Next.
 - **Help when a purchase fails in MEGOGO,** which needs Google Play for it. FireFrame says why, and shows a QR code to buy on your phone, or helps you buy on the TV with the TV Bro browser. See [below](#purchases-without-google-play).
 - **Ukrainian apps first:** a new dock starts with MEGOGO, Kyivstar TV, SWEET.TV, YouTube and the Silk browser, as far as they're installed. A dock you've already arranged stays as it is.
 
@@ -48,17 +49,25 @@ For the maintainer: an update of Fire OS can bring new texts, which then show up
 
 The Appstore only updates its own apps. For all others, FireFrame looks for newer versions on [APKMirror](https://www.apkmirror.com) once a day. If there is one that fits your TV, it tells you on the home screen, and **Update to …** shows up in the menu of the gear at the top right.
 
-1. Pick the update. Its page opens in Downloader.
-2. Click the download button on that page.
-3. Downloader can't open most of these files itself. So go to the list of apps, open APKMirror Installer, pick the file there, and choose Install when the TV asks. FireFrame reminds you of this step.
+1. Pick the update. FireFrame's install screen opens, with APKMirror's download page loaded out of sight behind it.
+2. Press **Download**. FireFrame gets the file the page gives, and checks it (below).
+3. Choose **Install** when the TV asks.
 
-- **You need two free apps:** Downloader from the Appstore, and for most apps also [APKMirror Installer](https://www.apkmirror.com/apk/apkmirror/apkmirror-installer-official/). If one is missing when you pick an update that needs it, FireFrame says so and opens its page.
+- **Checked before it's installed:** the file must have the SHA-256 that APKMirror's page lists, be the package and version offered, and be signed like the installed app. Android itself refuses an update signed by someone else, too.
+- **If anything fails,** the screen says why and offers **Use Downloader**: the old way, below.
+- **How apps are installed** is up to you, under *Settings > Updates > App installs*:
+
+  | Choice | What happens |
+  | --- | --- |
+  | Auto (default) | FireFrame's install screen, and Downloader if that fails |
+  | Built-in only | The install screen without Downloader: it only says why it failed |
+  | Downloader | The old way: the page opens in Downloader (below) |
+  | Aurora Store | The app's page in [Aurora Store](https://auroraoss.com), an open-source client of Google Play. If it's missing, FireFrame first installs version 4.8.6 from its developers, checked against a fixed hash. Signing in to Aurora (anonymously, or with your own Google account) is up to you |
+
+- **The old way, with Downloader:** the update's page opens in Downloader. Click the download button there. Downloader can't open most of these files itself, so go to the list of apps, open APKMirror Installer, pick the file there, and choose Install when the TV asks. FireFrame reminds you of this step. You need Downloader from the Appstore, and for most apps also [APKMirror Installer](https://www.apkmirror.com/apk/apkmirror/apkmirror-installer-official/); if one is missing, FireFrame says so and opens its page. Choose *Done* in Downloader after it has installed something: if its window about the file stays open, it can download the next file twice and ask you twice. *Files > Delete All Files* in Downloader removes old downloads.
 - **All apps at a glance:** *Settings > Updates > Apps* lists the sideloaded apps that APKMirror has, and checks right away if you ask for it.
-- **Not every app is on APKMirror,** and some are old there. For Kyivstar TV, it had nothing newer than 1.14.3 in December 2026.
-- **It's safe to use:** Android refuses an update that isn't signed by the app's own developer.
-- **What APKMirror sees:** the package names of your sideloaded apps and the TV's IP address, in addition to the requests listed under [Settings](#settings). To stop that, switch off *Settings > Updates > Automatic update check*. FireFrame then doesn't look for its own updates either.
-- **Choose *Done* in Downloader** after it has installed something. If its window about the file stays open, it can download the next file twice and ask you twice. The second time, just cancel.
-- **Old downloads take up space.** *Files > Delete All Files* in Downloader removes them.
+- **Not every app is on APKMirror,** and some are old there. For Kyivstar TV, it had nothing newer than 1.14.3 in December 2026. Test releases are offered too: Kodi 23.0-ALPHA1 was, in December 2026.
+- **What APKMirror sees:** the package names of your sideloaded apps and the TV's IP address, in addition to the requests listed under [Settings](#settings), and the download page and file of each update you choose, as a browser would load them. To stop the daily check, switch off *Settings > Updates > Automatic update check*. FireFrame then doesn't look for its own updates either.
 
 ### Purchases without Google Play
 
@@ -314,7 +323,7 @@ Settings at the top right, then **FireFrame settings**. Press OK on a row to go 
 | Dock and apps > Hidden apps | The number of apps hidden from FireFrame (see Folders). OK opens them, and OK on one shows it again |
 | Block Amazon home screen | On, Off. On: Amazon's home screen is always covered. Off: FireFrame stays out of the way and Amazon's home screen can be used (the "Amazon home screen" entry in the settings menu works either way). |
 | Fire TV settings in Ukrainian (Beta) | On (default), Off. Only there while FireFrame is in Ukrainian, on Fire OS 8. See [Amazon's settings in Ukrainian](#amazons-settings-in-ukrainian) |
-| Updates > | Check for updates (checks right away; the row shows the result). Automatic update check (On = once a day, Off = never). Install update (appears when a newer release is known; Android asks for one OK on the TV) |
+| Updates > | Check for updates (checks right away; the row shows the result). Automatic update check (On = once a day, Off = never). Install update (appears when a newer release is known; Android asks for one OK on the TV). Apps (the sideloaded apps and their updates). App installs (Auto, Built-in only, Downloader, Aurora Store; see [Updates of sideloaded apps](#updates-of-sideloaded-apps)) |
 | Quick menu (Beta) | Off, On. On: a long press on Home shows FireFrame's own menu instead of Amazon's (see below). Off by default |
 | Setup guide | Opens the setup guide again (see Guided setup) |
 
