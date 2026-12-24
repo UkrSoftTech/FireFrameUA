@@ -81,13 +81,16 @@ final class AppInstalls {
         notes(c).edit().remove("queue").apply();
     }
 
-    // When the home screen shows: the screen comes back with the apps that are still to come.
-    static void resume(HomeScreen s) {
-        if (!(s.ctx instanceof Activity) || !s.layers.isEmpty()) return;
-        String kept = notes(s.ctx).getString("queue", null);
-        if (kept == null) return;
-        cancelled(s.ctx);
-        List<InstallWays.Entry> rest = InstallWays.decode(kept);
-        if (!rest.isEmpty()) InstallScreen.open(s, rest, way(s));
+    // When the home screen shows: the screen comes back with the apps that are still to come. After the home screen
+    // has closed its layers, which it does on the way back from another app.
+    static void resume(final HomeScreen s) {
+        if (!(s.ctx instanceof Activity) || notes(s.ctx).getString("queue", null) == null) return;
+        s.post(() -> {
+            String kept = notes(s.ctx).getString("queue", null);
+            if (kept == null || !s.layers.isEmpty()) return;
+            cancelled(s.ctx);
+            List<InstallWays.Entry> rest = InstallWays.decode(kept);
+            if (!rest.isEmpty()) InstallScreen.open(s, rest, way(s));
+        });
     }
 }
