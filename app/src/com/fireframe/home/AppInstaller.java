@@ -41,8 +41,8 @@ public class AppInstaller extends BroadcastReceiver {
 
     interface Progress { void at(long done, long total); }
 
-    // Called on the main thread. failed gets the text to show, already translated.
-    interface Answer { void prompt(); void installed(); void failed(String text); }
+    // Called on the main thread. failed gets the text to show, already translated. declined: Cancel in Android's prompt.
+    interface Answer { void prompt(); void installed(); void declined(); void failed(String text); }
 
     // A reason to stop that the screen shows: its message is one of the English texts above.
     static final class Refused extends IOException {
@@ -217,6 +217,8 @@ public class AppInstaller extends BroadcastReceiver {
         if (a == null) return;
         if (status == PackageInstaller.STATUS_SUCCESS) {
             a.installed();
+        } else if (status == PackageInstaller.STATUS_FAILURE_ABORTED) {
+            a.declined();
         } else {
             String m = i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
             a.failed(String.format(L.t(NOT_INSTALLED), m == null ? String.valueOf(status) : m));

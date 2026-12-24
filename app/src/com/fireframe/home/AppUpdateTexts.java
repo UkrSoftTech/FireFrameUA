@@ -23,6 +23,7 @@ final class AppUpdateTexts {
         DE.put("Checking the file…", "Datei wird geprüft…");
         DE.put("Installed", "Installiert");
         DE.put("Use Downloader", "Downloader verwenden");
+        DE.put("Install", "Installieren");
         DE.put("from APKMirror", "von APKMirror");
         DE.put("from its developers", "von den Entwicklern");
         DE.put("%s MB", "%s MB");

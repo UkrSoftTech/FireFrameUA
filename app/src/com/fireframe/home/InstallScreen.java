@@ -36,7 +36,7 @@ final class InstallScreen implements AppInstaller.Answer {
     static final String CHECKING = "Checking the file…", INSTALLED = "Installed", USE_DOWNLOADER = "Use Downloader";
     static final String MISSING = "APKMirror doesn't have it.", OFFLINE = "Couldn't reach APKMirror.";
     static final String NOT_EXPECTED = "The file isn't the one FireFrame expects.";
-    static final String IN_DOWNLOADER = "Open in Downloader", IN_AURORA = "Open in Aurora Store";
+    static final String IN_DOWNLOADER = "Open in Downloader", IN_AURORA = "Open in Aurora Store", INSTALL = "Install";
     static final long NEXT_AFTER = 1500;
 
     private static InstallScreen open; // the one on screen, or null: one at a time
@@ -60,6 +60,7 @@ final class InstallScreen implements AppInstaller.Answer {
     Messenger service;
     ServiceConnection connection;
     ApkPage.Facts facts;
+    List<File> apks; // checked and handed to Android: kept for another try after Cancel
     String installedCert;
 
     // way is the setting App installs (InstallWays.way).
@@ -171,6 +172,7 @@ final class InstallScreen implements AppInstaller.Answer {
         withAndroid = false;
         if (at >= queue.size()) { s.closeLayer(); return; }
         facts = null;
+        apks = null;
         AppInstaller.clean(dir);
         InstallWays.Entry e = entry();
         name.setText(e.name);
@@ -368,6 +370,7 @@ final class InstallScreen implements AppInstaller.Answer {
                 main.post(() -> {
                     if (closed || at != which) return;
                     status.setText("");
+                    this.apks = apks;
                     withAndroid = true;
                     AppInstaller.install(c, e.pkg, apks, s.ctx instanceof HomeService, this);
                 });
@@ -408,6 +411,20 @@ final class InstallScreen implements AppInstaller.Answer {
         wait(L.t(INSTALLED));
         final int which = at;
         main.postDelayed(() -> { if (!closed && at == which) show(at + 1); }, NEXT_AFTER);
+    }
+
+    // The owner said no in Android's prompt: nothing failed, and the file is still here for another try.
+    @Override public void declined() {
+        if (closed || apks == null) return;
+        final InstallWays.Entry e = entry();
+        final List<File> files = apks;
+        status.setText("");
+        withAndroid = false;
+        button(L.t(INSTALL), () -> {
+            wait(L.t("Confirm on the TV"));
+            withAndroid = true;
+            AppInstaller.install(c, e.pkg, files, s.ctx instanceof HomeService, this);
+        });
     }
 
     @Override public void failed(String text) {
