@@ -32,7 +32,7 @@ import org.json.JSONArray;
 public class ApkPageService extends Service {
     static final int LOAD = 1, PRESS = 2;                      // asked by the screen
     static final int READY = 10, FILE = 11, FAILED = 12;       // answered
-    static final long READY_TIMEOUT = 45000, FILE_TIMEOUT = 30000, POLL = 1000;
+    static final long READY_TIMEOUT = 45000, FILE_TIMEOUT = 60000, POLL = 1000; // the file starts once the next page has loaded, plus 3 s
     static final String PAGE_FAILED = ApkPage.PAGE_FAILED, NO_DOWNLOAD = ApkPage.NO_DOWNLOAD;
 
     private final Handler main = new Handler(Looper.getMainLooper());
@@ -114,8 +114,15 @@ public class ApkPageService extends Service {
         w.getSettings().setSupportMultipleWindows(false);
         w.layout(0, 0, 1280, 2000); // never shown, but with a size like a browser window's
         w.setWebViewClient(new WebViewClient() {
+            // Also called for the newer form with a WebResourceRequest, whose default comes here.
             @SuppressWarnings("deprecation")
             @Override public boolean shouldOverrideUrlLoading(WebView v, String url) {
+                if (pressed && ApkPage.isFile(url)) {
+                    // The page's script clicks its link to the file. A hidden WebView drops a download that no person
+                    // started, so FireFrame takes the link and downloads it itself, once, as the browser would.
+                    handOver(url, v.getSettings().getUserAgentString(), v.getUrl(), -1);
+                    return true;
+                }
                 return !url.startsWith("https://"); // no intent:// or market:// to other apps
             }
 
@@ -133,19 +140,23 @@ public class ApkPageService extends Service {
             @Override public boolean onJsConfirm(WebView v, String url, String message, JsResult r) { r.cancel(); return true; }
             @Override public boolean onJsPrompt(WebView v, String url, String message, String value, JsPromptResult r) { r.cancel(); return true; }
         });
+        // A page that starts its file without a script's click.
         w.setDownloadListener((url, agent, disposition, mime, length) -> {
-            if (!pressed) return; // a download the owner didn't ask for
-            pressed = false;
-            w.stopLoading();
-            Bundle b = new Bundle();
-            b.putString("url", url);
-            b.putString("agent", agent);
-            b.putString("cookies", CookieManager.getInstance().getCookie(url));
-            b.putString("referer", "https://" + AppUpdates.SITE + facts.button);
-            b.putLong("length", length);
-            answer(FILE, b);
+            if (pressed) handOver(url, agent, "https://" + AppUpdates.SITE + facts.button, length);
         });
         return w;
+    }
+
+    private void handOver(String url, String agent, String referer, long length) {
+        pressed = false;
+        if (web != null) web.stopLoading();
+        Bundle b = new Bundle();
+        b.putString("url", url);
+        b.putString("agent", agent);
+        b.putString("cookies", CookieManager.getInstance().getCookie(url));
+        b.putString("referer", referer);
+        b.putLong("length", length);
+        answer(FILE, b);
     }
 
     private void fail(int now, String reason) {

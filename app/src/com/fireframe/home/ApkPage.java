@@ -39,6 +39,13 @@ final class ApkPage {
     private static final Pattern SHA1 = Pattern.compile("SHA-1:[^0-9a-fA-F]*(?:<[^>]*>[^0-9a-fA-F<]*)*([0-9a-fA-F]{40})");
     private static final String CERT = "certificate fingerprints</h4>", FILE = "file hashes</h4>";
 
+    // The link with which the download page starts the file: its script clicks it a few seconds after loading.
+    static final String FILE_PREFIX = "https://www.apkmirror.com/wp-content/themes/APKMirror/download.php?";
+
+    static boolean isFile(String url) {
+        return url != null && url.startsWith(FILE_PREFIX);
+    }
+
     static Facts read(String html) throws IOException {
         Matcher pkg = PACKAGE.matcher(html), version = VERSION.matcher(html), button = BUTTON.matcher(html);
         int file = html.indexOf(FILE), cert = html.indexOf(CERT);

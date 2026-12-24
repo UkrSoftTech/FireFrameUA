@@ -52,6 +52,11 @@ final class InstallTests {
         check("a button with ..: refused", fails(page.replace("/download/?key=", "/../download/?key=")));
         check("no certificate: read, but null", ApkPage.read(page.replace("APK certificate fingerprints", "x")).certSha1 == null);
         check("a block page: refused", fails("<html><title>Just a moment...</title></html>"));
+        check("the page's file link is caught", ApkPage.isFile("https://www.apkmirror.com/wp-content/themes/APKMirror/download.php?id=6365174&key=d955&forcebaseapk=true"));
+        check("other links aren't", !ApkPage.isFile("https://www.apkmirror.com/apk/kyivstar/x/download/?key=1")
+                && !ApkPage.isFile("http://www.apkmirror.com/wp-content/themes/APKMirror/download.php?id=1")
+                && !ApkPage.isFile("https://elsewhere.example/wp-content/themes/APKMirror/download.php?id=1")
+                && !ApkPage.isFile("https://www.apkmirror.com.example/wp-content/themes/APKMirror/download.php?id=1"));
     }
 
     // ---- The checks ----
