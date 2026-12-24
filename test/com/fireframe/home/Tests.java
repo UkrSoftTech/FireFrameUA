@@ -286,6 +286,7 @@ public class Tests {
         AppUpdateTests.run(); // App updates
         PaymentHintTests.run(); // Payment hint
         UaWallpaperTests.run(); // Ukrainian wallpapers
+        InstallTests.run(); // One-step installs
 
         if (failed > 0) { System.out.println(failed + " failed"); System.exit(1); }
         System.out.println("All checks passed");
