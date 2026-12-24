@@ -97,6 +97,15 @@ for file in SettingsPages.java Welcome.java; do
   wallpapers "$file" '"Built-in", "Ukraine"'
 done
 
+# One-step installs: the setting in FireFrame's settings, and the parts in the manifest.
+installs() {
+  [ "$(grep -cF "$2" "$1")" -eq 1 ] \
+    || problem "$1 should have this line once, for one-step installs: $2. See docs/CONTRIBUTING.md."
+}
+installs app/src/com/fireframe/home/SettingsPages.java 'new Setting("app_installs", "App installs", "auto", InstallWays.VALUES, InstallWays.SHOWN),'
+installs "$MANIFEST" '<service android:name="com.fireframe.home.ApkPageService" android:process=":web" android:exported="false" />'
+installs "$MANIFEST" '<receiver android:name="com.fireframe.home.AppInstaller" android:exported="false" />'
+
 if [ -n "$TAG" ]; then
   [ "$TAG" = "v$name" ] || problem "The tag $TAG doesn't fit version $name."
   # Android and firetv go by the code, so a release with an old one would never reach a stick.

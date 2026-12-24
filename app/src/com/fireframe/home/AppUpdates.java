@@ -24,7 +24,6 @@ import java.lang.ref.WeakReference;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -67,6 +66,7 @@ final class AppUpdates {
         front = new WeakReference<>(s);
         if (s.settings.settingsRefresh != null) s.settings.settingsRefresh.run(); // back from an installation
         boolean reminded = remind(s);
+        AppInstalls.resume(s); // apps of the setup guide that wait while the owner was in Downloader or Aurora Store
         if ("off".equals(s.prefs.getString("update_check", "daily"))) return;
         if (s.prefs.getString("welcome", "").isEmpty()) return; // the setup guide comes first, and says what is sent
         if (!reminded) tell(s);
@@ -176,7 +176,7 @@ final class AppUpdates {
             downloader(s, a.pkg, null, checks.page(a));
             return;
         }
-        InstallScreen.open(s, Collections.singletonList(new InstallWays.Entry(a.pkg, a.name, u.version, u.page, u.code, u.bundle, "")), true);
+        AppInstalls.update(s, new InstallWays.Entry(a.pkg, a.name, u.version, u.page, u.code, u.bundle, ""));
     }
 
     // The way it worked before FireFrame installed apps itself, and still does when that fails: the page in

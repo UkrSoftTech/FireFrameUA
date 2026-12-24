@@ -39,6 +39,12 @@ final class AppUpdateTexts {
         DE.put("FireFrame can't check who signed the app.", "FireFrame kann nicht prüfen, wer die App signiert hat.");
         DE.put("Android can't read this bundle.", "Android kann dieses Paket nicht lesen.");
         DE.put("Android didn't install it: %s", "Android hat es nicht installiert: %s");
+        DE.put("App installs", "App-Installation");
+        DE.put("Built-in only", "Nur eingebaut");
+        DE.put("Downloader", "Downloader");
+        DE.put("Aurora Store", "Aurora Store");
+        DE.put("Open in Downloader", "In Downloader öffnen");
+        DE.put("Open in Aurora Store", "In Aurora Store öffnen");
         DE.put("FireFrame installs apps through Aurora Store, so it comes first.", "FireFrame installiert Apps über Aurora Store, deshalb kommt es zuerst.");
     }
 }
