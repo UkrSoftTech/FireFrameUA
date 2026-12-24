@@ -60,13 +60,20 @@ The pages in [test/amazon](../test/amazon) were recorded on a TV, and the checks
 
 ## App updates
 
-FireFrame looks for updates of apps that didn't come from the Appstore, and opens their page on APKMirror.
+FireFrame looks for updates of apps that didn't come from the Appstore, and installs them from a screen of its own, with APKMirror's download page loaded out of sight. *Settings > Updates > App installs* can choose Downloader or Aurora Store instead.
 
 | File in `app/src/com/fireframe/home` | What it does |
 | --- | --- |
 | `ApkMirror.java` | Finds an app's page on APKMirror, and its newest version that fits the TV |
 | `AppCheck.java` | Decides which apps to check, what to remember and what to offer |
-| `AppUpdates.java` | Asks once a day, shows the result, and opens the page in Downloader. Needs Android and FireFrame's own code, so `test.sh` doesn't cover it |
+| `AppUpdates.java` | Asks once a day, shows the result, and hands a chosen update to `AppInstalls`. `downloader` is the old way with Downloader. Needs Android and FireFrame's own code, so `test.sh` doesn't cover it |
+| `ApkPage.java` | Reads a variant's download page: package, version code, size, the file's SHA-256, the signer's SHA-1, the Download button, and the link with which the page starts the file |
+| `ApkChecks.java` | Decides whether a downloaded file may be installed, and which APKs of a bundle (`.apkm`) suit the TV |
+| `ApkPageService.java` | Loads the download page in a WebView, in a process of its own (`:web`), and follows its button for the owner. Android |
+| `AppInstaller.java` | Downloads the file, reads its package and signer, and installs it in one Android session. Android |
+| `InstallScreen.java` | The screen: one app after another, with *Download*, and *Use Downloader* when something fails. Android |
+| `InstallWays.java` | The setting *App installs*, the apps waiting to be installed, and Aurora Store's pinned release |
+| `AppInstalls.java` | Sends an app the way the setting says, and brings the screen back with the apps still to come. Android |
 | `Downloader.java` | Opens a page or a file in the Downloader app, or Downloader's page in the Appstore if it's missing. Needs Android too |
 | `AppUpdateTexts.java` | The German texts. The Ukrainian ones are in `Uk.java` |
 
@@ -81,13 +88,29 @@ The original doesn't have this. So that its next version is easy to take over, i
 | `SettingsPages.java` | first line of a row's click listener, in `openSettingsPage` | `if (AppUpdates.owns(st.key)) { AppUpdates.open(s, v); return; }` |
 | `L.java` | after `for (String[] e : m) DE.put(e[0], e[1]);` | `DE.putAll(AppUpdateTexts.DE);` |
 
+One-step installs add three more lines, each marked `// One-step installs`:
+
+| File | Place | Line |
+| --- | --- | --- |
+| `SettingsPages.java` | end of `UPDATE_SETTINGS`, after the line of `app_updates` | `new Setting("app_installs", "App installs", "auto", InstallWays.VALUES, InstallWays.SHOWN),` |
+| `AndroidManifest.xml` | after the receiver of `Updater` | `<service android:name="com.fireframe.home.ApkPageService" android:process=":web" android:exported="false" />` |
+| `AndroidManifest.xml` | after that | `<receiver android:name="com.fireframe.home.AppInstaller" android:exported="false" />` |
+
 `check-fork.sh` names every line that is missing. It also checks two settings of FireFrame that `AppUpdates.java` reads, and that the setup guide doesn't promise again that nothing leaves the TV.
 
-The rules of APKMirror allow reading its pages, 3 seconds apart, but not downloading. So FireFrame only opens the page. Keep it that way: no faster requests, no other user agent, and nothing to get around a refusal. The pages in [test/apkmirror](../test/apkmirror) were recorded there, and the checks go through them.
+APKMirror's robots.txt allows reading its pages, 3 seconds apart, and keeps crawlers away from its download script. So FireFrame reads pages like a crawler only for the daily check, with the user agent `FireFrame`, and downloads only when the owner presses *Download*, the way a browser would:
+- one page load per app on the screen, one download per press, in one connection, nothing fetched before the press, and no retries by itself;
+- the WebView's own user agent and cookies, for the page and for the file;
+- the download page's script clicks its own link to the file after 3 seconds, which a WebView that nobody sees drops. FireFrame takes that link (`ApkPage.isFile`) and downloads it once itself;
+- nothing that answers a check, a puzzle, a block page or a dialog. The time runs out, and the screen offers Downloader.
+
+A file is installed only if its SHA-256 is the one on the page, its package and version code are the ones offered, and its signer is the installed app's. For an app that isn't installed yet, the signer must be the one on the page; if Android doesn't say who signed it, FireFrame refuses. Keep these rules. The pages in [test/apkmirror](../test/apkmirror) were recorded there, and the checks go through them.
 
 ## Installing apps
 
-Apps from the web all go through `Downloader.java`: the pages of the app updates, and TV Bro's file for the payment hint. Only FireFrame's own updates don't. They are part of the original, in `Updater.java`. Use `Downloader.java` for anything new too, so that installing always looks the same.
+Apps from the web go through the install screen (`InstallScreen.java`), the way *Settings > Updates > App installs* says: updates, the setup guide's apps, and Aurora Store. Files that don't come from APKMirror have their version and SHA-256 fixed in the code: Aurora Store 4.8.6 in `InstallWays.java`, TV Bro 3.2.0 in `UaApps.java`. Raising one means raising its hash too. TV Bro's file for the payment hint still opens in Downloader (`Downloader.java`), and so does everything when the screen fails or the owner chose Downloader. FireFrame's own updates are part of the original, in `Updater.java`.
+
+Coming back from Android's prompt closes FireFrame's layers (`HomeScreen.onShown` treats it like Home). So the install screen keeps the apps still to come in `AppInstalls`, and opens again with them once the home screen has closed its layers. The same happens after Downloader or Aurora Store.
 
 What Downloader 2.0.4 does with a link, as tried on a 4K Plus on 2026-12-22:
 - The same link a second time only brings Downloader back as it was left: with the window about the last file, or empty after *Done*. So FireFrame starts it afresh each time (`FLAG_ACTIVITY_CLEAR_TASK`).
@@ -153,6 +176,25 @@ The original doesn't have this. Its files have these lines, each marked `// Ukra
 
 **Where photos can come from:** Wikimedia Commons, under CC BY, CC BY-SA or public domain, and Unsplash, downloaded by hand under the Unsplash License. Their rules were read on 2026-12-23. The Unsplash API forbids wallpaper apps. Pexels forbids wallpaper apps and passing its photos on through wallpaper platforms. Pixabay forbids handing its pictures out unchanged. WallpaperCave and Magnific (formerly Freepik) forbid use in apps at all.
 
+## Ukrainian apps in the setup guide
+
+On a stick that lacks MEGOGO, Kyivstar TV, SWEET.TV or TV Bro, the setup guide ends with a checklist of them. *Next* installs the checked ones through the install screen.
+
+| File | What it does |
+| --- | --- |
+| `UaApps.java` | The four apps, which are missing, which to install, and TV Bro's pinned file |
+| `UaAppsStep.java` | The step itself, drawn into the guide |
+| `test/com/fireframe/home/UaAppsTests.java` | Checks the list against the dock in `check-fork.sh`, and what *Next* installs |
+
+`Welcome.java` has these lines, each marked `// Ukrainian apps`. `STEPS` stays as it is:
+
+| Place | Line |
+| --- | --- |
+| `show`, right after `content.removeAllViews();` | `if (UaAppsStep.show(this)) return;` |
+| `show`, the count | `count.setText((index + 1) + " / " + (STEPS.length + UaAppsStep.extra(this)));` |
+| `show`, the label of a choice | `label.setText(L.t(UaAppsStep.label(this, value, st.labels[i])));` |
+| first line of `choose` | `if (UaAppsStep.next(this, value)) return;` |
+
 ## Checked on a real TV
 
 On 2026-12-21, on a Fire TV Stick 4K Plus with Fire OS 8.1.8.6:
@@ -187,7 +229,15 @@ On 2026-12-23, on the same TV, the Ukrainian wallpapers in a test build, on a fr
 - In All, the ten Ukrainian photos came first, then the NASA photos.
 - In the first Khotyn photo, the fortress stood low and was mostly behind the dock. Another photo of it, with the fortress in the upper half, took its place.
 
+On 2026-12-24, on the same TV, one-step installs in a test build:
+- Kodi 21.2 from kodi.tv, signed like APKMirror's, updated to 23.0-ALPHA1 from the gear's menu: the page was ready in under 15 seconds with the size, the file (71.8 MB) came in under 25 seconds, the checks passed, and Android's prompt came about 20 seconds after the press.
+- The first try timed out: the download page's script clicked its link, and the hidden WebView dropped the download (*Dropping new download request*). FireFrame now takes that link itself. The screen said *APKMirror didn't start the download.* and offered Downloader.
+- Cancel in Android's prompt: the screen offered *Install* again, and the prompt came back in 2 seconds without a new download. Back at 44.5 of 71.8 MB: no prompt, Kodi stayed as it was, and the `:web` process was gone. FireFrame used 48 MB (PSS) before the screen and 42 MB after it.
+- *App installs* on *Aurora Store*, without Aurora: FireFrame installed Aurora Store 4.8.6 from its developers, then came back with Kodi and *Open in Aurora Store*, which opened Aurora's question whether to show `org.xbmc.kodi`.
+- Android refuses installs from a test build until it may install apps (`appops set <id> REQUEST_INSTALL_PACKAGES allow`). `fireframe.sh install` does that for a release.
+
 Not checked yet:
+- One-step installs: the setup guide's Ukrainian apps step on a stick that lacks some of them, a bundle (`.apkm`), and TV Bro from its release. Aurora Store after its first start: signing in, the remote, and finding MEGOGO, Kyivstar TV and SWEET.TV. Any other Fire TV, and Fire OS 6 and 7, where FireFrame's copy over Amazon's home screen might cover Android's prompt.
 - The payment hint: *Install TV Bro* without Downloader on the TV. Paying with a new card in TV Bro, and playing a bought film there.
 - The payment hint on any other Fire TV, and in German or English. Nor whether a film bought on megogo.net plays on the TV: that is what MEGOGO says.
 - Amazon's settings in Ukrainian on any other Fire TV.

@@ -12,9 +12,10 @@ import java.util.regex.Pattern;
 // Reads APKMirror: which page an app has there, and its newest version that fits this TV. Plain Java, so
 // test.sh can check it without Android.
 //
-// Its rules (robots.txt) allow reading pages, 3 seconds apart, but not downloading. So this only finds the
-// page where the owner clicks Download. If APKMirror refuses, or sends something else than expected, nothing
-// more is asked: a page that blocks can look like a normal answer.
+// Its rules (robots.txt) allow reading pages, 3 seconds apart, and keep crawlers away from its downloads. So this
+// only finds the page with the Download button; the file comes when the owner presses Download (InstallScreen).
+// If APKMirror refuses, or sends something else than expected, nothing more is asked: a page that blocks can look
+// like a normal answer.
 final class ApkMirror {
     // Gives the page at a path of APKMirror, which starts with "/". Throws Gone if there is no such page.
     interface Web { String get(String path) throws IOException; }
