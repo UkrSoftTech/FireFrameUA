@@ -41,5 +41,6 @@ final class UaAppsTests {
         check("the others are looked up on APKMirror", !s.direct() && s.page == null && s.name.equals("SWEET.TV"));
 
         for (String text : new String[] {UaApps.TITLE, UaApps.TEXT, UaApps.HINT}) Tests.translated(text, "UaApps.java");
+        check("Kyivstar TV is called as it calls itself in Ukrainian", "Київстар ТБ".equals(Uk.TEXTS.get("Kyivstar TV")));
     }
 }

@@ -60,6 +60,7 @@ final class InstallScreen implements AppInstaller.Answer {
     Messenger service;
     ServiceConnection connection;
     ApkPage.Facts facts;
+    boolean awaitingWeb; // a LOAD or PRESS was sent and its answer hasn't come
     List<File> apks; // checked and handed to Android: kept for another try after Cancel
     String installedCert;
 
@@ -153,6 +154,9 @@ final class InstallScreen implements AppInstaller.Answer {
                 } catch (IOException x) {
                     trouble[i] = OFFLINE; // ApkMirror asks nothing more after a failure, so neither do the others
                     reached = false;
+                } catch (RuntimeException x) {
+                    trouble[i] = MISSING; // a page that looks different: never a reason to crash
+                    reached = false;
                 }
             }
             main.post(() -> { if (!closed) show(0); });
@@ -175,7 +179,7 @@ final class InstallScreen implements AppInstaller.Answer {
         apks = null;
         AppInstaller.clean(dir);
         InstallWays.Entry e = entry();
-        name.setText(e.name);
+        name.setText(L.t(e.name));
         text.setText(InstallWays.AURORA_PKG.equals(e.pkg) ? L.t(InstallWays.AURORA_FIRST) : "");
         status.setText("");
         installedCert = AppInstaller.installedCert(c, e.pkg);
@@ -240,6 +244,7 @@ final class InstallScreen implements AppInstaller.Answer {
     // Says why, and offers the way on: Downloader, or the next app.
     private void failed(String why, boolean offerDownloader) {
         if (closed) return;
+        withAndroid = false; // Android is done with this app: Back from here drops the apps still to come
         status.setText(why);
         final InstallWays.Entry e = entry();
         if (offerDownloader && fallback) {
@@ -272,15 +277,24 @@ final class InstallScreen implements AppInstaller.Answer {
 
     private void connect(final Runnable then) {
         if (service != null) { then.run(); return; }
+        final Runnable[] once = {then};
         connection = new ServiceConnection() {
             @Override public void onServiceConnected(ComponentName n, IBinder b) {
                 service = new Messenger(b);
-                if (!closed) then.run();
+                Runnable r = once[0];
+                once[0] = null; // Android binds again after the process died: that loads nothing by itself
+                if (!closed && r != null) r.run();
             }
 
+            // The :web process died (a crash, or Android short of memory). Its timers died with it.
             @Override public void onServiceDisconnected(ComponentName n) {
                 service = null;
-                if (!closed && facts == null) failed(L.t(ApkPage.PAGE_FAILED), true);
+                try { c.unbindService(this); } catch (IllegalArgumentException e) { /* already gone */ }
+                if (connection == this) connection = null;
+                if (!closed && awaitingWeb) {
+                    awaitingWeb = false;
+                    failed(L.t(facts == null ? ApkPage.PAGE_FAILED : ApkPage.NO_DOWNLOAD), true);
+                }
             }
         };
         if (!c.bindService(new Intent(c, ApkPageService.class), connection, Context.BIND_AUTO_CREATE)) {
@@ -295,6 +309,7 @@ final class InstallScreen implements AppInstaller.Answer {
     }));
 
     private void send(int what, String page) {
+        awaitingWeb = true;
         Message m = Message.obtain(null, what);
         m.replyTo = replies;
         if (page != null) {
@@ -313,6 +328,7 @@ final class InstallScreen implements AppInstaller.Answer {
         if (closed || at < 0 || at >= queue.size()) return;
         Bundle b = m.getData();
         final InstallWays.Entry e = entry();
+        awaitingWeb = false;
         if (m.what == ApkPageService.FAILED) {
             failed(L.t(b.getString("reason", ApkPage.PAGE_FAILED)), true);
         } else if (m.what == ApkPageService.READY) {
@@ -376,7 +392,8 @@ final class InstallScreen implements AppInstaller.Answer {
                 });
             } catch (InterruptedIOException x) {
                 // cancelled
-            } catch (IOException x) {
+            } catch (IOException | RuntimeException x) {
+                // A RuntimeException is a file or page that Android or the parser didn't expect: never a reason to crash.
                 final String why = x instanceof AppInstaller.Refused ? x.getMessage() : AppInstaller.BROKE_OFF;
                 main.post(() -> { if (!closed && at == which) failed(L.t(why), true); });
             }
@@ -401,8 +418,11 @@ final class InstallScreen implements AppInstaller.Answer {
         main.post(() -> { if (!closed) { status.setText(L.t(CHECKING)); wait(L.t(CHECKING)); } });
     }
 
+    // Android's prompt is up. If the owner leaves it (Home) and comes back here, OK shows it again.
     @Override public void prompt() {
-        if (!closed) { status.setText(L.t("Confirm on the TV")); wait(L.t("Confirm on the TV")); }
+        if (closed) return;
+        status.setText("");
+        button(L.t("Confirm on the TV"), () -> AppInstaller.reprompt(c));
     }
 
     @Override public void installed() {

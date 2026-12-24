@@ -90,7 +90,7 @@ final class UaAppsStep {
             FrameLayout row = s.focusTile(24, 1.02f);
             TextView name = new TextView(s.ctx);
             s.style(name, 30, s.medium);
-            name.setText(UaApps.NAMES[i]);
+            name.setText(L.t(UaApps.NAMES[i])); // Київстар ТБ in Ukrainian, as the app calls itself
             name.setPadding(s.px(isMissing ? 96 : 32), 0, 0, 0);
             row.addView(name, new FrameLayout.LayoutParams(-2, -2, Gravity.LEFT | Gravity.CENTER_VERTICAL));
             if (isMissing) {
