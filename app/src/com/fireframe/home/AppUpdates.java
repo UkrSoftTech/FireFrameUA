@@ -24,12 +24,14 @@ import java.lang.ref.WeakReference;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 // Updates of apps that didn't come from a store, and that nothing on the TV updates: once a day it looks for
-// newer versions on APKMirror. Choosing one opens its page in the Downloader app, where the owner clicks Download.
+// newer versions on APKMirror. Choosing one installs it from FireFrame's own screen (InstallScreen), or, if that
+// fails, opens its page in the Downloader app, where the owner clicks Download.
 //
 // This is the only class of the app updates that knows Android and FireFrame. FireFrame's own files call it in six
 // lines, see docs/CONTRIBUTING.md. AppCheck decides what to check and offer, ApkMirror reads the pages.
@@ -164,23 +166,34 @@ final class AppUpdates {
         }
     }
 
-    // ---- Opening the page ----
+    // ---- Choosing an app ----
 
+    // An update installs from FireFrame's own screen; an app without one opens its page, as before.
     private static void choose(HomeScreen s, AppCheck.App a) {
         AppCheck checks = checks(s.ctx);
         ApkMirror.Update u = checks.update(a);
+        if (u == null) {
+            downloader(s, a.pkg, null, checks.page(a));
+            return;
+        }
+        InstallScreen.open(s, Collections.singletonList(new InstallWays.Entry(a.pkg, a.name, u.version, u.page, u.code, u.bundle, "")), true);
+    }
+
+    // The way it worked before FireFrame installed apps itself, and still does when that fails: the page in
+    // Downloader, where the owner clicks Download. u is the update, or null for the app's page (developer/app).
+    static void downloader(HomeScreen s, String pkg, ApkMirror.Update u, String page) {
         if (!Downloader.ready(s.ctx)) return;
         if (u != null && u.bundle && !installed(s.ctx, INSTALLER)) {
             toast(s.ctx, L.t("Install APKMirror Installer first. It installs the downloaded file."));
             Downloader.open(s.ctx, "https://" + SITE + "/apk/apkmirror/apkmirror-installer-official/");
         } else {
             if (u != null && u.bundle) {
-                notes(s.ctx).edit().putString("opened", a.pkg).putLong("opened_at", System.currentTimeMillis()).apply();
+                notes(s.ctx).edit().putString("opened", pkg).putLong("opened_at", System.currentTimeMillis()).apply();
                 toast(s.ctx, nextStep());
             } else if (u != null) {
                 Downloader.remindOfDone(s.ctx);
             }
-            Downloader.open(s.ctx, "https://" + SITE + (u != null ? u.page : "/apk/" + checks.page(a) + "/"));
+            Downloader.open(s.ctx, "https://" + SITE + (u != null ? u.page : "/apk/" + page + "/"));
         }
     }
 
@@ -268,7 +281,7 @@ final class AppUpdates {
     }
 
     // The page at a path of APKMirror.
-    private static String read(String path) throws IOException {
+    static String read(String path) throws IOException {
         HttpURLConnection h = (HttpURLConnection) new URL("https://" + SITE + path).openConnection();
         try {
             h.setRequestProperty("User-Agent", "FireFrame");

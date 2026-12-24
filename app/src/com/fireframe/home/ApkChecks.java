@@ -46,10 +46,11 @@ final class ApkChecks {
     }
 
     // What can be told before the download: is the page this app's version, and is it signed as the installed one.
-    // installedCert is null for an app that isn't installed. Null if nothing speaks against it.
+    // installedCert is null for an app that isn't installed, and "" for one whose signer Android didn't give: then
+    // Android checks the signer itself. Null if nothing speaks against it.
     static String before(ApkPage.Facts page, String expectedPkg, long expectedCode, String installedCert) {
         if (!page.pkg.equals(expectedPkg) || page.code != expectedCode) return WRONG_FILE;
-        if (installedCert != null && page.certSha1 != null && !page.certSha1.equalsIgnoreCase(installedCert)) return OTHER_SIGNER;
+        if (installedCert != null && !installedCert.isEmpty() && page.certSha1 != null && !page.certSha1.equalsIgnoreCase(installedCert)) return OTHER_SIGNER;
         return null;
     }
 
@@ -61,7 +62,7 @@ final class ApkChecks {
         if (early != null) return early;
         if (installedCert != null) {
             // Android refuses an update signed by someone else anyway, so a signer it can't read here isn't a reason to stop.
-            return f.certSha1 != null && !f.certSha1.equalsIgnoreCase(installedCert) ? OTHER_SIGNER : null;
+            return !installedCert.isEmpty() && f.certSha1 != null && !f.certSha1.equalsIgnoreCase(installedCert) ? OTHER_SIGNER : null;
         }
         if (page.certSha1 == null || f.certSha1 == null) return CANT_CHECK;
         return f.certSha1.equalsIgnoreCase(page.certSha1) ? null : OTHER_SIGNER;

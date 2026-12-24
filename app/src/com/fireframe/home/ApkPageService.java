@@ -33,8 +33,7 @@ public class ApkPageService extends Service {
     static final int LOAD = 1, PRESS = 2;                      // asked by the screen
     static final int READY = 10, FILE = 11, FAILED = 12;       // answered
     static final long READY_TIMEOUT = 45000, FILE_TIMEOUT = 30000, POLL = 1000;
-    static final String PAGE_FAILED = "APKMirror's page didn't open.";
-    static final String NO_DOWNLOAD = "APKMirror didn't start the download.";
+    static final String PAGE_FAILED = ApkPage.PAGE_FAILED, NO_DOWNLOAD = ApkPage.NO_DOWNLOAD;
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Messenger messenger = new Messenger(new Handler(Looper.getMainLooper(), this::handle));
