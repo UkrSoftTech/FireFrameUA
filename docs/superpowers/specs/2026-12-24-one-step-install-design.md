@@ -24,8 +24,8 @@ guide, without a computer.
 4. **Today's flow as the fallback.** If anything fails (page, download, check, installation), the screen says why
    and offers the current way: the page in Downloader, then APKMirror Installer or *Done*, as `AppUpdates.choose`
    does now.
-5. **Ukrainian apps step.** A new last step of the setup guide lists MEGOGO, Kyivstar TV and SWEET.TV with
-   checkboxes, the missing ones checked. *Next* installs the checked ones, one after another with the same screen;
+5. **Ukrainian apps step.** A new last step of the setup guide lists MEGOGO, Kyivstar TV, SWEET.TV and the TV Bro
+   browser with checkboxes, the missing ones checked. *Next* installs the checked ones, one after another with the same screen;
    the owner can uncheck any first.
 6. **A choice of how apps are installed,** in *Settings > Updates*: *App installs* with *Auto* (the default),
    *Built-in*, *Downloader* and *Aurora Store*. See "The App installs setting" below.
@@ -40,7 +40,8 @@ guide, without a computer.
 - Falling back from Aurora Store: once its page is open, FireFrame can't tell whether it worked.
 - Building Aurora Store's Google Play library into FireFrame: GPL-3.0 in an MIT app, Kotlin in a build without
   Gradle, and FireFrame would become an unofficial Google Play client.
-- TV Bro's installation from the payment hint keeps going through Downloader for now.
+- TV Bro's installation from the payment hint keeps going through Downloader for now (the setup guide's step
+  installs it the new way).
 - Installing without the owner's OK, or several apps without a press for each.
 - No version bump; that happens at release.
 
@@ -157,6 +158,7 @@ Plain Java where possible, so `test.sh` covers them with recorded pages:
 │  [✓] MEGOGO                                                  │
 │  [✓] Kyivstar TV                                             │
 │   ·  SWEET.TV          Installed                             │
+│  [✓] TV Bro                                                  │
 │                                                              │
 │  [ Next ]                                                    │
 └──────────────────────────────────────────────────────────────┘
@@ -164,7 +166,8 @@ Plain Java where possible, so `test.sh` covers them with recorded pages:
 
 - After *Fewer Amazon ads and less tracking*, a step *Ukrainian apps* that lists MEGOGO
   (`com.megogo.application`), Kyivstar TV (`com.kyivstar.tv.androidtv`) and SWEET.TV (`tv.sweet.tvplayer`), the
-  fork's first three dock apps, in that order. The step before it then says *Next* instead of *Finish*. If none is
+  fork's first three dock apps, then the TV Bro browser (`com.phlox.tvwebbrowser`, which the payment hint
+  offers too), in that order. The step before it then says *Next* instead of *Finish*. If none is
   missing, the step isn't shown and the guide ends as today.
 - Each missing app has a checkbox, checked when the step opens. An installed one shows *Installed* and can't be
   checked (designer's call: the owner sees the whole list, and nothing installed gets offered again).
@@ -172,6 +175,11 @@ Plain Java where possible, so `test.sh` covers them with recorded pages:
 - *Next* goes through the checked apps one after another the way *App installs* says (with *Auto*, the install
   screen); each needs its own press of *Download* and its own OK in Android's prompt. After the last one, or Back,
   the guide closes. With nothing checked, *Next* just ends the guide, so it also stands for *Skip*.
+- TV Bro doesn't come from APKMirror: it's the release that `PaymentHints.TV_BRO_APK` pins (GitHub,
+  `geckoExcluded`), checked against a SHA-256 fixed with it, like Aurora Store's. With *Auto*, *Built-in* and
+  *Aurora Store* it goes through the install screen (with *Auto*, Downloader if that fails); with *Downloader*, the
+  file opens in Downloader as the payment hint does it. The title stays *Ukrainian apps* (designer's call; the owner
+  may rename it).
 - Finding each checked app's newest TV variant takes a few APKMirror requests, 3 seconds apart, like the daily
   check; this starts on *Next*, only for the checked apps, and the step shows *Looking for the apps…* meanwhile. On a
   fresh stick the guide comes before the daily check, so nothing else asks APKMirror at the same time.
@@ -207,6 +215,11 @@ On the 4K Plus, with Fire OS 8, with *App installs* set to *Aurora Store*: let F
 anonymously, and note whether the remote reaches everything, whether it finds MEGOGO, Kyivstar TV and SWEET.TV in
 their Android TV editions, which versions it offers against APKMirror's, and whether it installs them. The result goes
 to `docs/CONTRIBUTING.md` under *Checked on a real TV*, and to the README's description of the setting.
+
+### Checks on a TV
+
+Every check on a real TV (the test build, the guide's step, Aurora Store) waits until the owner says a stick is
+online and free: the builder asks first, naming the stick, what will be installed and roughly how long it takes.
 
 ### Calls on the reviewer's questions
 

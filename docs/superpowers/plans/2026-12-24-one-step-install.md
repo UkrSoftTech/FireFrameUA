@@ -51,6 +51,11 @@
 **Releases**
 - No version bump in this work (it happens at release).
 - Commit messages have no mention of AI or a co-author.
+- **A TV stick only after the owner's go.** Before any step that needs a Fire TV stick (Task 5, Task 7 step 8,
+  Task 9), ask the owner to get one online and free, naming the stick, what will be installed and about how long it
+  takes, and wait for their yes. Meanwhile go on with the work that doesn't need it.
+- **A download only after the owner's go.** Pinning a hash (Aurora Store in Task 6, TV Bro in Task 7) downloads a
+  file: name it, its source and its size, and wait for a yes.
 
 ## Review Focus
 
@@ -72,7 +77,7 @@ These are the conditions most likely to break for an owner. Each one has a test 
    - Expected: "Android can't read this bundle." and the fallback. No crash.
    - Test: Task 2 (`ApkChecks.splits` returns an empty list without `base.apk`).
    - How: Task 4 maps a `ZipException` to the same reason.
-5. **The guide's checklist when one of the three apps is installed while the guide is open, or all are unchecked.**
+5. **The guide's checklist when one of the four apps is installed while the guide is open, or all are unchecked.**
    - Expected: *Next* with nothing checked ends the guide. An app installed meanwhile isn't installed again: the queue drops installed packages when it starts.
    - Test: Task 7 (`UaAppsTests`).
 
@@ -232,8 +237,9 @@ static void pages() throws Exception {
 **Interfaces:**
 - Consumes: `ApkPageService` messages (Task 3), `ApkPage.Facts`, `ApkChecks` (Task 2), `UpdateStep`, `AppUpdates.read`, `AppUpdates.PAUSE`, `ApkMirror` (`findPage`, `newest`).
 - Produces:
-  - `InstallWays.Entry { final String pkg, name, version, page; final long code; final boolean bundle; }`, made with `new Entry(pkg, name, version, page, code, bundle)`. `version` and `code` are the version to install (empty and 0 until a fresh app is looked up).
-    - `page` is null when it isn't known yet (a fresh app: it's looked up), or a full `https://` URL for a direct file (Aurora).
+  - `InstallWays.Entry { final String pkg, name, version, page, sha256; final long code; final boolean bundle; }`, made with `new Entry(pkg, name, version, page, code, bundle, sha256)`. `version` and `code` are the version to install (empty and 0 until a fresh app is looked up). `sha256` is the pinned hash of a direct file (Aurora Store, TV Bro), empty for APKMirror.
+  - `boolean Entry.direct()`: `page != null && page.startsWith("https://")`.
+    - `page` is null when it isn't known yet (a fresh app: it's looked up), or a full `https://` URL for a direct file (Aurora Store, TV Bro).
   - `static String InstallWays.encode(List<Entry>)` and `static List<Entry> InstallWays.decode(String)`:
     - one entry per line, fields split by `|`;
     - `|` and newlines in a name become `/`;
@@ -278,10 +284,14 @@ static void pages() throws Exception {
   - Commit with `PendingIntent.getBroadcast(c, id, new Intent(c, AppInstaller.class).addFlags(FLAG_RECEIVER_FOREGROUND), FLAG_UPDATE_CURRENT | (SDK >= 31 ? FLAG_MUTABLE : 0))`.
   - `onReceive` handles `STATUS_PENDING_USER_ACTION` like `Updater.onReceive`. Before `startActivity`, it calls `HomeService.pause(false)` if the job is `fromOverlay` (Review Focus 2).
   - The receiver finds its screen through a static `WeakReference<Answer>`.
+- **A direct entry** (`direct()`): no service, no lookup. The line is `"<version>  ·  from its developers"`, and the
+  press downloads `page` with `User-Agent: FireFrame` and no cookies. Its checks: SHA-256 equals `sha256`, and the
+  archive's package equals `pkg`; no signer check, the pin is the check. On failure with `fallback`, *Use Downloader*
+  calls `Downloader.open(c, page)`.
 - **Cleanup:** `installs/` is deleted when the screen opens, after each install's answer, and on cancel.
 
 - [ ] **Step 1: Write the failing tests** in `InstallTests.queue()`:
-  - Encoding two entries, one a fresh app with `page == null`, then decoding them, gives the same fields.
+  - Encoding three entries (an update, a fresh app with `page == null`, a direct file with a `sha256`), then decoding them, gives the same fields; only the third is `direct()`.
   - A name `"A|B\nC"` comes back as `"A/B/C"`.
   - `decode("garbage\n\n")` is empty.
 - [ ] **Step 2: Run `sh test.sh`.** Expected: a compile error, since `InstallWays` doesn't exist yet.
@@ -317,7 +327,7 @@ static void pages() throws Exception {
 
 ### Task 5: Gate — the test build on the 4K Plus (owner)
 
-This one is the owner's check, not code. It decides whether B2 goes on (design, "Calls on the reviewer's questions", 1).
+This one is the owner's check, not code. **Ask the owner for an online, free 4K Plus first** and wait for their yes. It decides whether B2 goes on (design, "Calls on the reviewer's questions", 1).
 
 - [ ] **Step 1:** Build with `sh build.sh` and install with `sh fireframe.sh install` on the Fire TV Stick 4K Plus (Fire OS 8).
 - [ ] **Step 2:** With an older SWEET.TV (a bundle) and an older Kyivstar TV (an APK) installed, run the daily check, then choose each update from the gear menu.
@@ -358,11 +368,10 @@ This one is the owner's check, not code. It decides whether B2 goes on (design, 
 | `auto` | `InstallScreen.open(s, apps, true)` |
 | `builtin` | `InstallScreen.open(s, apps, false)` |
 | `downloader` | One app: `AppUpdates.downloader(...)` as today. Several: `InstallScreen` with *Open in Downloader* as the only button. Pressing it stores the rest of the queue under `"queue"` and opens Downloader; `resume` brings up the next one. |
-| `aurora` | If `AURORA_PKG` is installed: `ACTION_VIEW market://details?id=<pkg>`, `setPackage(AURORA_PKG)`, `FLAG_ACTIVITY_NEW_TASK`, one app at a time through `"queue"` and `resume`, as with Downloader. The screen's button is *Open in Aurora Store*. If Aurora isn't installed: put `Entry(AURORA_PKG, "Aurora Store", AURORA_VERSION, AURORA_APK, 0, false)` at the head of the queue. |
+| any | A `direct()` entry (TV Bro from the guide) goes to `InstallScreen` with `auto` and `builtin` as in those rows, and with `aurora` as with `auto`; with `downloader` it's `Downloader.open(c, page)`. |
+| `aurora` | If `AURORA_PKG` is installed: `ACTION_VIEW market://details?id=<pkg>`, `setPackage(AURORA_PKG)`, `FLAG_ACTIVITY_NEW_TASK`, one app at a time through `"queue"` and `resume`, as with Downloader. The screen's button is *Open in Aurora Store*. If Aurora isn't installed: put `new Entry(AURORA_PKG, "Aurora Store", AURORA_VERSION, AURORA_APK, 0, false, AURORA_SHA256)` at the head of the queue. |
 
-- **Aurora's own entry:** a direct file. The screen shows `"4.8.6  ·  from its developers"`, with "FireFrame installs apps through Aurora Store, so it comes first." as its text.
-  - The press downloads `AURORA_APK` with `User-Agent: FireFrame` and no cookies, then checks the SHA-256 against `AURORA_SHA256` and the archive's package against `AURORA_PKG`. There's no signer check: the pin is the check.
-  - If the built-in install fails, the button becomes *Use Downloader*, which calls `Downloader.open(c, AURORA_APK)`.
+- **Aurora's own entry:** a direct entry (Task 4), with "FireFrame installs apps through Aurora Store, so it comes first." as its text.
 - **Back on any screen:** clears `"queue"`.
 
 - [ ] **Step 1: Pin Aurora's hash.** This is a download, so ask the owner first, naming the file (`AuroraStore-4.8.6.apk`), the source (GitLab, the URL above) and the size as reported by a HEAD request.
@@ -400,7 +409,7 @@ This one is the owner's check, not code. It decides whether B2 goes on (design, 
 ### Task 7: The Ukrainian apps step in the setup guide
 
 **Files:**
-- Create: `app/src/com/fireframe/home/UaApps.java` (plain Java: the three apps, what's missing, what's checked)
+- Create: `app/src/com/fireframe/home/UaApps.java` (plain Java: the four apps, what's missing, what's checked)
 - Create: `app/src/com/fireframe/home/UaAppsStep.java` (Android: the checklist in the guide)
 - Create: `test/com/fireframe/home/UaAppsTests.java`
 - Modify: `test.sh` (add `$S/UaApps.java`), `Tests.java` (`UaAppsTests.run(); // Ukrainian apps`), `AppUpdateTexts.java`, `Uk.java`, `check-fork.sh`
@@ -413,7 +422,9 @@ This one is the owner's check, not code. It decides whether B2 goes on (design, 
 **Interfaces:**
 - Consumes: `Welcome`'s fields `s`, `content`, `index`, `STEPS`, and `AppInstalls.installAll` (Task 6).
 - Produces:
-  - `UaApps.PKGS = {"com.megogo.application", "com.kyivstar.tv.androidtv", "tv.sweet.tvplayer"}` and `UaApps.NAMES = {"MEGOGO", "Kyivstar TV", "SWEET.TV"}`.
+  - `UaApps.PKGS = {"com.megogo.application", "com.kyivstar.tv.androidtv", "tv.sweet.tvplayer", PaymentHints.TV_BRO}` and `UaApps.NAMES = {"MEGOGO", "Kyivstar TV", "SWEET.TV", "TV Bro"}`.
+  - `UaApps.TV_BRO_VERSION = "3.2.0"` (the version in `PaymentHints.TV_BRO_APK`) and `UaApps.TV_BRO_SHA256`: see step 1.
+  - `static InstallWays.Entry UaApps.entry(String pkg)`: TV Bro gives `new Entry(PaymentHints.TV_BRO, "TV Bro", TV_BRO_VERSION, PaymentHints.TV_BRO_APK, 0, false, TV_BRO_SHA256)`; the others `new Entry(pkg, name, "", null, 0, false, "")`.
   - `static List<String> UaApps.missing(Set<String> installed)`, in that order.
   - `static List<String> UaApps.toInstall(List<String> missing, Set<String> unchecked, Set<String> installedNow)`: the checked ones that still aren't installed, in order.
   - `UaAppsStep.show(Welcome w)`: true and draws the step when `w.index == Welcome.STEPS.length`.
@@ -431,20 +442,22 @@ This one is the owner's check, not code. It decides whether B2 goes on (design, 
 - Hint "OK Check or uncheck  ·  Back Leave the guide". The count shows `12 / 12`.
 - *Next*:
   - closes the guide (`s.closeLayer()`);
-  - if `UaApps.toInstall` isn't empty, calls `AppInstalls.installAll(s, entries)` with `Entry(pkg, name, "", null, 0, false)` for each app.
+  - if `UaApps.toInstall` isn't empty, calls `AppInstalls.installAll(s, entries)` with `UaApps.entry(pkg)` for each app.
   - With nothing to install, it only closes the guide.
 
-- [ ] **Step 1: Write the failing tests** in `UaAppsTests`:
-  - `UaApps.PKGS` equals the first three of `check-fork.sh`'s `DOCK`.
-  - `missing({"tv.sweet.tvplayer"})` equals `["com.megogo.application", "com.kyivstar.tv.androidtv"]`.
-  - `missing` of all three is empty.
+- [ ] **Step 1: Pin TV Bro's hash.** Ask the owner first (Global Constraints), naming `tvbro-3.2.0-generic-geckoExcluded.apk`, GitHub and its size. With a yes, download it to the scratchpad, compute `sha256sum`, write it into `TV_BRO_SHA256`, and check with `aapt2 dump badging` that it's `com.phlox.tvwebbrowser` 3.2.0.
+- [ ] **Step 2: Write the failing tests** in `UaAppsTests`:
+  - The first three of `UaApps.PKGS` equal the first three of `check-fork.sh`'s `DOCK`; the fourth is `PaymentHints.TV_BRO`.
+  - `UaApps.entry(PaymentHints.TV_BRO).direct()` and its `sha256` matches `[0-9a-f]{64}`; `UaApps.entry("tv.sweet.tvplayer")` isn't direct and has `page == null`.
+  - `missing({"tv.sweet.tvplayer"})` equals `["com.megogo.application", "com.kyivstar.tv.androidtv", "com.phlox.tvwebbrowser"]`.
+  - `missing` of all four is empty.
   - `toInstall(missing, {"com.megogo.application"}, {})` equals `["com.kyivstar.tv.androidtv"]`.
   - `toInstall(missing, {}, {"com.kyivstar.tv.androidtv"})` equals `["com.megogo.application"]` (Review Focus 5).
   - `toInstall(missing, all, {})` is empty.
   - The new texts are translated: `Tests.translated(text, "UaAppsStep.java")`.
-- [ ] **Step 2: Run `sh test.sh`.** Expected: FAIL (`UaApps` is missing).
-- [ ] **Step 3: Implement `UaApps`, `UaAppsStep` and the four Welcome hooks.**
-- [ ] **Step 4: Add the texts:**
+- [ ] **Step 3: Run `sh test.sh`.** Expected: FAIL (`UaApps` is missing).
+- [ ] **Step 4: Implement `UaApps`, `UaAppsStep` and the four Welcome hooks.**
+- [ ] **Step 5: Add the texts:**
 
 | English | German | Ukrainian |
 | --- | --- | --- |
@@ -452,16 +465,16 @@ This one is the owner's check, not code. It decides whether B2 goes on (design, 
 | Uncheck the ones you don't want, then press Next. Each one is installed after your OK on the TV. | Entferne den Haken bei denen, die du nicht willst, und drücke dann Weiter. Jede wird erst nach deinem OK am Fernseher installiert. | Зніміть позначку з тих, які вам не потрібні, і натисніть «Далі». Кожен буде встановлено лише після вашого OK на телевізорі. |
 | OK Check or uncheck  ·  Back Leave the guide | OK Haken setzen oder entfernen  ·  Zurück Assistent verlassen | OK Позначити або зняти  ·  Назад Вийти з майстра |
 
-- [ ] **Step 5: Add the hook check.** In `check-fork.sh`, with a function `uaapps()` like `wallpapers()`, check that `Welcome.java` has each of the four lines once:
+- [ ] **Step 6: Add the hook check.** In `check-fork.sh`, with a function `uaapps()` like `wallpapers()`, check that `Welcome.java` has each of the four lines once:
   - `if (UaAppsStep.show(this)) return;`
   - `count.setText((index + 1) + " / " + (STEPS.length + UaAppsStep.extra(this)));`
   - `label.setText(L.t(UaAppsStep.label(this, value, st.labels[i])));`
   - `if (UaAppsStep.next(this, value)) return;`
-- [ ] **Step 6: Run `sh test.sh`, `sh build.sh` and `sh check-fork.sh`.** Expected: all three pass.
-- [ ] **Step 7: Check on the TV.** Run `adb shell pm clear` on FireFrame (a fresh install), with SWEET.TV installed and MEGOGO and Kyivstar TV missing.
-  - Expected: the ads step says *Next*, the checklist shows two checked apps and SWEET.TV as *Installed*, and *Next* installs both one after another.
+- [ ] **Step 7: Run `sh test.sh`, `sh build.sh` and `sh check-fork.sh`.** Expected: all three pass.
+- [ ] **Step 8: Check on the TV, after the owner's go** (ask for the stick first). Run `adb shell pm clear` on FireFrame (a fresh install), with SWEET.TV installed and MEGOGO, Kyivstar TV and TV Bro missing.
+  - Expected: the ads step says *Next*, the checklist shows three checked apps and SWEET.TV as *Installed*, and *Next* installs them one after another, TV Bro from its GitHub release.
   - Then again with both unchecked. Expected: *Next* ends the guide.
-- [ ] **Step 8: Commit** with the message "Offer the missing Ukrainian apps at the end of the setup guide".
+- [ ] **Step 9: Commit** with the message "Offer the missing Ukrainian apps and TV Bro at the end of the setup guide".
 
 ### Task 8: Documentation
 
@@ -481,6 +494,8 @@ This one is the owner's check, not code. It decides whether B2 goes on (design, 
 - [ ] **Step 5: Commit** with the message "Describe one-step installs, the App installs setting and the Ukrainian apps step".
 
 ### Task 9: Aurora Store check on the 4K Plus (last action item, owner)
+
+**Ask the owner for an online, free 4K Plus first**, and wait for their yes.
 
 - [ ] **Step 1:** Without Aurora Store installed, set *Settings > Updates > App installs* to *Aurora Store*. Choose an update.
   - Expected: FireFrame offers Aurora Store 4.8.6 "from its developers", installs it after Android's OK, then opens the app's page in Aurora.
