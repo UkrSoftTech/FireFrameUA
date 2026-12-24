@@ -10,6 +10,10 @@ import java.util.regex.Pattern;
 final class ApkPage {
     private ApkPage() {}
 
+    // Why the page didn't get as far as a file, in English: the screen passes it to L.t.
+    static final String PAGE_FAILED = "APKMirror's page didn't open.";
+    static final String NO_DOWNLOAD = "APKMirror didn't start the download.";
+
     static final class Facts {
         final String pkg, version, sha256, certSha1, button; // certSha1 is null if the page doesn't say
         final long code, bytes;

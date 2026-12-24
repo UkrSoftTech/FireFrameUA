@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 
 // Checks for one-step installs: what APKMirror's download page says, and what is made of it.
 final class InstallTests {
@@ -16,6 +17,8 @@ final class InstallTests {
         pages();
         checks();
         bundles();
+        queue();
+        texts();
     }
 
     // ---- APKMirror's download page ----
@@ -87,6 +90,8 @@ final class InstallTests {
         ApkPage.Facts noCert = ApkPage.read(AppUpdateTests.file("kyivstar-1.14.3-variant.html").replace("APK certificate fingerprints", "x"));
         check("no signer on the page, fresh: can't check", ApkChecks.CANT_CHECK.equals(ApkChecks.problem(noCert, pkg, 121, null, right)));
         check("no signer on the page, update: goes on", ApkChecks.problem(noCert, pkg, 121, KYIVSTAR_CERT, right) == null);
+        check("installed, but its signer unread: Android checks it", ApkChecks.before(page, pkg, 121, "") == null
+                && ApkChecks.problem(page, pkg, 121, "", other) == null && ApkChecks.problem(page, pkg, 121, "", unread) == null);
     }
 
     static void bundles() {
@@ -97,6 +102,34 @@ final class InstallTests {
         check("no base: nothing", ApkChecks.splits(Arrays.asList("info.json", "split_config.xhdpi.apk"), abis).isEmpty());
         check("a path in the zip isn't taken", ApkChecks.splits(Arrays.asList("base.apk", "x/split_a.apk", "../split_b.apk"), abis)
                 .equals(Collections.singletonList("base.apk")));
+    }
+
+    // ---- The queue of apps to install ----
+
+    static boolean same(InstallWays.Entry a, InstallWays.Entry b) {
+        return a.pkg.equals(b.pkg) && a.name.equals(b.name) && a.version.equals(b.version) && a.code == b.code
+                && a.bundle == b.bundle && a.sha256.equals(b.sha256) && (a.page == null ? b.page == null : a.page.equals(b.page));
+    }
+
+    static void queue() {
+        InstallWays.Entry update = new InstallWays.Entry("tv.sweet.tvplayer", "SWEET.TV", "3.63.0", "/apk/van-group/x-download/", 2252, true, "");
+        InstallWays.Entry fresh = new InstallWays.Entry("com.megogo.application", "MEGOGO", "", null, 0, false, "");
+        InstallWays.Entry direct = new InstallWays.Entry("com.aurora.store", "Aurora Store", "4.8.6",
+                "https://gitlab.com/AuroraOSS/AuroraStore/uploads/x/AuroraStore-4.8.6.apk", 0, false, KYIVSTAR_FILE);
+        List<InstallWays.Entry> back = InstallWays.decode(InstallWays.encode(Arrays.asList(update, fresh, direct)));
+        check("the queue comes back as it was", back.size() == 3 && same(back.get(0), update) && same(back.get(1), fresh) && same(back.get(2), direct));
+        check("only a file of its own is direct", !update.direct() && !fresh.direct() && direct.direct());
+        InstallWays.Entry odd = new InstallWays.Entry("a.b", "A|B\nC", "1", null, 0, false, "");
+        check("a name can't break the queue", InstallWays.decode(InstallWays.encode(Collections.singletonList(odd))).get(0).name.equals("A/B/C"));
+        check("a broken queue is empty", InstallWays.decode("garbage\n\n").isEmpty() && InstallWays.decode(null).isEmpty());
+    }
+
+    // The reasons that reach L.t through a variable, which Tests' own search doesn't follow.
+    static void texts() {
+        for (String text : new String[] {ApkChecks.WRONG_FILE, ApkChecks.OTHER_SIGNER, ApkChecks.CANT_CHECK, ApkPage.PAGE_FAILED,
+                ApkPage.NO_DOWNLOAD, InstallWays.AURORA_FIRST}) {
+            Tests.translated(text, "InstallTests.java");
+        }
     }
 
     static boolean fails(String html) {

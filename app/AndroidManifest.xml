@@ -64,6 +64,7 @@
         </receiver>
         <receiver android:name="com.fireframe.home.Updater" android:exported="false" />
         <service android:name="com.fireframe.home.ApkPageService" android:process=":web" android:exported="false" /> <!-- One-step installs -->
+        <receiver android:name="com.fireframe.home.AppInstaller" android:exported="false" /> <!-- One-step installs -->
         <!-- Fire TV ignores third-party home screens. This service covers Amazon's home screen with
              FireFrame whenever it opens. Turned on by fireframe.sh install, off by fireframe.sh undo. -->
         <service android:name="com.fireframe.home.HomeService"
