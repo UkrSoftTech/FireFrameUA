@@ -1,6 +1,10 @@
 package com.fireframe.home;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.Collections;
 
 // Checks for one-step installs: what APKMirror's download page says, and what is made of it.
 final class InstallTests {
@@ -10,6 +14,8 @@ final class InstallTests {
 
     static void run() throws Exception {
         pages();
+        checks();
+        bundles();
     }
 
     // ---- APKMirror's download page ----
@@ -43,6 +49,54 @@ final class InstallTests {
         check("a button with ..: refused", fails(page.replace("/download/?key=", "/../download/?key=")));
         check("no certificate: read, but null", ApkPage.read(page.replace("APK certificate fingerprints", "x")).certSha1 == null);
         check("a block page: refused", fails("<html><title>Just a moment...</title></html>"));
+    }
+
+    // ---- The checks ----
+
+    static final String KYIVSTAR_CERT = "cf66c2d7a29391015c6efcc4b7fbbabe89b63ad9";
+    static final String KYIVSTAR_FILE = "220d51fcb098d8b3a71c6c6482f72c55b62897f271276dca075e3e0ac68aa617";
+    static final String ZEROS = "0000000000000000000000000000000000000000";
+
+    static void checks() throws Exception {
+        check("sha256 of abc", ApkChecks.sha256(new ByteArrayInputStream("abc".getBytes(StandardCharsets.UTF_8)))
+                .equals("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"));
+        check("sha1 of abc", ApkChecks.sha1("abc".getBytes(StandardCharsets.UTF_8)).equals("a9993e364706816aba3e25717850c26c9cd0d89d"));
+        ApkPage.Facts page = ApkPage.read(AppUpdateTests.file("kyivstar-1.14.3-variant.html"));
+        String pkg = "com.kyivstar.tv.androidtv";
+        ApkChecks.Found right = new ApkChecks.Found(pkg, 121, KYIVSTAR_FILE.toUpperCase(), KYIVSTAR_CERT);
+        check("the right file, as an update", ApkChecks.problem(page, pkg, 121, KYIVSTAR_CERT, right) == null);
+        check("the right file, as a fresh install", ApkChecks.problem(page, pkg, 121, null, right) == null);
+        check("before: the right page", ApkChecks.before(page, pkg, 121, KYIVSTAR_CERT) == null && ApkChecks.before(page, pkg, 121, null) == null);
+        check("another hash", ApkChecks.WRONG_FILE.equals(ApkChecks.problem(page, pkg, 121, null,
+                new ApkChecks.Found(pkg, 121, KYIVSTAR_FILE.replace('2', '3'), KYIVSTAR_CERT))));
+        check("another package in the file", ApkChecks.WRONG_FILE.equals(ApkChecks.problem(page, pkg, 121, null,
+                new ApkChecks.Found("com.other", 121, KYIVSTAR_FILE, KYIVSTAR_CERT))));
+        check("another code in the file", ApkChecks.WRONG_FILE.equals(ApkChecks.problem(page, pkg, 121, null,
+                new ApkChecks.Found(pkg, 120, KYIVSTAR_FILE, KYIVSTAR_CERT))));
+        check("a page of another version", ApkChecks.WRONG_FILE.equals(ApkChecks.problem(page, pkg, 122, null, right))
+                && ApkChecks.WRONG_FILE.equals(ApkChecks.before(page, pkg, 122, null)));
+        check("a page of another app", ApkChecks.WRONG_FILE.equals(ApkChecks.before(page, "com.other", 121, null)));
+        check("the installed app has another signer", ApkChecks.OTHER_SIGNER.equals(ApkChecks.problem(page, pkg, 121, ZEROS, right))
+                && ApkChecks.OTHER_SIGNER.equals(ApkChecks.before(page, pkg, 121, ZEROS)));
+        ApkChecks.Found unread = new ApkChecks.Found(pkg, 121, KYIVSTAR_FILE, null);
+        check("signer unknown, fresh install: can't check", ApkChecks.CANT_CHECK.equals(ApkChecks.problem(page, pkg, 121, null, unread)));
+        check("signer unknown, update: Android checks it", ApkChecks.problem(page, pkg, 121, KYIVSTAR_CERT, unread) == null);
+        ApkChecks.Found other = new ApkChecks.Found(pkg, 121, KYIVSTAR_FILE, ZEROS);
+        check("a file signed by someone else, fresh", ApkChecks.OTHER_SIGNER.equals(ApkChecks.problem(page, pkg, 121, null, other)));
+        check("a file signed by someone else, update", ApkChecks.OTHER_SIGNER.equals(ApkChecks.problem(page, pkg, 121, KYIVSTAR_CERT, other)));
+        ApkPage.Facts noCert = ApkPage.read(AppUpdateTests.file("kyivstar-1.14.3-variant.html").replace("APK certificate fingerprints", "x"));
+        check("no signer on the page, fresh: can't check", ApkChecks.CANT_CHECK.equals(ApkChecks.problem(noCert, pkg, 121, null, right)));
+        check("no signer on the page, update: goes on", ApkChecks.problem(noCert, pkg, 121, KYIVSTAR_CERT, right) == null);
+    }
+
+    static void bundles() {
+        String[] abis = {"armeabi-v7a", "armeabi"};
+        check("the splits for this TV", ApkChecks.splits(Arrays.asList("icon.png", "split_config.xhdpi.apk", "split_config.arm64_v8a.apk",
+                "base.apk", "split_config.armeabi_v7a.apk", "info.json"), abis)
+                .equals(Arrays.asList("base.apk", "split_config.xhdpi.apk", "split_config.armeabi_v7a.apk")));
+        check("no base: nothing", ApkChecks.splits(Arrays.asList("info.json", "split_config.xhdpi.apk"), abis).isEmpty());
+        check("a path in the zip isn't taken", ApkChecks.splits(Arrays.asList("base.apk", "x/split_a.apk", "../split_b.apk"), abis)
+                .equals(Collections.singletonList("base.apk")));
     }
 
     static boolean fails(String html) {
