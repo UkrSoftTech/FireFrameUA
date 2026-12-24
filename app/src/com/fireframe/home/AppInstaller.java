@@ -53,6 +53,19 @@ public class AppInstaller extends BroadcastReceiver {
     static final UpdateStep step = new UpdateStep();
     private static WeakReference<Answer> waiting = new WeakReference<>(null);
     private static boolean overlay;
+    private static Intent confirm; // Android's prompt for the session that waits for the OK
+
+    // Shows Android's prompt again, if one waits for the OK: the owner may have left it with Home. False if none waits.
+    static boolean reprompt(Context c) {
+        if (step.now != UpdateStep.CONFIRM || confirm == null) return false;
+        try {
+            if (c.getPackageManager().getPackageInstaller().getSessionInfo(step.session) == null) return false;
+            c.startActivity(confirm);
+            return true;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
 
     // ---- Downloading ----
 
@@ -158,6 +171,17 @@ public class AppInstaller extends BroadcastReceiver {
     // Hands the APKs to Android in one session. a hears the rest. fromOverlay: started from FireFrame's copy over
     // Amazon's home screen, which would cover Android's prompt on Fire OS 7, so it steps aside first.
     static void install(final Context c, final String pkg, final List<File> apks, boolean fromOverlay, final Answer a) {
+        if (step.now == UpdateStep.CONFIRM) {
+            // A prompt left with Home never answers. The owner is starting another install, so the old one goes.
+            PackageInstaller pi = c.getPackageManager().getPackageInstaller();
+            try {
+                if (pi.getSessionInfo(step.session) != null) pi.abandonSession(step.session);
+            } catch (RuntimeException e) {
+                // already gone
+            }
+            step.ended(step.session);
+            confirm = null;
+        }
         if (!step.start()) {
             a.failed(String.format(L.t(NOT_INSTALLED), L.t("Confirm on the TV")));
             return;
@@ -204,7 +228,8 @@ public class AppInstaller extends BroadcastReceiver {
             if (confirm == null || !step.asked(session)) return;
             if (overlay) HomeService.pause(false);
             try {
-                c.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                AppInstaller.confirm = confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                c.startActivity(AppInstaller.confirm);
                 if (a != null) a.prompt();
             } catch (RuntimeException e) {
                 step.ended(session);
@@ -213,6 +238,7 @@ public class AppInstaller extends BroadcastReceiver {
             return;
         }
         if (!step.ended(session)) return; // an older session's answer
+        confirm = null;
         AppUpdates.refresh();
         if (a == null) return;
         if (status == PackageInstaller.STATUS_SUCCESS) {

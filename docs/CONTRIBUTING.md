@@ -235,9 +235,13 @@ On 2026-12-24, on the same TV, one-step installs in a test build:
 - Cancel in Android's prompt: the screen offered *Install* again, and the prompt came back in 2 seconds without a new download. Back at 44.5 of 71.8 MB: no prompt, Kodi stayed as it was, and the `:web` process was gone. FireFrame used 48 MB (PSS) before the screen and 42 MB after it.
 - *App installs* on *Aurora Store*, without Aurora: FireFrame installed Aurora Store 4.8.6 from its developers, then came back with Kodi and *Open in Aurora Store*, which opened Aurora's question whether to show `org.xbmc.kodi`.
 - Android refuses installs from a test build until it may install apps (`appops set <id> REQUEST_INSTALL_PACKAGES allow`). `fireframe.sh install` does that for a release.
+- Home in Android's prompt: back on the screen, OK showed the prompt again. After Back there, the same update started afresh: the prompt left with Home is dropped, so it doesn't block the next install.
+- The setup guide, with TV Bro uninstalled: the ads step said *Далі* and *11 / 12*; the checklist (*12 / 12*) showed MEGOGO, Київстар ТБ and SWEET.TV as installed and TV Bro checked; OK unchecked and checked it; *Next* closed the guide, and TV Bro 3.2.0 came from its release after Android's OK.
+- A bundle, through the setup guide with SWEET.TV uninstalled: *Пошук застосунків…* found SWEET.TV 3.63.2 (35.6 MB), and Android's prompt came 14 seconds after *Download*. Installed were `base.apk`, `split_config.armeabi_v7a.apk` and `split_config.xhdpi.apk`; the split for `arm64_v8a` was left out. The `:web` process was gone half a minute later.
+- ADB over Wi-Fi dropped twice. Both times the stick's Wi-Fi was dropping for about 3.6 seconds every 13 seconds (2.4 GHz), not FireFrame.
 
 Not checked yet:
-- One-step installs: the setup guide's Ukrainian apps step on a stick that lacks some of them, a bundle (`.apkm`), and TV Bro from its release. Aurora Store after its first start: signing in, the remote, and finding MEGOGO, Kyivstar TV and SWEET.TV. Any other Fire TV, and Fire OS 6 and 7, where FireFrame's copy over Amazon's home screen might cover Android's prompt.
+- One-step installs: several apps in one go from the setup guide, and Cancel or Home in Android's prompt in the middle of them. Aurora Store after its first start: signing in, the remote, and finding MEGOGO, Kyivstar TV and SWEET.TV. Any other Fire TV, and Fire OS 6 and 7, where FireFrame's copy over Amazon's home screen might cover Android's prompt.
 - The payment hint: *Install TV Bro* without Downloader on the TV. Paying with a new card in TV Bro, and playing a bought film there.
 - The payment hint on any other Fire TV, and in German or English. Nor whether a film bought on megogo.net plays on the TV: that is what MEGOGO says.
 - Amazon's settings in Ukrainian on any other Fire TV.

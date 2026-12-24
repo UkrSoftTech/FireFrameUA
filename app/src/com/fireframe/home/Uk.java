@@ -78,6 +78,7 @@ final class Uk {
             {"Open in Downloader", "Відкрити в Downloader"},
             {"Open in Aurora Store", "Відкрити в Aurora Store"},
             {"Ukrainian apps", "Українські застосунки"},
+            {"Kyivstar TV", "Київстар ТБ"},
             {"Uncheck the ones you don't want, then press Next. Each one is installed after your OK on the TV.", "Зніміть позначку з тих, які вам не потрібні, і натисніть «Далі». Кожен буде встановлено лише після вашого OK на телевізорі."},
             {"OK Check or uncheck  ·  Back Leave the guide", "OK Позначити або зняти  ·  Назад Вийти з майстра"},
             {"FireFrame installs apps through Aurora Store, so it comes first.", "FireFrame встановлює застосунки через Aurora Store, тож спершу потрібен він."},
