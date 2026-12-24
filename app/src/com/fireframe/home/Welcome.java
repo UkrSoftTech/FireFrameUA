@@ -102,6 +102,7 @@ final class Welcome {
 
     void show() {
         content.removeAllViews();
+        if (UaAppsStep.show(this)) return; // Ukrainian apps
         final Step st = STEPS[index];
         TextView title = new TextView(s.ctx), count = new TextView(s.ctx), text = new TextView(s.ctx), hint = new TextView(s.ctx);
         s.style(title, 56, s.semibold);
@@ -113,7 +114,7 @@ final class Welcome {
         text.setLineSpacing(0, 1.2f);
         hint.setAlpha(0.55f);
         title.setText(L.t(st.title));
-        count.setText((index + 1) + " / " + STEPS.length);
+        count.setText((index + 1) + " / " + (STEPS.length + UaAppsStep.extra(this))); // Ukrainian apps
         String body = L.t(st.text);
         text.setText(body.contains("%s") ? String.format(body, ip()) : body);
         hint.setText(L.t("OK Choose  ·  Back Leave the guide"));
@@ -132,7 +133,7 @@ final class Welcome {
             FrameLayout tile = s.focusTile(28, 1.04f);
             TextView label = new TextView(s.ctx);
             s.style(label, 30, s.medium);
-            label.setText(L.t(st.labels[i]));
+            label.setText(L.t(UaAppsStep.label(this, value, st.labels[i]))); // Ukrainian apps
             label.setGravity(Gravity.CENTER);
             tile.addView(label, new FrameLayout.LayoutParams(-1, -1));
             tile.setOnClickListener(v -> choose(st, value, v));
@@ -151,6 +152,7 @@ final class Welcome {
     }
 
     void choose(Step st, String value, View v) {
+        if (UaAppsStep.next(this, value)) return; // Ukrainian apps
         if ("skip".equals(value) || "done".equals(value)) {
             s.closeLayer();
             return;

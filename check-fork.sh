@@ -106,6 +106,16 @@ installs app/src/com/fireframe/home/SettingsPages.java 'new Setting("app_install
 installs "$MANIFEST" '<service android:name="com.fireframe.home.ApkPageService" android:process=":web" android:exported="false" />'
 installs "$MANIFEST" '<receiver android:name="com.fireframe.home.AppInstaller" android:exported="false" />'
 
+# The Ukrainian apps step at the end of the setup guide.
+uaapps() {
+  [ "$(grep -cF "$1" app/src/com/fireframe/home/Welcome.java)" -eq 1 ] \
+    || problem "Welcome.java should have this line once, for the Ukrainian apps step: $1. See docs/CONTRIBUTING.md."
+}
+uaapps 'if (UaAppsStep.show(this)) return;'
+uaapps 'count.setText((index + 1) + " / " + (STEPS.length + UaAppsStep.extra(this)));'
+uaapps 'label.setText(L.t(UaAppsStep.label(this, value, st.labels[i])));'
+uaapps 'if (UaAppsStep.next(this, value)) return;'
+
 if [ -n "$TAG" ]; then
   [ "$TAG" = "v$name" ] || problem "The tag $TAG doesn't fit version $name."
   # Android and firetv go by the code, so a release with an old one would never reach a stick.

@@ -45,6 +45,10 @@ final class AppUpdateTexts {
         DE.put("Aurora Store", "Aurora Store");
         DE.put("Open in Downloader", "In Downloader öffnen");
         DE.put("Open in Aurora Store", "In Aurora Store öffnen");
+        // Ukrainian apps in the setup guide
+        DE.put("Ukrainian apps", "Ukrainische Apps");
+        DE.put("Uncheck the ones you don't want, then press Next. Each one is installed after your OK on the TV.", "Entferne den Haken bei denen, die du nicht willst, und drücke dann Weiter. Jede wird erst nach deinem OK am Fernseher installiert.");
+        DE.put("OK Check or uncheck  ·  Back Leave the guide", "OK Haken setzen oder entfernen  ·  Zurück Assistent verlassen");
         DE.put("FireFrame installs apps through Aurora Store, so it comes first.", "FireFrame installiert Apps über Aurora Store, deshalb kommt es zuerst.");
     }
 }
