@@ -18,6 +18,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.io.File;
 import java.io.IOException;
@@ -54,6 +55,7 @@ final class InstallScreen implements AppInstaller.Answer {
     Runnable action; // what the button does now; null while it waits
     int at = -1;
     boolean closed, handedOver;
+    boolean withAndroid; // this app went to Android's installer, whose prompt closes FireFrame's layers on the way back
     Thread worker;
     Messenger service;
     ServiceConnection connection;
@@ -166,6 +168,7 @@ final class InstallScreen implements AppInstaller.Answer {
     private void show(int i) {
         if (closed) return;
         at = i;
+        withAndroid = false;
         if (at >= queue.size()) { s.closeLayer(); return; }
         facts = null;
         AppInstaller.clean(dir);
@@ -365,6 +368,7 @@ final class InstallScreen implements AppInstaller.Answer {
                 main.post(() -> {
                     if (closed || at != which) return;
                     status.setText("");
+                    withAndroid = true;
                     AppInstaller.install(c, e.pkg, apks, s.ctx instanceof HomeService, this);
                 });
             } catch (InterruptedIOException x) {
@@ -408,6 +412,7 @@ final class InstallScreen implements AppInstaller.Answer {
 
     @Override public void failed(String text) {
         if (!closed) failed(text, true);
+        else Toast.makeText(c, text, Toast.LENGTH_LONG).show(); // the screen went with Android's prompt
     }
 
     // Back, Home, or the last app done: everything stops, and the hidden page's process goes.
@@ -415,6 +420,12 @@ final class InstallScreen implements AppInstaller.Answer {
         if (closed) return;
         closed = true;
         if (open == this) open = null;
+        if (withAndroid && !handedOver) {
+            // Not Back: coming back from Android's prompt closes FireFrame's layers. The apps after this one come
+            // back with the home screen; this one is Android's to finish.
+            AppInstalls.keep(c, new ArrayList<>(queue.subList(at + 1, queue.size())));
+            handedOver = true;
+        }
         if (worker != null) worker.interrupt();
         if (connection != null) {
             try { c.unbindService(connection); } catch (IllegalArgumentException e) { /* already gone */ }
