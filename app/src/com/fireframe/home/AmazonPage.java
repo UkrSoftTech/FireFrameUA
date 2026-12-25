@@ -79,7 +79,9 @@ final class AmazonPage {
     }
 
     // A tile can have more texts than its name, such as a number of notifications. Its description ends with the name.
+    // The search bar above the tiles, on the Fire TV Stick 4K (2nd Gen), is in the grid too. It stays Amazon's.
     private void tile(AmazonNode tile) {
+        if (tile.id.equals("settings-search-bar")) return;
         List<AmazonNode> texts = new ArrayList<>();
         texts(tile, texts);
         if (texts.isEmpty()) return;

@@ -255,6 +255,10 @@ Not checked yet:
   - **Why:** below 100%, the TV shrinks FireFrame's layer and Amazon's page separately, and mixes the edge of the grey patch with what is next to it. Since 1.4.1.1, that is a nearly invisible grey rim instead of nothing. The rim is probably too faint to keep its colour: at an alpha of 3, the tile's `#3A3A3A` is stored as about `#555555`, which is lighter than the tile.
   - **What to try,** in `grid()` of `AmazonView.java`: set the rim's alpha to 22, which keeps `#3A3A3A`. The rim lies on a tile of the same colour, so it still can't be seen. If a border stays, fade the patch out over 8 to 14 pixels instead. Both widths showed no border in a test on the same stick. Check that the English name stays covered.
   - **How to check:** only by eye on the TV, with Calibrate Display below 100%. Screenshots never show the border.
+- **Minor: the search bar above Amazon's settings grid stays in English,** *Search Your Settings*. Seen on 2026-12-25 on a Fire TV Stick 4K (2nd Gen) with Fire OS 8.1.8.6 and Amazon's launcher 7330553.1. The 4K Plus has no such bar.
+  - **Why:** the bar (`settings-search-bar`) is inside `settings_grid_container`, like the tiles. In 1.4.1.7 it counted as a 14th tile without a translation, so the whole grid stayed in English. Since then `AmazonPage.tile()` skips it: the tiles are in Ukrainian, and the bar is Amazon's own.
+  - **What to try:** keep the bar's box and whether it's focused in `AmazonPage`, add its text to `amazon-uk.txt`, and in `grid()` of `AmazonView.java` cover only the text, right of the magnifier, in the bar's colour. That colour changes with the focus: light while the bar is selected, as it is when the grid opens, and grey once a tile is. Both need measuring on the TV. The bar moves up 26 px when the grid scrolls to its last row, so take its place from each reading.
+  - **How to check:** [test/amazon/grid-search.xml](../test/amazon/grid-search.xml) has the bar selected. Record it once more with a tile selected. On the TV, look at both states and at the last row. Screenshots (`adb exec-out screencap`) do show the copy.
 
 ## Take over a newer FireFrame
 

@@ -241,6 +241,11 @@ final class AmazonTests {
         check("a grid with translations", grid.parts(real()).grid);
         check("an English grid if a tile has none", !grid.parts(t).grid);
         check("a grid that isn't built yet", AmazonPage.of(change(read("grid"), n -> n.text.isEmpty() ? n : null)) == null);
+        // The Fire TV Stick 4K (2nd Gen) has a search bar at the top of the grid, inside the grid. It isn't a tile.
+        AmazonPage search = AmazonPage.of(read("grid-search"));
+        check("a grid with a search bar", search.kind == AmazonPage.Kind.GRID && search.tiles.size() == 13
+                && search.tiles.get(0).name.equals("Network") && search.tiles.stream().noneMatch(x -> x.name.equals("Search Your Settings")));
+        check("is in Ukrainian too", search.parts(real()).grid);
         check("nothing to read", AmazonPage.of(null) == null);
 
         AmazonNode raw = read("display-and-sounds");
