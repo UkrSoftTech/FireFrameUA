@@ -155,6 +155,7 @@ final class Uk {
             {"Wikimedia daily", "Фото дня Wikimedia"},
             {"NASA daily", "Фото дня NASA"},
             {"Ukraine", "Україна"},
+            {"Holidays", "Свята"},
             {"Manual", "Вручну"},
             {"Schedule", "За розкладом"},
             {"Night strength", "Нічне затемнення"},

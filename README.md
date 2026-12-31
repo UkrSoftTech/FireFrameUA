@@ -125,7 +125,7 @@ The stock Fire TV home screen above was captured on the stick FireFrame was buil
 - **Move mode.** Hold OK on a dock app: it lifts, the others wiggle, and Left and Right move it. See [Moving apps on the dock](#moving-apps-on-the-dock).
 - **[Settings on the TV](#settings).** Choose English, German, French or Ukrainian. Change the clock, date, weather, dock alignment, icon style and labels.
 - **A setup guide** on the TV on a fresh install, and `./fireframe.sh setup` on your computer, which explains each option and each group of Amazon apps before changing anything. See [Guided setup](#guided-setup-recommended).
-- **Wallpapers.** Ten photos of Ukraine, from the Carpathians to Kyiv and Lviv, five public domain NASA photos of Earth at night, your own photo, a folder of photos as a slideshow, or the Wikimedia or NASA picture of the day. Wallpapers fade into each other.
+- **Wallpapers.** Ten photos of Ukraine, from the Carpathians to Kyiv and Lviv, six of Christmas and New Year in Kyiv, Lviv and Zakarpattia, five public domain NASA photos of Earth at night, your own photo, a folder of photos as a slideshow, or the Wikimedia or NASA picture of the day. Wallpapers fade into each other.
 - **Night mode.** A warm dark veil, on with the moon button or on a schedule, optionally over other apps too (Beta).
 - **Quick menu (Beta).** A long press on Home shows FireFrame's own version of Amazon's menu. Off by default. See [Quick menu](#quick-menu-beta).
 - **Crash guard.** If FireFrame crashes three times in five minutes, it steps aside for an hour so you are never stuck.
@@ -314,7 +314,7 @@ Settings at the top right, then **FireFrame settings**. Press OK on a row to go 
 | Weather > Weather city | Type a city. Needs FireFrame opened from the app list, since the overlay after Home can't show the keyboard. Or from the computer: `./fireframe.sh weather <ip> "Berlin"` |
 | Weather > City name on Home | Off by default. Turn it on to show the city before the forecast, as in "Paris · Cloudy 12°C" |
 | Weather > Temperature | Auto (°F in the US), °C, °F |
-| Background > Wallpaper source | All (default), Built-in, Ukraine, My photos, Wikimedia daily, NASA daily. Ukraine: the ten built-in photos of Ukraine. The daily pictures download one new picture a day |
+| Background > Wallpaper source | All (default), Built-in, Ukraine, Holidays, My photos, Wikimedia daily, NASA daily. Ukraine: the ten built-in photos of Ukraine. Holidays: the six built-in photos of Christmas and New Year. The daily pictures download one new picture a day |
 | Background > Slideshow | Off, 1 min, 5 min, 15 min, 1 hour. Cycles through the pictures of the chosen source |
 | Night mode > Night mode | Off (default), Manual, Schedule. Not Off adds a moon button to the top row; Manual: the moon turns it on and off, Schedule: on between the hours below |
 | Night mode > Night strength | Weak, Medium (default), Strong |

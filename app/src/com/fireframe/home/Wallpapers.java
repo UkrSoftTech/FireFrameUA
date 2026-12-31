@@ -134,7 +134,7 @@ final class Wallpapers {
                 for (File p : photos) c.add(PHOTO + p.getName());
             }
         }
-        if (src.equals("all") || src.equals(UaWallpapers.SOURCE)) c.addAll(UaWallpapers.keys()); // Ukrainian wallpapers
+        c.addAll(UaWallpapers.keys(src)); // Ukrainian wallpapers
         if (src.equals("all") || src.equals("builtin")) for (String[] w : WALLPAPERS) c.add(w[0]);
         for (String d : new String[] {"wiki", "nasa"}) { // the one chosen, or in "all" any that has been fetched
             if ((src.equals(d) || src.equals("all")) && Daily.usable(s.ctx, d)) c.add(DAILY + d);

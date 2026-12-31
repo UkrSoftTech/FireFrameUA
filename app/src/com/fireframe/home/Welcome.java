@@ -49,7 +49,7 @@ final class Welcome {
                 new String[] {"off", "city", "next"}, new String[] {"Off", "Choose a city…", "Next"}),
         new Step("bg_source", "Background",
                 "Where the wallpaper comes from. The built-in pictures work offline. Wikimedia or NASA picture of the day downloads one new picture a day (one request, up to 12 MB) and shows the TV's IP address to that site. Your own photos can be added from a computer later. Default: All.",
-                new String[] {"all", "builtin", "ukraine", "wiki", "nasa"}, new String[] {"All", "Built-in", "Ukraine", "Wikimedia daily", "NASA daily"}),
+                new String[] {"all", "builtin", "ukraine", "holidays", "wiki", "nasa"}, new String[] {"All", "Built-in", "Ukraine", "Holidays", "Wikimedia daily", "NASA daily"}),
         new Step("night", "Night mode",
                 "A warm, dark veil over FireFrame for the evening, with a moon button in the top row. Manual: you turn it on with the moon. Schedule: on from 22:00 to 6:00, which you can change in Settings. It uses almost no resources. Default: Off.",
                 new String[] {"off", "manual", "schedule"}, new String[] {"Off", "Manual", "Schedule"}),

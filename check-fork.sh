@@ -90,14 +90,14 @@ wallpapers() {
   [ "$(grep -cF "$2" "app/src/com/fireframe/home/$1")" -eq 1 ] \
     || problem "$1 should have this line once, for the Ukrainian wallpapers: $2. See docs/CONTRIBUTING.md."
 }
-wallpapers Wallpapers.java 'if (src.equals("all") || src.equals(UaWallpapers.SOURCE)) c.addAll(UaWallpapers.keys());'
+wallpapers Wallpapers.java 'c.addAll(UaWallpapers.keys(src));'
 wallpapers Wallpapers.java 'if (next.startsWith(UaWallpapers.PREFIX)) credit = UaWallpapers.caption(next, L.ukrainian());'
 wallpapers Wallpapers.java 'if (key.startsWith(UaWallpapers.PREFIX)) return s.ctx.getAssets().open(UaWallpapers.asset(key));'
 wallpapers L.java 'DE.putAll(UaWallpapers.DE);'
 wallpapers Welcome.java 'new LinearLayout.LayoutParams(s.px(UaWallpapers.tileWidth(st.values.length)), s.px(100));'
 for file in SettingsPages.java Welcome.java; do
-  wallpapers "$file" '"builtin", "ukraine"'
-  wallpapers "$file" '"Built-in", "Ukraine"'
+  wallpapers "$file" '"builtin", "ukraine", "holidays"'
+  wallpapers "$file" '"Built-in", "Ukraine", "Holidays"'
 done
 
 # One-step installs: the setting in FireFrame's settings, and the parts in the manifest.

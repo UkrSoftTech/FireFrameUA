@@ -152,27 +152,28 @@ Why FireFrame doesn't make the payment work, as tried on a 4K Plus on 2026-12-21
 
 ## Ukrainian wallpapers
 
-Ten Ukrainian photos, as the wallpaper source Ukraine, and in All before the NASA photos.
+Ten Ukrainian photos, as the wallpaper source Ukraine, and six of Christmas and New Year in Ukraine, as the source Holidays. All shows both, in that order, before the NASA photos.
 
 | File | What it does |
 | --- | --- |
-| `app/assets/wallpapers-ua` | The photos, 1920×1080 JPEG, about 4 MB together |
-| `UaWallpapers.java` | Their list and captions, the German text, and the width of the setup guide's choices |
-| `test/com/fireframe/home/UaWallpaperTests.java` | Checks that each listed photo is there, is 1920×1080, has its captions and is credited |
+| `app/assets/wallpapers-ua` | The photos of Ukraine, 1920×1080 JPEG, about 4.5 MB together |
+| `app/assets/wallpapers-ua-holidays` | The holiday photos, 1920×1080 JPEG, about 2.6 MB together |
+| `UaWallpapers.java` | Both lists and their captions, the German and French texts, and the width of the setup guide's choices |
+| `test/com/fireframe/home/UaWallpaperTests.java` | Checks that each listed photo is there, is 1920×1080, has its captions and is credited, and which source shows which |
 
 The original doesn't have this. Its files have these lines, each marked `// Ukrainian wallpapers`:
 
 | File | Place | Line |
 | --- | --- | --- |
-| `Wallpapers.java` | `choices`, before the line that adds `WALLPAPERS` | `if (src.equals("all") \|\| src.equals(UaWallpapers.SOURCE)) c.addAll(UaWallpapers.keys());` |
+| `Wallpapers.java` | `choices`, before the line that adds `WALLPAPERS` | `c.addAll(UaWallpapers.keys(src));` |
 | `Wallpapers.java` | `nextWallpaper`, after the loop over `WALLPAPERS` | `if (next.startsWith(UaWallpapers.PREFIX)) credit = UaWallpapers.caption(next, L.ukrainian());` |
 | `Wallpapers.java` | first line of `open` | `if (key.startsWith(UaWallpapers.PREFIX)) return s.ctx.getAssets().open(UaWallpapers.asset(key));` |
 | `Welcome.java` | the size of a choice, in `show` | `new LinearLayout.LayoutParams(s.px(UaWallpapers.tileWidth(st.values.length)), s.px(100));` |
 | `L.java` | after the line with `PaymentHints.DE` | `DE.putAll(UaWallpapers.DE);` |
 
-`SettingsPages.java` and `Welcome.java` also have `"ukraine"` / `"Ukraine"` right after `"builtin"` / `"Built-in"` in the choices of `bg_source`. With five choices, the setup guide's would run off the screen at FireFrame's width, so `tileWidth` narrows them. `check-fork.sh` looks for all of it.
+`SettingsPages.java` and `Welcome.java` also have `"ukraine", "holidays"` / `"Ukraine", "Holidays"` right after `"builtin"` / `"Built-in"` in the choices of `bg_source`. With six choices, the setup guide's would run off the screen at FireFrame's width, so `tileWidth` narrows them. `check-fork.sh` looks for all of it.
 
-**Another photo:** put it in `app/assets/wallpapers-ua` as 1920×1080 JPEG, add a row to `PHOTOS` with the captions, and one to `THIRD_PARTY_NOTICES.md` with its source, author and license. Then run `sh test.sh`. Keep the place and the credit in the caption: CC BY-SA asks for the author and the license.
+**Another photo:** put it in `app/assets/wallpapers-ua` as 1920×1080 JPEG, add a row to `PHOTOS` with the captions (for a holiday photo: `app/assets/wallpapers-ua-holidays` and `HOLIDAYS`, with a name not used in `PHOTOS`), and one to `THIRD_PARTY_NOTICES.md` with its source, author and license. Then run `sh test.sh`. Keep the place and the credit in the caption: CC BY-SA asks for the author and the license.
 
 **Where photos can come from:** Wikimedia Commons, under CC BY, CC BY-SA or public domain, and Unsplash, downloaded by hand under the Unsplash License. Their rules were read on 2026-12-23. The Unsplash API forbids wallpaper apps. Pexels forbids wallpaper apps and passing its photos on through wallpaper platforms. Pixabay forbids handing its pictures out unchanged. WallpaperCave and Magnific (formerly Freepik) forbid use in apps at all.
 
